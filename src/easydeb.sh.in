@@ -1428,7 +1428,7 @@ else
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
-			mapfile -t missing_dependencies <<< "$tmpdepends"
+			mapfile -t missing_build_deps <<< "$tmpdepends"
 		fi
 	else
 		# Check only makedepends when --no-check is used
@@ -1436,11 +1436,11 @@ else
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
-			mapfile -t missing_dependencies <<< "$tmpdepends"
+			mapfile -t missing_build_deps <<< "$tmpdepends"
 		fi
 	fi
 	
-	if [[ "${#missing_build_deps[@]}" != 0 ]]; then
+	if [[ -n "${missing_build_deps[@]}" ]]; then
 		if (( "${SYNCDEPS}" )); then
 			# Get a list of currently installed packages.
 			mapfile -t prev_installed_packages < <(dpkg-query -Wf '${Package}\n' | sort)
