@@ -96,16 +96,16 @@ An array of download agents used to fetch source files. Each entry is in the for
 === DEPENDENCIES
 
 Version restrictions can be specified via comparison operators (*>*, *>=*, *=*, *<=*, *<*) to require a certain version of a package.
-+
+
 If you need more specificity than the above allows (i.e. greater than one version, while also less than another), you can repeat the package name multiple times with each operator, i.e.::
 *depends=('foo>=1.0.0' 'foo<2.0.0')*
-+
+
 If you need to define alternative dependencies, you can do it like so, with no spaces.
-*('foo>=8.0|bar>=8.0' 'zoo')
-+
-Optional packages in optdepends, recommends and suggests can be sufixed with a description of what functionality the dependency adds like so:
+*('foo>=8.0|bar>=8.0' 'zoo')*
+
+Optional packages in optmakedepends, optdepends, recommends and suggests can be sufixed with a description of what functionality the dependency adds like so:
 *recommends=('cups: printing support')*
-+
+
 Tip: a package of architecture 'all' can depend on packages of multiple architectures, for example: wine.
 
 *depends (optional, function, array)*::
@@ -203,7 +203,7 @@ You can also prefix the source with *name::*, which allows you to specify where 
 A list of archive files from *source* which should not be automatically extracted by easydeb. This can be useful when you can't/don't want to use easydeb's automatic extraction features or you need to install an archive as-is onto a system. The items in this list should point to the **filename** of downloaded files, not the full URL (i.e. that being *${pkgname}-${pkgver}.tar.gz* in our previous example).
 
 === USING VCS SOURCES
-easydeb currently has native support for building from Git, SVN and hg sources. While you could pull such sources manually in a function such as *prepare()*, easydeb provides utilities to do such automatically.
+easydeb currently has native support for building from Git and hg sources. While you could pull such sources manually in a function such as *prepare()*, easydeb provides utilities to do such automatically.
 
 To use these kind of sources, add your source URLs in the *source* array, and prepend the source name with either *git+* or *svn+*, for Git and SVN respectively. If using a *name::* prefix, place the VCS prefix after it. For example: ::
 +
@@ -236,44 +236,31 @@ At minimum, one of these types **must** be present, though you may have more tha
 *sha256sums=('SKIP')*
 
 === DISTRO AND ARCHITECTURE SPECIFIC VARIABLES
-easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*. These variables can be overridden by the user by setting *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE* respectively in the DEBBUILD file.
+easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*. These variables can be overridden by the user by exporting *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE* them in the environment, not inside the DEBBUILD.
 
 *EASYDEB_DISTRO_CODENAME* specifies the current distribution of the OS, as seen by the output of *'lsb_release -cs'* (*lsb_release*(1)). *EASYDEB_DPKG_ARCHITECTURE* specifies the current system's architecture, as reported by *'dpkg --print-architecture'* (*dpkg*(1)).
 
-*Example*::
-  `EASYDEB_DISTRO_CODENAME="focal"`
-  `EASYDEB_DPKG_ARCHITECTURE="amd64"`
+*Examples*::
+  `export EASYDEB_DISTRO_CODENAME="focal"`
+  `export EASYDEB_DPKG_ARCHITECTURE="amd64"`
 
-*Note*: These variables should be set at the top of the DEBBUILD file, before any distro/architecture-specific variables are used.
+Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *makedepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*. All the allowed dependencies are added together.
 
-Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *makedepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*.
+When using this functionality under the *source* variable, one or more matching hash sum variables must also be present containing the same distro codename and system architecture (i.e. if *focal_source_amd64* is present, a hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* must also be present).
 
 For example, if you wanted to have a global list of dependencies, and then a specific list of dependencies when the user is running Ubuntu 20.04 Focal Fossa, you could use the following: ::
 +
 *depends=('pkg1' 'pkg2')*
 *focal_depends=('pkg3' 'pkg4')*
 
-As another example, if you wanted to have a global list of dependencies, and then a different list when the user's system architecture is *amd64*, you could do the following: ::
-+
-*depends=('pkg1' 'pkg2')*
-*depends_amd64=('pkg3' 'pkg4')*
+The built package would have pkg1, pkg2, pkg3, pkg4 as dependencies.
 
 Furthermore, you may also combine these values to create a specificity that requires both a certain distro and a certain architecture: ::
 +
 *depends=('pkg1' 'pkg2')*
-*focal_depends_amd64=('pkg1' 'pkg2')*
+*focal_depends_amd64=('pkg3' 'pkg4')*
 
-When more than one of these variables are present (say you had all four options), easydeb uses the following lookup order to decide which variable to use (with the first being of highest priority): ::
-+
-// Avoid parsing as an Asciidoctor list, see https://github.com/asciidoctor/asciidoctor/issues/901#issuecomment-56123721.
-`1.` *${EASYDEB_DISTRO_CODENAME}_depends_${EASYDEB_DPKG_ARCHITECTURE}*
-`2.` *${EASYDEB_DISTRO_CODENAME}_depends*
-`3.` *depends_${EASYDEB_DPKG_ARCHITECTURE}*
-`4.` *depends*
-
-This logic also applies to all other variables supporting prefixes and suffixes.
-
-Note that when using this functionality under the *source* variable, one or more matching hash sum variables must also be present containing the same distro codename and system architecture (i.e. if *focal_source_amd64* is present, a hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* must also be present).
+Note: makedeb, picks the most specific variable and ignore the others.
 
 == FUNCTIONS
 When building a package, *easydeb*(8) will call the following five functions if they have been defined in the DEBBUILD. The *package()* function must always be present; omitting any of the rest will simply cause easydeb to skip running it.
@@ -296,39 +283,38 @@ This final step is used to actually put the files previously created into a dire
 *NOTE*
 You should not create files under *${pkgdir}/DEBIAN/*, as *easydeb*(8) uses that folder to create metadata for the built package.
 
-
 == MESSAGE FUNCTIONS
 The following functions are available for displaying messages in DEBBUILD files and extensions:
 
 *msg("message")*::
   Displays a success/status message in green.
-  +
+
   Example: `msg "Package built successfully"`
 
 *msg2("message")*::
   Displays an indented secondary message in blue.
-  +
+
   Example: `msg2 "Installing to /usr/bin"`
 
 *warning("message")*::
   Displays a warning message in yellow (to stderr).
-  +
+
   Example: `warning "File already exists, skipping"`
 
 *warning2("message")*::
   Displays an indented secondary warning in yellow.
-  +
+
   Example: `warning2 "Using default configuration"`
 
 *error("message")*::
   Displays an error message in red (to stderr).
   Typically followed by `exit 1`.
-  +
+
   Example: `error "Missing required file" && exit 1`
 
 *error2("message")*::
   Displays an indented secondary error message in red.
-  +
+  
   Example: `error2 "File not found: $file"`
 
 *Notes*:
