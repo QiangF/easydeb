@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array optdepends 'bats>0: good shell testing framework' 'bash: king of shell'
     debbuild clean
     easydeb -d
@@ -19,7 +19,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array optdepends 'zsh: adding a reason so we can see if easydeb strips it before adding it to the control file' 'yash>=0.0.1'
     debbuild clean
     easydeb -s --no-confirm --allow-downgrades
@@ -31,7 +31,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array optdepends 'r!bats>0' 's!bash' 'yash'
     debbuild clean
     easydeb -d

@@ -6,8 +6,8 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
-    debbuild array source 'https://mpr.hunterwittenborn.com'
+    debbuild array arch all
+    debbuild array source 'https://github.com/exponentialmatrix/easydeb'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     easydeb -d
@@ -20,7 +20,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array source "file://${PWD}/file"
     debbuild array sha256sums "$(sha256sum file | awk '{print $1}')"
     debbuild clean
@@ -33,8 +33,8 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
-    debbuild array source 'easydeb.tar.gz::https://github.com/easydeb/easydeb/archive/refs/tags/v8.5.6-1-stable.tar.gz'
+    debbuild array arch all
+    debbuild array source 'easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
     debbuild array sha256sums 'SKIP'
     debbuild array noextract 'easydeb.tar.gz'
     debbuild clean
@@ -48,8 +48,8 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
-    debbuild array source 'https://mpr.hunterwittenborn.corn'
+    debbuild array arch all
+    debbuild array source 'https://incorrectgithub.com/exponentialmatrix/easydeb'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     run easydeb -d
@@ -62,8 +62,8 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
-    debbuild array source 'https://mpr.hunterwittenborn.com'
+    debbuild array arch all
+    debbuild array source 'https://github.com/exponentialmatrix/easydeb'
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
@@ -76,7 +76,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array source "file://${PWD}/file"
     debbuild array sha256sums 'no_way_this_is_the_hashsum_man'
     debbuild clean
@@ -90,8 +90,8 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc 'package description'
-    debbuild array arch any
-    debbuild array source 'git+https://github.com/easydeb/easydeb'
+    debbuild array arch all
+    debbuild array source 'git+https://github.com/exponentialmatrix/easydeb'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     easydeb -d

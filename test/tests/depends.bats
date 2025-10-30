@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'bats>0' 'bash'
     debbuild clean
     easydeb -d
@@ -19,7 +19,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'zsh' 'yash>=0.0.1'
     debbuild clean
     easydeb -s --no-confirm --allow-downgrades
@@ -33,7 +33,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'awk'
     debbuild clean
     easydeb
@@ -45,7 +45,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'p!bats>0' 'bash'
     debbuild clean
     easydeb -d
@@ -64,7 +64,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'p!bats>0' 'bash'
     debbuild function package
     debbuild clean
@@ -80,7 +80,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'pkg1|pkg2' 'pkg3>=2|pkg4=6'
     debbuild clean
     run easydeb --print-control
@@ -94,7 +94,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array depends 'pkg1>=1:2.3-4'
     debbuild clean
     easydeb --lint

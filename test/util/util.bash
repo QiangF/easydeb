@@ -9,7 +9,7 @@ setup() {
     cd test_dir/
 
     lsb_release() {
-        echo "focal"
+        echo "jammy"
     }
 
     export -f lsb_release
@@ -42,7 +42,7 @@ debbuild() {
         type "${variable}" | sed 1d | tee -a DEBBUILD 1> /dev/null
 
     elif [[ "${cmd}" == "clean" ]]; then
-        sed -i 's|^.*$${.*$||g' "${DEBBUILD:-DEBBUILD}"
+        sed -i '/^.*\$\${[^}]*}.*$/d' "${DEBBUILD:-DEBBUILD}"
 
     else
         echo "Invalid command '${cmd}'."

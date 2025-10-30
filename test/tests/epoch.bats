@@ -1,13 +1,14 @@
 load ../util/util
 
 @test "install a package with '-i' that contains an epoch" {
+    sudo_check
     debbuild string maintainer1 'Foo Bar <foo@bar.com>'
     debbuild string pkgname testpkg
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string epoch 2
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     easydeb -i --allow-downgrades
 }
@@ -19,7 +20,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string epoch 200
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     easydeb -d
 }
@@ -31,7 +32,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string epoch '-50'
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
@@ -45,7 +46,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string epoch 20.1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
@@ -59,7 +60,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string epoch a5
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]

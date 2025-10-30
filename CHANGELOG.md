@@ -12,6 +12,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Changed
 ### Fixed
 - fixed EASYDEB_DISTRO_CODENAME
+- fix tests
 
 ## 0.0.1 - 2025-08-05
 ### Added

@@ -28,7 +28,7 @@ sha256sums=$${sha256sums}
 noextract=$${noextract}
 
 jammy_depends=$${jammy_depends}
-jammy_optdepends=$${jammy_depends}
+jammy_optdepends=$${jammy_optdepends}
 jammy_makedepends=$${jammy_makedepends}
 jammy_checkdepends=$${jammy_checkdepends}
 jammy_conflicts=$${jammy_conflicts}

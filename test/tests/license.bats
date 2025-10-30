@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array license "custom: It's a % whaccky : what is this ? mess#!"
     debbuild clean
     easydeb -d

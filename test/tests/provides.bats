@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array provides 'bats=0' 'bash'
     debbuild clean
     easydeb -d
@@ -20,7 +20,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array provides 'bats>=0'
     debbuild clean
     run easydeb -d

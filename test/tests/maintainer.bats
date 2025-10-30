@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "test"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     easydeb --lint
 }
@@ -16,7 +16,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "test"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] A maintainer must be specified. This will be an error in a future release." ]]
@@ -29,7 +29,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "test"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb --lint
     [[ "${output}" == $'[!] More than one maintainer was specified. This will be an error in a future release.\n[!] Falling back to first maintainer \'\'Foo Bar <foo@bar.com>\'\'...' ]]

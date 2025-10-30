@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array makedepends 'bats>0' 'bash'
     debbuild clean
     easydeb -s --no-confirm --allow-downgrades
@@ -18,7 +18,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array makedepends 'zsh' 'yash>=0.0.1'
     debbuild clean
     easydeb -d
@@ -33,7 +33,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array makedepends restic
     debbuild clean
     easydeb -sr --no-confirm --allow-downgrades
@@ -48,7 +48,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any
+    debbuild array arch all
     debbuild array makedepends 'z!bats'
     debbuild clean
     run easydeb -d

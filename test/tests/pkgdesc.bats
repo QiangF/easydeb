@@ -6,7 +6,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "Normal package description: on the package"
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     easydeb --lint
 }
@@ -17,7 +17,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "     "
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] pkgdesc must contain characters other than spaces." ]]
@@ -29,7 +29,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc ""
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] pkgdesc cannot be empty." ]]
@@ -40,7 +40,7 @@ load ../util/util
     debbuild string pkgname testpkg
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
-    debbuild array arch any
+    debbuild array arch all
     debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] pkgdesc must be set." ]]

@@ -17,7 +17,7 @@ load ../util/util
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
-    debbuild array arch any x86_64
+    debbuild array arch all amd64
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
