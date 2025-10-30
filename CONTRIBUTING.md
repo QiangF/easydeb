@@ -3,6 +3,7 @@ Welcome! We're glad you're looking into contributing to easydeb - we can always 
 
 ## Translations
 
+They are placeholders for message translation. Build with `install-messages-translations`.
 
 ## Code contributions
 

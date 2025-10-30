@@ -1,0 +1,1092 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: easydeb git\n"
+"Report-Msgid-Bugs-To: https://github.com/easydeb/issues\n"
+"POT-Creation-Date: 2025-08-12 12:10+0200\n"
+"PO-Revision-Date: 2025-08-12 12:10+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ge\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main.sh:903
+msgid "  --allow-downgrades    Allow packages to be downgraded"
+msgstr "-Abschlüsse ermöglichen es, Pakete herunterzubauen"
+
+#: src/main.sh:902
+msgid "  --as-deps             Mark built packages as automatically installed"
+msgstr "-AS-Deps markieren erstellte Pakete wie automatisch installiert"
+
+#: src/main.sh:914
+msgid "  --error               Print an error message to stderr"
+msgstr "–Error drucken Sie eine Fehlermeldung an stderr drucken"
+
+#: src/main.sh:915
+msgid "  --error2              Print an error2 message to stderr"
+msgstr "-ERROR2 Drucken Sie eine Fehler2-Nachricht an STDERR"
+
+#: src/main.sh:893
+msgid "  --lint                Link the DEBBUILD for conformity requirements"
+msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
+
+#: src/main.sh:910
+msgid "  --msg                 Print a msg message to stdout"
+msgstr "-MSG Drucken Sie eine MSG-Nachricht auf stdout"
+
+#: src/main.sh:911
+msgid "  --msg2                Print a msg2 message to stdout"
+msgstr "-MSG2 Drucken Sie eine MSG2-Nachricht auf stdout"
+
+#: src/main.sh:894
+msgid ""
+"  --no-build            Skip running of the 'build()' function in the "
+"DEBBUILD"
+msgstr "-No-Build Skip Running Running der 'Build ()' im Debbuild"
+
+#: src/main.sh:895
+msgid ""
+"  --no-check            Skip running of the 'check()' function in the "
+"DEBBUILD"
+msgstr ""
+"-No-Check-Überspringen Sie das Ausführen der Funktion 'check ()' im Debbuild"
+
+#: src/main.sh:896
+msgid "  --no-color            Disable colored output"
+msgstr "-No-Color Deaktivieren Sie die farbige Ausgabe"
+
+#: src/main.sh:904
+msgid "  --no-confirm          Don't ask before installing packages"
+msgstr "-No-Confirm-Fragen Sie nicht vor der Installation von Paketen fragen"
+
+#: src/main.sh:907
+msgid "  --pass-env            Pass the current user's environment variables"
+msgstr "-Pass-Env übergeben Sie die Umgebungsvariablen des aktuellen Benutzers"
+
+#: src/main.sh:897
+msgid "  --print-control       Print a generated control file and exit"
+msgstr "-Druck-Kontroll-Drucken Sie eine generierte Steuerdatei und beenden"
+
+#: src/main.sh:898
+msgid "  --print-srcinfo       Print a generated .SRCINFO file and exit"
+msgstr ""
+"-Print-srcinfo drucken Sie eine generierte .srcinfo-Datei und beenden Sie"
+
+#: src/main.sh:899
+msgid ""
+"  --skip-pgp-check      Do not verify source files against PGP signatures"
+msgstr "-SKIP-PGP-Check überprüfen keine Quelldateien mit PGP-Signaturen"
+
+#: src/main.sh:912
+msgid "  --warning             Print a warning message to stderr"
+msgstr "-WARNING eine Warnmeldung an stderr ausdrucken"
+
+#: src/main.sh:913
+msgid "  --warning2            Print a warning2 message to stderr"
+msgstr "-WARNING2 Drucken Sie eine Warnung2-Nachricht an Stderr"
+
+#: src/main.sh:883
+msgid "  -A, --ignore-arch     Ignore errors about mismatching architectures"
+msgstr ""
+"-A,-IGNORE-ARCH Ignorieren Fehler über nicht übereinstimmende Architekturen"
+
+#: src/main.sh:885
+msgid ""
+"  -F, --file, -p        Specify a location to the build file (defaults to "
+"'DEBBUILD')"
+msgstr ""
+"-F, - -file, -p Geben Sie einen Speicherort zur Build -Datei an "
+"(Standardeinstellung zu 'Debbuild'))"
+
+#: src/main.sh:888
+msgid ""
+"  -H, --field           Append the packaged control file with custom control "
+"fields"
+msgstr ""
+"-H, -Feld anhängen die verpackte Steuerdatei mit benutzerdefinierten "
+"Steuerfeldern"
+
+#: src/main.sh:890
+msgid "  -V, --version         Show version information and exit"
+msgstr "-V, --version Versionsinformationen und Beenden"
+
+#: src/main.sh:884
+msgid "  -d, --no-deps         Skip all dependency checks"
+msgstr "-D,-No-Deps überspringen alle Abhängigkeitsüberprüfungen"
+
+#: src/main.sh:886
+msgid "  -g, --gen-integ       Generate hashes for source files"
+msgstr "-G, --gen-Integ generieren Hashes für Quelldateien"
+
+#: src/main.sh:887
+msgid "  -h, --help            Show this help menu and exit"
+msgstr "-h, -HELP Zeigen Sie dieses Hilfemenü an und beenden Sie"
+
+#: src/main.sh:889
+msgid ""
+"  -i, --install         Automatically install the built package(s) after "
+"building"
+msgstr "-i, -installieren"
+
+#: src/main.sh:891
+msgid ""
+"  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build"
+msgstr "-R,--RM-Deps laufen nach einem Erfolg"
+
+#: src/main.sh:892
+msgid "  -s, --sync-deps       Install missing dependencies"
+msgstr "-S, -sync Deps installieren fehlende Abhängigkeiten"
+
+#: src/functions/lint_debbuild/arch_specific.sh:53
+#: src/functions/lint_debbuild/arch_specific.sh:74
+msgid "%s can not be architecture specific: %s"
+msgstr "___Format_0___ kann nicht architekturspezifisch sein: ___Format_0___"
+
+#: src/functions/lint_debbuild/package_function_variable.sh:46
+#: src/functions/lint_debbuild/package_function_variable.sh:55
+msgid "%s can not be set inside a package function"
+msgstr "___Format_0___ kann nicht in einer Paketfunktion festgelegt werden"
+
+#: src/main.sh:1155
+msgid "%s contains %s characters and cannot be sourced."
+msgstr ""
+"___Format_0___ enthält ___Format_0___ Zeichen und kann nicht bezogen werden."
+
+#: src/functions/lint_debbuild/pkgname.sh:60
+msgid "%s contains an invalid prefix: '%s'"
+msgstr "___Format_0___ enthält ein ungültiges Präfix: '___Format_0___'"
+
+#: src/functions/lint_debbuild/pkgver.sh:45
+msgid "%s contains invalid characters."
+msgstr "___Format_0___ enthält ungültige Zeichen."
+
+#: src/functions/lint_config/source_date_epoch.sh:33
+msgid "%s contains invalid characters: %s"
+msgstr "___Format_0___ enthält ungültige Zeichen: ___Format_0___"
+
+#: src/functions/lint_config/paths.sh:39 src/functions/lint_debbuild/arch.sh:47
+#: src/functions/lint_debbuild/pkgname.sh:73
+msgid "%s contains invalid characters: '%s'"
+msgstr "___Format_0___ enthält ungültige Zeichen: '___Format_0___'"
+
+#: src/functions/lint_config/ext.sh:38
+msgid "%s does not contain a valid package suffix (needs '%s', got '%s')"
+msgstr ""
+"___Format_0___ enthält kein gültiges Paket -Suffix (erfordert "
+"'___Format_0___', Got '___Format_0___')."
+
+#: src/main.sh:1151
+msgid "%s does not exist."
+msgstr "___Format_0___ existiert nicht."
+
+#: src/functions/lint_debbuild/pkgver.sh:50
+msgid "%s doesn't start with a digit."
+msgstr "___Format_0___ beginnt nicht mit einer Ziffer."
+
+#: src/functions/lint_package/missing_backup.sh:35
+msgid "%s entry file not in package : %s"
+msgstr "___Format_0___ Eintragsdatei nicht in Paket: ___Format_0___"
+
+#: src/functions/lint_debbuild/backup.sh:45
+msgid "%s entry should start with a foward slash : %s"
+msgstr ""
+"___Format_0___ Eintrag sollte mit einem Foward Slash beginnen: ___Format_0___"
+
+#: src/functions/lint_debbuild/util.sh:34
+msgid "%s file (%s) does not exist or is not a regular file."
+msgstr ""
+"___Format_0___ Datei (___Format_0___) existiert nicht oder ist keine "
+"reguläre Datei."
+
+#: src/functions/source/git.sh:85
+msgid "%s is not a clone of %s"
+msgstr "___Format_0___ ist kein Klon von ___Format_0___"
+
+#: src/functions/lint_debbuild/pkgname.sh:38
+#: src/functions/lint_debbuild/pkgname.sh:85
+#: src/functions/lint_debbuild/pkgver.sh:38
+msgid "%s is not allowed to be empty."
+msgstr "___Format_0___ darf nicht leer sein."
+
+#: src/functions/lint_debbuild/pkgname.sh:48
+msgid "%s is not allowed to start with a dot."
+msgstr "___Format_0___ darf nicht mit einem Punkt beginnen."
+
+#: src/functions/lint_debbuild/pkgname.sh:43
+msgid "%s is not allowed to start with a hyphen."
+msgstr "___Format_0___ darf nicht mit einem Bindestrich beginnen."
+
+#: src/functions/lint_debbuild/arch.sh:59
+#: src/functions/lint_debbuild/arch.sh:68
+msgid "%s is not available for the '%s' architecture."
+msgstr ""
+"___Format_0___ ist für die Architektur '___Format_0___' nicht verfügbar."
+
+#: src/main.sh:258
+msgid "%s is not writeable -- pkgver will not be updated"
+msgstr "___Format_0___ ist nicht schriftlich - PKGver wird nicht aktualisiert"
+
+#: src/functions/lint_debbuild/pkgname.sh:53
+msgid "%s may only contain ascii characters."
+msgstr "___Format_0___ kann nur ASCII -Zeichen enthalten."
+
+#: src/functions/lint_debbuild/epoch.sh:36
+msgid "%s must be an integer, not %s."
+msgstr "___Format_0___ muss eine Ganzzahl sein, nicht ___Format_0___."
+
+#: src/main.sh:1160
+msgid "%s must be in the current working directory."
+msgstr "___Format_0___ muss im aktuellen Arbeitsverzeichnis sein."
+
+#: src/functions/util/config.sh:41
+msgid "%s not found."
+msgstr "___Format_0___ nicht gefunden."
+
+#: src/functions/lint_config/variable.sh:47
+#: src/functions/lint_debbuild/variable.sh:40
+#: src/functions/lint_debbuild/variable.sh:52
+#: src/functions/lint_debbuild/variable.sh:72
+#: src/functions/lint_debbuild/variable.sh:82
+msgid "%s should be an array"
+msgstr "___Format_0___ sollte ein Array sein"
+
+#: src/functions/lint_config/variable.sh:57
+#: src/functions/lint_debbuild/variable.sh:62
+#: src/functions/lint_debbuild/variable.sh:90
+msgid "%s should not be an array"
+msgstr "___Format_0___ sollte kein Array sein"
+
+#: src/main.sh:1037
+msgid "%s signal caught. Exiting..."
+msgstr "___Format_0___ Signal gefangen. Austreten ..."
+
+#: src/functions/source/local.sh:39
+msgid "%s was not found in the build directory and is not a URL."
+msgstr ""
+"___Format_0___ wurde im Build -Verzeichnis nicht gefunden und ist keine URL."
+
+#: src/functions/lint_debbuild/options.sh:34
+msgid ""
+"'%s' has been deprecated, and will no longer function. Please use the '%s' "
+"variable (DEBBUILD(5)) instead."
+msgstr ""
+"'___Format_0___' wurde veraltet und funktioniert nicht mehr. Bitte verwenden "
+"Sie stattdessen die Variable '___Format_0___' (Debbuild (5))."
+
+#: src/functions/util/compress.sh:38
+msgid "'%s' is not a valid archive extension."
+msgstr "'___Format_0___' ist keine gültige Archivverwaltung."
+
+#: src/functions/lint_debbuild/extensions.sh:20
+msgid "'%s' under '%s' contains invalid characters: '%s'."
+msgstr ""
+"'___Format_0___' unter '___Format_0___' enthält ungültige Zeichen: "
+"'___Format_0___'."
+
+#: src/main.sh:274
+msgid "A failure occurred in %s()."
+msgstr "Ein Fehler trat in ___ format_0 ___ () auf."
+
+#: src/functions/lint_debbuild/maintainer.sh:7
+msgid ""
+"A maintainer must be specified. This will be an error in a future release."
+msgstr ""
+"Ein Betreuer muss angegeben werden. Dies wird ein Fehler in einer "
+"zukünftigen Veröffentlichung sein."
+
+#: src/main.sh:726
+msgid "A package has already been built, installing existing package..."
+msgstr ""
+"Es wurde bereits ein Paket erstellt, das vorhandenes Paket installiert "
+"wird ..."
+
+#: src/main.sh:730
+msgid "A package has already been built. (use %s to overwrite)"
+msgstr ""
+"Ein Paket wurde bereits gebaut. (Verwenden Sie ___Format_0___, um zu "
+"überschreiben)"
+
+#: src/main.sh:1352
+msgid "A source package has already been built. (use %s to overwrite)"
+msgstr ""
+"Es wurde bereits ein Quellpaket erstellt. (Verwenden Sie ___Format_0___, um "
+"zu überschreiben)"
+
+#: src/functions/executable/vcs.sh:46 src/functions/source/file.sh:75
+#: src/functions/source/file.sh:145 src/functions/source/git.sh:61
+#: src/functions/source/git.sh:71 src/functions/source/git.sh:77
+#: src/functions/source/git.sh:86 src/functions/source/git.sh:115
+#: src/functions/source/git.sh:121 src/functions/source/svn.sh:63
+#: src/functions/source/svn.sh:73 src/functions/util/config.sh:42
+#: src/functions/util/source.sh:156 src/functions/util/source.sh:165
+#: src/functions/util/util.sh:115 src/main.sh:267 src/main.sh:275
+#: src/main.sh:498 src/main.sh:1075 src/main.sh:1080 src/main.sh:1085
+#: src/main.sh:1091 src/main.sh:1101
+msgid "Aborting..."
+msgstr "Abbruch ..."
+
+#: src/main.sh:658
+msgid "Adding %s file (%s)..."
+msgstr "Hinzufügen von ___Format_0___ Datei (___ format_0 ___) ..."
+
+#: src/main.sh:536
+msgid "Adding %s file to package..."
+msgstr "Hinzufügen von ___Format_0___ Datei zum Paket ..."
+
+#: src/main.sh:624 src/main.sh:637
+msgid "Adding %s..."
+msgstr "Hinzufügen von ___ format_0 ___..."
+
+#: src/functions/lint_debbuild/arch.sh:78
+msgid "Architecture '%s' cannot contain DEBBUILD variable reference '%s'."
+msgstr ""
+"Architektur '___Format_0___' kann keine Debbuild -Variablenreferenz "
+"enthalten '___Format_0___'."
+
+#: src/main.sh:560
+msgid "Built package %s exists. Removing..."
+msgstr "Erstellte Paket ___Format_0___ existiert. Entfernen ..."
+
+#: src/functions/lint_debbuild/arch_specific.sh:43
+#: src/functions/lint_debbuild/arch_specific.sh:65
+msgid ""
+"Can not provide architecture specific variables for the '%s' architecture: %s"
+msgstr ""
+"Kann Architekturspezifische Variablen für die Architektur '___Format_0___' "
+"nicht liefern: ___Format_0___"
+
+#: src/functions/lint_debbuild/arch.sh:40
+msgid "Can not use '%s' architecture with other architectures"
+msgstr ""
+"Kann '___Format_0___' Architektur mit anderen Architekturen nicht verwenden"
+
+#: src/functions/executable/ccache.sh:34
+msgid "Cannot find the %s binary required for compiler cache usage."
+msgstr ""
+"Ich kann den für den Compiler -Cache -Gebrauch erforderlichen ___Format_0___ "
+"Binary nicht finden."
+
+#: src/functions/executable/gzip.sh:34
+msgid "Cannot find the %s binary required for compressing man and info pages."
+msgstr ""
+"Ich kann nicht die ___Format_0___ Binary finden, die für die Komprimierung "
+"von Menschen- und Info -Seiten erforderlich ist."
+
+#: src/functions/executable/distcc.sh:34
+msgid "Cannot find the %s binary required for distributed compilation."
+msgstr ""
+"Ich kann den für die verteilten Zusammenstellung erforderlichen "
+"___Format_0___ Binary nicht finden."
+
+#: src/functions/executable/strip.sh:34
+msgid "Cannot find the %s binary required for object file stripping."
+msgstr "Ich kann das für Objektdatei stridelende Binärdatei nicht finden."
+
+#: src/functions/executable/gpg.sh:36
+msgid "Cannot find the %s binary required for signing packages."
+msgstr ""
+"Ich kann den für die Signaturpakete erforderlichen ___Format_0___ Binary "
+"nicht finden."
+
+#: src/functions/executable/checksum.sh:38
+msgid ""
+"Cannot find the %s binary required for source file checksums operations."
+msgstr ""
+"Die für Quelldateiprüfungen erforderliche ___Format_0___ Binary finden Sie "
+"nicht."
+
+#: src/functions/executable/gpg.sh:43
+msgid "Cannot find the %s binary required for verifying source files."
+msgstr ""
+"Kann nicht die ___Format_0___ binäre finden, die für die Überprüfung von "
+"Quelldateien erforderlich ist."
+
+#: src/functions/executable/fakeroot.sh:33
+msgid "Cannot find the %s binary."
+msgstr "Kann die ___Format_0___ binäre nicht finden."
+
+#: src/main.sh:1386
+msgid "Checking for missing build dependencies..."
+msgstr "Überprüfen Sie nach fehlenden Build -Abhängigkeiten ..."
+
+#: src/functions/lint_package.sh:47
+msgid "Checking for packaging issues..."
+msgstr "Überprüfung auf Verpackungsprobleme ..."
+
+#: src/main.sh:189
+msgid "Cleaning up..."
+msgstr "Aufräumen ..."
+
+#: src/functions/source/git.sh:67 src/functions/source/svn.sh:69
+msgid "Cloning %s %s repo..."
+msgstr "Klonen ___Format_0___ ___Format_0___ repo ..."
+
+#: src/main.sh:882
+msgid "Common options:"
+msgstr "Häufige Optionen:"
+
+#: src/main.sh:569
+msgid "Compressing package..."
+msgstr "Komprimierungspaket ..."
+
+#: src/main.sh:669
+msgid "Compressing source package..."
+msgstr "Komprimierungsquellpaket ..."
+
+#: src/functions/lint_debbuild/package_function.sh:38
+msgid "Conflicting %s and %s functions in %s"
+msgstr ""
+"Konflikt ___Format_0___ und ___Format_0___ Funktionen in ___Format_0___"
+
+#: src/functions/lint_debbuild/control_fields.sh:30
+msgid "Control field '%s' was found more than once."
+msgstr "Das Steuerfeld '___Format_0___' wurde mehr als einmal gefunden."
+
+#: src/functions/lint_debbuild/source.sh:105
+msgid "Couldn't find enough hashsums for '%s' under '%s'."
+msgstr ""
+"Konnte nicht genug Hashsums für '___Format_0___' unter '___Format_0___' "
+"finden."
+
+#: src/functions/integrity/generate_signature.sh:41
+msgid "Created signature file %s."
+msgstr "Erstellte Signaturdatei ___Format_0___."
+
+#: src/main.sh:503
+msgid "Creating package \"%s\"..."
+msgstr "Erstellen von Paket \"___ format_0 ___\" ..."
+
+#: src/main.sh:620
+msgid "Creating source package..."
+msgstr "Quellpaket erstellen ..."
+
+#: src/functions/source/git.sh:106 src/functions/source/svn.sh:95
+msgid "Creating working copy of %s %s repo..."
+msgstr "Erstellen von Arbeitskopie von ___Format_0___ ___Format_0___ Repo ..."
+
+#: src/functions/lint_debbuild/depends.sh:75
+msgid "Dependency '%s' under '%s' contains an invalid prefix: '%s'"
+msgstr ""
+"Abhängigkeit '___Format_0___' unter '___Format_0___' enthält ein ungültiges "
+"Präfix: '___Format_0___'"
+
+#: src/functions/lint_debbuild/depends.sh:69
+msgid "Dependency '%s' under '%s' contains more than one '!'."
+msgstr ""
+"Abhängigkeit '___Format_0___' unter '___Format_0___' enthält mehr als eins "
+"'!'."
+
+#: src/functions/lint_debbuild/arch.sh:56
+msgid "Detected invalid architecture '%s'. Please use '%s' instead."
+msgstr ""
+"Erkannte ungültige Architektur '___Format_0___'. Bitte verwenden Sie "
+"stattdessen '___Format_0___'."
+
+#: src/main.sh:1112
+msgid "Do not use the %s option. This option is only for internal use by %s."
+msgstr ""
+"Verwenden Sie nicht die Option ___Format_0___. Diese Option dient nur für "
+"die interne Verwendung durch ___Format_0___."
+
+#: src/functions/lint_package/dotfiles.sh:35
+msgid "Dotfile found in package root '%s'"
+msgstr "DOTFILE in Paket root '___Format_0___' gefunden"
+
+#: src/functions/source/file.sh:55
+msgid "Downloading %s..."
+msgstr "Herunterladen ___ format_0 ___..."
+
+#: src/main.sh:227
+msgid "Entering %s environment..."
+msgstr "Eingabe ___Format_0___ Umgebung ..."
+
+#: src/functions/util/extensions.sh:47
+msgid "Extension '%s' is missing a 'main' function"
+msgstr "Erweiterung '___Format_0___' fehlt eine \"Haupt\" -Funktion"
+
+#: src/functions/util/extensions.sh:34
+msgid "Extension '%s' is missing the 'main.sh' file."
+msgstr "Die Erweiterung '___Format_0___' fehlt die Datei 'main.sh'."
+
+#: src/functions/util/extensions.sh:31
+msgid "Extension '%s' isn't a directory."
+msgstr "Die Erweiterung '___Format_0___' ist kein Verzeichnis."
+
+#: src/functions/util/extensions.sh:28
+msgid "Extension '%s' was unable to be found."
+msgstr "Die Erweiterung '___Format_0___' konnte nicht gefunden werden."
+
+#: src/functions/lint_debbuild/package_function.sh:46
+msgid "Extra %s function for split package '%s'"
+msgstr "Zusätzliche ___Format_0___ Funktion für Split -Paket '___Format_0___'"
+
+#: src/functions/source/file.sh:136
+msgid "Extracting %s with %s"
+msgstr "Extrahieren ___Format_0___ mit ___Format_0___"
+
+#: src/functions/source.sh:73
+msgid "Extracting sources..."
+msgstr "Quellen extrahieren ..."
+
+#: src/functions/integrity/verify_checksum.sh:77
+#: src/functions/integrity/verify_signature.sh:66
+#: src/functions/integrity/verify_signature.sh:84
+#: src/functions/integrity/verify_signature.sh:87
+msgid "FAILED"
+msgstr "FEHLGESCHLAGEN"
+
+#: src/main.sh:539
+msgid "Failed to add %s file to package."
+msgstr "Nicht ___Format_0___ Datei zum Paket hinzufügen."
+
+#: src/functions/util/util.sh:114
+msgid "Failed to change to directory %s"
+msgstr "Es wurde nicht in das Verzeichnis ___Format_0___ geändert"
+
+#: src/main.sh:1399 src/main.sh:1405
+msgid "Failed to check missing build dependencies."
+msgstr "Überprüfung fehlgeschlagene Build -Abhängigkeiten nicht."
+
+#: src/main.sh:679
+msgid "Failed to create source package file."
+msgstr "Es wurde keine Quellpaketdatei erstellt."
+
+#: src/functions/util/util.sh:127
+msgid "Failed to create the directory $%s (%s)."
+msgstr "Das Verzeichnis $ ___ format_0___ (___Format_0___) nicht erstellt."
+
+#: src/functions/source/file.sh:144
+msgid "Failed to extract %s"
+msgstr "Es wurde nicht extrahiert ___Format_0___"
+
+#: src/main.sh:705
+msgid "Failed to install built package(s)."
+msgstr "Es wurde nicht zu erstellte Pakete (en) installiert."
+
+#: src/main.sh:1420 src/main.sh:1426
+msgid "Failed to install missing build dependencies."
+msgstr "Fehlgeschlagen fehlende Build -Abhängigkeiten."
+
+#: src/functions/util/extensions.sh:40 src/functions/util/extensions.sh:63
+msgid "Failed to load extension '%s'."
+msgstr "Die Erweiterung nicht geladen '___Format_0___'."
+
+#: src/main.sh:713
+msgid "Failed to mark built package(s) as automatically installed."
+msgstr ""
+"Fehlgeschlagene markierte erstellte Pakete (en) als automatisch installiert."
+
+#: src/main.sh:1440
+msgid "Failed to mark installed build dependencies as automatically installed."
+msgstr ""
+"Markierte nicht installierte Build -Abhängigkeiten als automatisch "
+"installiert."
+
+#: src/main.sh:1543
+msgid "Failed to remove build dependencies."
+msgstr "Es wurden keine Build -Abhängigkeiten entfernen."
+
+#: src/functions/integrity/generate_signature.sh:43
+msgid "Failed to sign package file %s."
+msgstr "Die Paketdatei fehlgeschlagen ___Format_0___."
+
+#: src/functions/util/util.sh:143
+msgid "Failed to source %s"
+msgstr "Fehlgeschlagene Quelle ___Format_0___"
+
+#: src/main.sh:250
+msgid "Failed to update %s from %s to %s"
+msgstr ""
+"Nicht aktualisiert ___Format_0___ von ___Format_0___ nach ___Format_0___"
+
+#: src/functions/source/git.sh:120
+msgid "Failure while creating working copy of %s %s repo"
+msgstr ""
+"Fehler beim Erstellen von Arbeitskopie von ___Format_0___ ___Format_0___ Repo"
+
+#: src/functions/source/file.sh:74
+msgid "Failure while downloading %s"
+msgstr "Fehler beim Herunterladen ___Format_0___"
+
+#: src/functions/source/git.sh:70 src/functions/source/git.sh:76
+#: src/functions/source/svn.sh:72
+msgid "Failure while downloading %s %s repo"
+msgstr "Fehler beim Herunterladen ___Format_0___ ___Format_0___ Repo"
+
+#: src/functions/source/git.sh:92 src/functions/source/svn.sh:81
+msgid "Failure while updating %s %s repo"
+msgstr "Fehler beim Aktualisieren ___Format_0___ ___Format_0___ Repo"
+
+#: src/functions/source/git.sh:114
+msgid "Failure while updating working copy of %s %s repo"
+msgstr ""
+"Fehler beim Aktualisieren der Arbeitskopie von ___Format_0___ ___Format_0___ "
+"Repo"
+
+#: src/main.sh:1536
+msgid "Finished making: %s"
+msgstr "Fertigerstellung: ___Format_0___"
+
+#: src/functions/source/file.sh:36 src/functions/source/local.sh:36
+msgid "Found %s"
+msgstr "Gefunden ___Format_0___"
+
+#: src/functions/lint_debbuild/source.sh:108
+msgid "Found too many hashsums for '%s' under '%s'."
+msgstr "Fanden zu viele Hashsums für '___Format_0___' unter '___Format_0___'."
+
+#: src/functions/lint_debbuild/source.sh:131
+#: src/functions/lint_debbuild/source.sh:133
+#: src/functions/lint_debbuild/source.sh:135
+#: src/functions/lint_debbuild/source.sh:137
+msgid "Found unused hash variable '%s'. Maybe add '%s'?"
+msgstr ""
+"Gefunden ungenutzte Hash -Variable '___Format_0___'. Vielleicht "
+"'___Format_0___' hinzufügen?"
+
+#: src/main.sh:523 src/main.sh:627
+msgid "Generating %s file..."
+msgstr "Generieren ___Format_0___ Datei ..."
+
+#: src/functions/integrity/generate_checksum.sh:90
+msgid "Generating checksums for source files..."
+msgstr "Generieren von Prüfsummen für Quelldateien ..."
+
+#: src/main.sh:1194
+msgid ""
+"How dare you! The enemy, the forefront of our demise, the bitter trash that "
+"one calls 'Pacstall'."
+msgstr ""
+"Wie kannst du es wagen! Der Feind, der Vordergrund unseres Todes, der "
+"bittere Müll, den man \"Pacstall\" nennt."
+
+#: src/main.sh:693
+msgid "Installing %s package group..."
+msgstr "Installieren ___Format_0___ Paketgruppe ..."
+
+#: src/main.sh:1416
+msgid "Installing missing build dependencies..."
+msgstr "Installieren fehlender Build -Abhängigkeiten ..."
+
+#: src/main.sh:691
+msgid "Installing package %s..."
+msgstr "Installieren von Paket ___ format_0 ___..."
+
+#: src/functions/lint_debbuild/pkgrel.sh:39
+msgid "Invalid characters in %s."
+msgstr "Ungültige Zeichen in ___Format_0___."
+
+#: src/functions/integrity/generate_checksum.sh:105
+msgid "Invalid integrity algorithm '%s' specified."
+msgstr "Ungültiger Integritätsalgorithmus '___Format_0___' angegeben."
+
+#: src/main.sh:385
+msgid "Invalid value for %s: %s"
+msgstr "Ungültiger Wert für ___Format_0___: ___Format_0___"
+
+#: src/main.sh:1195
+msgid ""
+"It's sad to see that you've resorted to this, best of wishes as you reach "
+"your ultimatum of doom."
+msgstr ""
+"Es ist traurig zu sehen, dass Sie darauf zurückgegriffen haben, die besten "
+"Wünsche, wenn Sie Ihr Ultimatum of Doom erreichen."
+
+#: src/main.sh:1326 src/main.sh:1342
+msgid "Leaving %s environment."
+msgstr "Verlassen ___Format_0___ Umgebung."
+
+#: src/main.sh:1470
+msgid "Loading extensions..."
+msgstr "Verlängerungen laden ..."
+
+#: src/main.sh:1346
+msgid "Making package: %s"
+msgstr "Paket machen: ___Format_0___"
+
+#: src/main.sh:710
+msgid "Marking built package(s) as automatically installed..."
+msgstr "Markierende Pakete (en) als automatisch installiert ..."
+
+#: src/main.sh:1437
+msgid ""
+"Marking newly installed build dependencies as automatically installed..."
+msgstr ""
+"Markieren neu installierter Build -Abhängigkeiten als automatisch "
+"installiert ..."
+
+#: src/main.sh:497
+msgid "Missing %s directory."
+msgstr "Fehlende ___Format_0___ Verzeichnis."
+
+#: src/functions/lint_debbuild/package_function.sh:51
+msgid "Missing %s function for split package '%s'"
+msgstr "Fehlende ___Format_0___ Funktion für Split -Paket '___Format_0___'"
+
+#: src/functions/lint_debbuild/package_function.sh:41
+msgid "Missing %s function in %s"
+msgstr "Fehlen ___Format_0___ Funktion in ___Format_0___"
+
+#: src/functions/lint_debbuild/maintainer.sh:9
+msgid ""
+"More than one maintainer was specified. This will be an error in a future "
+"release."
+msgstr ""
+"Es wurde mehr als ein Betreuer angegeben. Dies wird ein Fehler in einer "
+"zukünftigen Veröffentlichung sein."
+
+#: src/functions/lint_debbuild/depends.sh:93
+msgid "More than one version restrictor was specified for %s: %s"
+msgstr ""
+"Mehr als eine Versionsrestriktor wurde für ___Format_0___: ___Format_0___ "
+"angegeben"
+
+#: src/functions/integrity/verify_checksum.sh:68
+msgid "NOT FOUND"
+msgstr "Nicht gefunden"
+
+#: src/functions/integrity/verify_signature.sh:109
+msgid "One or more PGP signatures could not be verified!"
+msgstr "Ein oder mehrere PGP -Signaturen konnten nicht verifiziert werden!"
+
+#: src/functions/integrity/verify_checksum.sh:101
+msgid "One or more files did not pass the validity check!"
+msgstr ""
+"Eine oder mehrere Dateien haben die Gültigkeitsprüfung nicht bestanden!"
+
+#: src/functions/lint_package/file_names.sh:36
+msgid "Package contains paths with newlines"
+msgstr "Das Paket enthält Pfade mit Newlines"
+
+#: src/functions/lint_package/build_references.sh:36
+msgid "Package contains reference to %s"
+msgstr "Paket enthält Referenz auf ___Format_0___"
+
+#: src/functions/lint_debbuild/depends.sh:100
+msgid "Package dependency '%s' contains more than one ':'."
+msgstr "Paketabhängigkeit '___Format_0___' enthält mehr als eins ':'."
+
+#: src/main.sh:1532
+msgid "Package directory is ready."
+msgstr "Paketverzeichnis ist fertig."
+
+#: src/main.sh:758
+msgid "Part of the package group has already been built. (use %s to overwrite)"
+msgstr ""
+"Ein Teil der Paketgruppe wurde bereits gebaut. (Verwenden Sie "
+"___Format_0___, um zu überschreiben)"
+
+#: src/functions/integrity/verify_checksum.sh:75
+#: src/functions/integrity/verify_signature.sh:90
+msgid "Passed"
+msgstr "Bestanden"
+
+#: src/functions/integrity/verify_signature.sh:115
+msgid "Please make sure you really trust them."
+msgstr "Bitte stellen Sie sicher, dass Sie ihnen wirklich vertrauen."
+
+#: src/main.sh:1541
+msgid "Removing build dependencies installed for this build..."
+msgstr ""
+"Entfernen von Build -Abhängigkeiten, die für diesen Build installiert "
+"sind ..."
+
+#: src/main.sh:1487 src/main.sh:1511
+msgid "Removing existing %s directory..."
+msgstr "Entfernen von vorhandenem ___Format_0___ Verzeichnis ..."
+
+#: src/functions/lint_debbuild/pkglist.sh:38
+msgid "Requested package %s is not provided in %s"
+msgstr ""
+"Angefordertes Paket ___Format_0___ ist in ___Format_0___ nicht bereitgestellt"
+
+#: src/functions/source.sh:40
+msgid "Retrieving sources..."
+msgstr "Quellen abrufen ..."
+
+#: src/main.sh:1107
+msgid ""
+"Running %s as root is not allowed as it can cause permanent,\\ncatastrophic "
+"damage to your system."
+msgstr ""
+"Ausführen von ___Format_0___ als Stammfleisch ist nicht zulässig, da es "
+"dauerhafte, \\ ncatastrophe Schäden an Ihrem System verursachen kann."
+
+#: src/main.sh:510
+msgid "Running post-packaging hooks..."
+msgstr "Ausführen von Haken nach dem Packen ..."
+
+#: src/functions/integrity/verify_signature.sh:131
+#: src/functions/integrity/verify_signature.sh:194
+msgid "SIGNATURE NOT FOUND"
+msgstr "Signatur nicht gefunden"
+
+#: src/functions/integrity/verify_signature.sh:144
+msgid "SOURCE FILE NOT FOUND"
+msgstr "Quelldatei nicht gefunden"
+
+#: src/main.sh:917
+msgid ""
+"See easydeb(8) for information on all available options and links for "
+"obtaining support."
+msgstr ""
+"Informationen zu allen verfügbaren Optionen und Links finden Sie in Easydeb "
+"(8), um Unterstützung zu erhalten."
+
+#: src/main.sh:519
+msgid "Setting up package metadata..."
+msgstr "Einrichten von Paketmetadaten ..."
+
+#: src/functions/integrity/generate_signature.sh:58
+msgid "Signing package(s)..."
+msgstr "Unterzeichnungspaket (en) ..."
+
+#: src/main.sh:1372
+msgid "Signing package..."
+msgstr "Unterzeichnungspaket ..."
+
+#: src/main.sh:1196
+msgid ""
+"Since you apparently want to go and use Pacstall, go ahead and pass the "
+"following to confirm your actions:"
+msgstr ""
+"Da Sie anscheinend Pacstall verwenden möchten, geben Sie Folgendes weiter, "
+"um Ihre Aktionen zu bestätigen:"
+
+#: src/functions/integrity/verify_checksum.sh:63
+msgid "Skipped"
+msgstr "Übersprungen"
+
+#: src/functions/integrity.sh:34
+msgid "Skipping all source file integrity checks."
+msgstr "Überspringen Sie alle Quelldatei -Integritätsprüfungen."
+
+#: src/main.sh:1383
+msgid "Skipping dependency checks."
+msgstr "Abhängigkeitsprüfungen überspringen."
+
+#: src/functions/integrity.sh:39
+msgid "Skipping verification of source file PGP signatures."
+msgstr "Überspringen der Überprüfung der Quelldatei PGP -Signaturen."
+
+#: src/functions/integrity.sh:36
+msgid "Skipping verification of source file checksums."
+msgstr "Überspringen der Überprüfung der Quelldateiprüfungen."
+
+#: src/main.sh:1376
+msgid "Source package created: %s"
+msgstr "Quellpaket erstellt: ___Format_0___"
+
+#: src/functions/lint_debbuild/source.sh:74
+msgid "Sources were listed but no hashes could be found."
+msgstr ""
+"Quellen wurden aufgeführt, aber es konnten kein Hashes gefunden werden."
+
+#: src/functions/lint_debbuild/source.sh:45
+msgid "Sparse arrays are not allowed for source"
+msgstr "Spärliche Arrays sind für die Quelle nicht zulässig"
+
+#: src/main.sh:234 src/main.sh:333
+msgid "Starting %s()..."
+msgstr "Start ___ format_0 ___ () ..."
+
+#: src/functions/util/source.sh:164
+msgid "The download program %s is not installed."
+msgstr "Das Download -Programm ___Format_0___ ist nicht installiert."
+
+#: src/main.sh:1455
+msgid "The following build dependencies are missing:"
+msgstr "Die folgenden Build -Abhängigkeiten fehlen:"
+
+#: src/main.sh:909
+msgid "The following can be used to print easydeb-styled messages:"
+msgstr ""
+"Das Folgende kann verwendet werden, um Nachrichten im EasyDeb-Stil zu "
+"drucken:"
+
+#: src/main.sh:901
+msgid ""
+"The following options can modify the behavior of APT during package and "
+"dependency installation:"
+msgstr ""
+"Die folgenden Optionen können das Verhalten von APT während der Paket- und "
+"Abhängigkeitsinstallation ändern:"
+
+#: src/main.sh:906
+msgid ""
+"The following options can modify the behavior of privilege escalation when "
+"it is called:"
+msgstr ""
+"Die folgenden Optionen können das Verhalten der Berechtigungskalation "
+"ändern, wenn es aufgerufen wird:"
+
+#: src/main.sh:1268
+msgid "The key %s does not exist in your keyring."
+msgstr "Der Schlüssel ___Format_0___ existiert nicht in Ihrem Schlüsselring."
+
+#: src/main.sh:749
+msgid ""
+"The package group has already been built, installing existing packages..."
+msgstr ""
+"Die Paketgruppe wurde bereits erstellt und installiert vorhandene Pakete ..."
+
+#: src/main.sh:753
+msgid "The package group has already been built. (use %s to overwrite)"
+msgstr ""
+"Die Paketgruppe wurde bereits gebaut. (Verwenden Sie ___Format_0___, um zu "
+"überschreiben)"
+
+#: src/main.sh:1270
+msgid "There is no key in your keyring."
+msgstr "Es gibt keinen Schlüssel in Ihrem Schlüsselring."
+
+#: src/main.sh:1461
+msgid "Try running '%s'."
+msgstr "Versuchen Sie, '___Format_0___' auszuführen."
+
+#: src/main.sh:266
+msgid "Unable to find source file %s."
+msgstr "Quelldatei nicht finden ___Format_0___."
+
+#: src/functions/executable/vcs.sh:45 src/functions/util/source.sh:155
+msgid "Unknown download protocol: %s"
+msgstr "Unbekannter Download -Protokoll: ___Format_0___"
+
+#: src/functions/source/git.sh:60 src/functions/source/svn.sh:62
+msgid "Unrecognized reference: %s"
+msgstr "Nicht erkannte Referenz: ___Format_0___"
+
+#: src/main.sh:256
+msgid "Updated version: %s"
+msgstr "Aktualisierte Version: ___Format_0___"
+
+#: src/functions/source/git.sh:89 src/functions/source/svn.sh:77
+msgid "Updating %s %s repo..."
+msgstr "Aktualisieren ___Format_0___ ___Format_0___ Repo ..."
+
+#: src/main.sh:880
+msgid "Usage: %s [options]"
+msgstr "Verwendung: ___Format_0___ [Optionen]"
+
+#: src/main.sh:1480
+msgid "Using existing %s tree"
+msgstr "Verwenden Sie den vorhandenen ___Format_0___ Baum"
+
+#: src/functions/integrity/verify_checksum.sh:94
+msgid "Validating %s files with %s..."
+msgstr "Validierung ___Format_0___ Dateien mit ___ format_0 ___..."
+
+#: src/functions/lint_debbuild/distro_dependencies.sh:13
+msgid "Variable '%s' is not allowed to appear in DEBBUILDs."
+msgstr "Variable '___Format_0___' darf in Debbuilds nicht erscheinen."
+
+#: src/functions/integrity/verify_signature.sh:33
+msgid "Verifying source file signatures with %s..."
+msgstr "Überprüfung der Quelldatei -Signaturen mit ___ format_0 ___..."
+
+#: src/functions/lint_debbuild/depends.sh:124
+msgid "Version restrictor %s in %s isn't allowed on %s."
+msgstr ""
+"Version Restrictor ___Format_0___ in ___Format_0___ ist auf ___Format_0___ "
+"nicht zulässig."
+
+#: src/functions/integrity/verify_signature.sh:93
+#: src/functions/integrity/verify_signature.sh:97
+msgid "WARNING:"
+msgstr "WARNUNG:"
+
+#: src/functions/integrity/verify_signature.sh:114
+msgid "Warnings have occurred while verifying the signatures."
+msgstr "Bei der Überprüfung der Unterschriften sind Warnungen aufgetreten."
+
+#: src/functions/util/util.sh:130
+msgid "You do not have write permission for the directory $%s (%s)."
+msgstr ""
+"Sie haben keine Schreibberechtigung für das Verzeichnis $ ___ format_0___ "
+"(___Format_0___)."
+
+#: src/main.sh:1441
+msgid "You may need to run 'apt-mark auto' with the following packages:"
+msgstr ""
+"Möglicherweise müssen Sie mit den folgenden Paketen \"APT-Mark Auto\" "
+"ausführen:"
+
+#: src/functions/integrity/verify_signature.sh:204
+msgid "_"
+msgstr "_"
+
+#: src/functions/integrity/verify_signature.sh:75
+msgid "bad signature from public key"
+msgstr "Schlechte Signatur aus dem öffentlichen Schlüssel"
+
+#: src/main.sh:878
+msgid "easydeb takes DEBBUILD files and creates archives installable via APT"
+msgstr ""
+"Easydeb nimmt Debbuild -Dateien auf und erstellt Archive über APT "
+"installierbar"
+
+#: src/functions/integrity/verify_signature.sh:78
+msgid "error during signature verification"
+msgstr "Fehler während der Signaturüberprüfung"
+
+#: src/functions/util/parseopts.sh:134 src/functions/util/parseopts.sh:187
+msgid "invalid option"
+msgstr "Ungültige Option"
+
+#: src/functions/integrity/verify_signature.sh:87
+msgid "invalid public key"
+msgstr "Ungültiger öffentlicher Schlüssel"
+
+#: src/functions/util/parseopts.sh:148
+msgid "option '%s' does not allow an argument"
+msgstr "Die Option '___Format_0___' erlaubt kein Argument"
+
+#: src/functions/util/parseopts.sh:81
+msgid "option '%s' is ambiguous; possibilities:"
+msgstr "Option '___Format_0___' ist mehrdeutig; Möglichkeiten:"
+
+#: src/functions/util/parseopts.sh:166
+msgid "option '%s' requires an argument"
+msgstr "Option '___Format_0___' erfordert ein Argument"
+
+#: src/functions/util/parseopts.sh:112
+msgid "option requires an argument"
+msgstr "Option erfordert ein Argument"
+
+#: src/functions/lint_debbuild/pkgdesc.sh:10
+msgid "pkgdesc cannot be empty."
+msgstr "PKGDESC kann nicht leer sein."
+
+#: src/functions/lint_debbuild/pkgdesc.sh:5
+msgid "pkgdesc must be set."
+msgstr "PKGDESC muss festgelegt werden."
+
+#: src/functions/lint_debbuild/pkgdesc.sh:15
+msgid "pkgdesc must contain characters other than spaces."
+msgstr "PKGDESC muss andere Zeichen als Leerzeichen enthalten."
+
+#: src/main.sh:240
+msgid "pkgver() generated an invalid version: %s"
+msgstr "pkgver () generierte eine ungültige Version: ___Format_0___"
+
+#: src/functions/integrity/verify_signature.sh:72
+msgid "public key %s has been revoked"
+msgstr "Der öffentliche Schlüssel ___Format_0___ wurde widerrufen"
+
+#: src/functions/integrity/verify_signature.sh:97
+msgid "the key has expired."
+msgstr "Der Schlüssel ist abgelaufen."
+
+#: src/functions/integrity/verify_signature.sh:84
+msgid "the public key %s is not trusted"
+msgstr "Der öffentliche Schlüssel ___Format_0___ ist nicht vertrauenswürdig"
+
+#: src/functions/integrity/verify_signature.sh:93
+msgid "the signature has expired."
+msgstr "Die Signatur ist abgelaufen."
+
+#: src/functions/integrity/verify_signature.sh:69
+msgid "unknown public key"
+msgstr "Unbekannter öffentlicher Schlüssel"

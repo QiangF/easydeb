@@ -21,6 +21,15 @@ prepare:
 	sed -i 's|$$$${EASYDEB_VERSION}|$(CURRENT_VERSION)|' man/easydeb.8.adoc
 	sed -i 's|$$$${EASYDEB_VERSION}|$(CURRENT_VERSION)|' man/debbuild.5.adoc
 
+# Compile and install .mo files
+install-messages-translations:
+       @for po in po/easydeb/*.po; do \
+               lang=$$(basename "$$po" .po); \
+               target="$(DESTDIR)/usr/share/locale/$$lang/LC_MESSAGES/easydeb.mo"; \
+               install -d "$$(dirname "$$target")"; \
+               msgfmt -o "$$target" "$$po"; \
+       done
+
 package:
 	# easydeb.
 	install -Dm 644 ./completions/easydeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/easydeb'
