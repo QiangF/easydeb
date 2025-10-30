@@ -66,10 +66,10 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
   Disable colored output from easydeb. Programs called in the DEBBUILD may still display color though.
 
 *--print-control*::
-  Prints a generated control file and exits.
+  Prints a generated control file and exits. Broken with split packages.
 
 *--print-srcinfo*::
-  Prints a generated SRCINFO file and exits.
+  Prints a generated SRCINFO file and exits. Broken with split packages.
 
 *--skip-pgp-check*::
   Skips verification of downloaded sources against specified PGP signatures.
