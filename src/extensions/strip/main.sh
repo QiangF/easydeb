@@ -14,7 +14,7 @@ main() {
 
     for file_iter in "${files[@]}"; do
         if file "${file_iter}" | grep -q 'ELF'; then
-            strip "${file_iter}"
+            strip "${file_iter}" || warning "Failed to strip ${file_iter}"
         fi
     done
 }
