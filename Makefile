@@ -56,25 +56,24 @@ install-man-translations: translate-manpages
 	done
 
 package:
-	# easydeb.
+	# bash completions
 	install -Dm 644 ./completions/easydeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/easydeb'
-	
+	# easydeb
 	cd src/
 	install -Dm 755 ./main.sh '$(DESTDIR)/usr/bin/easydeb'
-	
+	# functions
 	cd functions/
-	find ./ -type f -exec install -Dm 755 '{}' '$(DESTDIR)/usr/share/easydeb/{}' \;
+	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/share/easydeb/{}' \;
 	cd ../
-	
+	# extensions
 	cd extensions/
 	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/lib/easydeb/{}' \;
 	cd ../
-	
+	# conf
 	install -Dm 644 ./easydeb.conf '$(DESTDIR)/etc/easydeb.conf'
+	# easydeb-template
 	install -Dm 755 ./easydeb-template '$(DESTDIR)/usr/bin/easydeb-template'
-	
 	cd ../
-	
 	# man pages
 	asciidoctor -b manpage man/easydeb.8.adoc -o "$(DESTDIR)/usr/share/man/man8/easydeb.8"
 	asciidoctor -b manpage man/easydeb-extension.5.adoc -o "$(DESTDIR)/usr/share/man/man5/easydeb-extension.5"

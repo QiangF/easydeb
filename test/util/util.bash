@@ -17,7 +17,7 @@ setup() {
         export LIBRARY="$PREFIX/src/functions"
         export EASYDEB_CONF="$PREFIX/src/easydeb.conf"
         export EXTENSIONS_DIR="$PREFIX/src/extensions"
-        "$PREFIX/src/main.sh" "$@"
+        bash "$PREFIX/src/main.sh" "$@"
         return "$?"
     }
 
