@@ -61,7 +61,7 @@ generate_one_checksum() {
 		proto="$(get_protocol "$netfile")"
 
 		case $proto in
-			git|svn)
+			git|svn|hg)
 				sum="SKIP"
 				;;
 			*)
