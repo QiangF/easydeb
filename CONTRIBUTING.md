@@ -2,9 +2,7 @@
 Welcome! We're glad you're looking into contributing to easydeb - we can always use some extra hands to get things moving, and your help is greatly appreciated.
 
 ## Translations
-If you'd like to help with translations for the easydeb project, visit the [Weblate page](https://weblate.easydeb.org/projects/easydeb/easydeb).
 
-[![Translation status](https://weblate.easydeb.org/widgets/easydeb/-/easydeb/multi-auto.svg)](https://weblate.easydeb.org/projects/easydeb/easydeb)
 
 ## Code contributions
 
@@ -56,33 +54,4 @@ done
 #### Indentation
 For indentation, we use four spaces, formatted as space characters. Not all code currently follows this guideline, though all new code needs to follow such.
 
-### Running unit tests
-All PRs on GitHub automatically run through GitHub Actions to ensure that your code is working properly.
 
-If preferred, you can also first run unit tests before pushing your changes.
-
-#### Needed packages
-To run unit tests, you'll need [Toast](https://github.com/stepchowfun/toast) installed.
-
-##### MPR
-[Toast is available on the MPR](https://mpr.easydeb.org/packages/toast) if you want to install Toast with easydeb. You'll likely also need the latest version of the Rust compiler toolchain, which is [also available on the MPR](https://mpr.easydeb.org/packages/rustc).
-
-```sh
-# Rust toolchain.
-# Note that this may take several hours to build.
-git clone 'https://mpr.easydeb.org/rustc'
-cd rustc/
-easydeb -si
-
-# Toast.
-git clone 'https://mpr.easydeb.org/toast'
-cd toast/
-easydeb -si
-```
-
-##### Prebuilt-MPR
-Rust and Toast can take a while to build, which some users may wish to avoid. If you'd prefer to have a prebuilt package, which remediates this issue, you can obtain Toast from the [Prebuilt-MPR](https://docs.easydeb.org/prebuilt-mpr). After setting up the Prebuilt-MPR, just run the following to install Toast:
-
-```sh
-sudo apt install toast
-```
