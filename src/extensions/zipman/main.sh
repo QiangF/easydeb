@@ -19,11 +19,7 @@ main() {
         msg2 "Compressing man pages..."
 
         for manpage in "${man_pages[@]}"; do
-            if [[ "${manpage##*.}" != "gz" ]]; then
-                if ! gzip -9n "${manpage}"; then
-                    warning "Failed to compress man page: ${manpage}"
-                fi
-            fi
+            gzip -9n "${manpage}" || warning "Failed to compress man page: ${manpage}"
         done
     fi
 }
