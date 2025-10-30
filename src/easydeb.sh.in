@@ -1424,7 +1424,7 @@ else
 	# packages before running 'apt-mark auto'.
 	if (( NOCHECK == 0 )); then
 		# Check both makedepends and checkdepends when --no-check is not used
-		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
+		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${optmakedepends[@]}" "${makedepends[@]}" "${checkdepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
@@ -1432,7 +1432,7 @@ else
 		fi
 	else
 		# Check only makedepends when --no-check is used
-		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}")" ; then
+		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${optmakedepends[@]}" "${makedepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
@@ -1449,13 +1449,13 @@ else
 			msg "$(gettext "Installing missing build dependencies...")"
 			if (( NOCHECK == 0 )); then
 				# Install both makedepends and checkdepends
-				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
+				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${optmakedepends[@]}" "${makedepends[@]}" "${checkdepends[@]}"; then
 					error "$(gettext "Failed to install missing build dependencies.")"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi
 			else
 				# Install only makedepends when --no-check is used
-				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}"; then
+				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${optmakedepends[@]}" "${makedepends[@]}"; then
 					error "$(gettext "Failed to install missing build dependencies.")"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi
