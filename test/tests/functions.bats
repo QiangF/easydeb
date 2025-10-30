@@ -19,7 +19,7 @@ load ../util/util
     debbuild string pkgdesc "package description"
     debbuild array arch any
     remove_function "prepare"
-    echo -e '\nprepare() { false; }' >> PKGBUILD
+    echo -e '\nprepare() { false; }' >> DEBBUILD
     debbuild clean
     run easydeb -d
     [[ "${status}" == "4" ]]

@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_PKGBUILD_ARCH_SH" ]] && return
-LIBMAKEPKG_LINT_PKGBUILD_ARCH_SH=1
+[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_ARCH_SH" ]] && return
+LIBMAKEPKG_LINT_DEBBUILD_ARCH_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
@@ -75,7 +75,7 @@ lint_arch() {
 	for debbuild_variable in "${debbuild_schema_arch_arrays[@]}"; do
 		for a in "${arch[@]}"; do
 			if echo "${a}" | grep -q "${debbuild_variable}"; then
-				error "$(gettext "Architecture '%s' cannot contain PKGBUILD variable reference '%s'.")" "${a}" "${debbuild_variable}"
+				error "$(gettext "Architecture '%s' cannot contain DEBBUILD variable reference '%s'.")" "${a}" "${debbuild_variable}"
 				ret=1
 			fi
 		done

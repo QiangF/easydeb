@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_PKGBUILD_CHANGELOG_SH" ]] && return
-LIBMAKEPKG_LINT_PKGBUILD_CHANGELOG_SH=1
+[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_CHANGELOG_SH" ]] && return
+LIBMAKEPKG_LINT_DEBBUILD_CHANGELOG_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 

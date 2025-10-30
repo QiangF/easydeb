@@ -25,7 +25,7 @@ use Module::Load;
 use Module::Load::Conditional qw(can_load);
 
 my %opts = (
-	input => 'PKGBUILD',
+	input => 'DEBBUILD',
 	template_dir => ['/usr/share/makepkg-template'],
 );
 
@@ -174,7 +174,7 @@ sub usage {
 	print  gettext("makepkg-template [options]\n");
 	print "\n";
 	print  gettext("Options:\n");
-	printf(gettext("  --input, -p <file>    Build script to read (default: %s)\n"), 'PKGBUILD');
+	printf(gettext("  --input, -p <file>    Build script to read (default: %s)\n"), 'DEBBUILD');
 	print  gettext("  --output, -o <file>   file to output to (default: input file)\n");
 	print  gettext("  --newest, -n          update templates to newest version\n");
 	print  gettext("                        (default: use version specified in the template markers)\n");

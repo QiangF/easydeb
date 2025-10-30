@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   lint_debbuild.sh - functions for detecting PKGBUILD errors
+#   lint_debbuild.sh - functions for detecting DEBBUILD errors
 #
 #   Copyright (c) 2015-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_PKGBUILD_SH" ]] && return
-LIBMAKEPKG_LINT_PKGBUILD_SH=1
+[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_SH" ]] && return
+LIBMAKEPKG_LINT_DEBBUILD_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 

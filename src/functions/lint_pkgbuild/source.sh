@@ -18,9 +18,9 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_PKGBUILD_SOURCE_SH" ]] && return
+[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_SOURCE_SH" ]] && return
 
-LIBMAKEPKG_LINT_PKGBUILD_SOURCE_SH=1
+LIBMAKEPKG_LINT_DEBBUILD_SOURCE_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 source "$LIBRARY/util/message.sh"
 
@@ -55,7 +55,7 @@ lint_source() {
 		mapfile -O "${#source_vars[@]}" -t source_vars < <(printf '%s\n' "${env_keys[@]}" | grep -E ".+_source_${arch_name}\$" | head -c -1)
 	done
 
-	# Get a list of hash variables that are used in the PKGBUILD.
+	# Get a list of hash variables that are used in the DEBBUILD.
 	for hashtype in "${known_hash_algos[@]}"; do
 		if in_array "${hashtype}sums" "${env_keys[@]}"; then
 			hash_variables+=("${hashtype}sums")
@@ -75,7 +75,7 @@ lint_source() {
 		return 1
 	fi
 
-	# Check that each source item has a matching hash item for each hash type used in the PKGBUILD, and that the hash array length is equal to the source length.
+	# Check that each source item has a matching hash item for each hash type used in the DEBBUILD, and that the hash array length is equal to the source length.
 	for src in "${source_vars[@]}"; do
 		distro="$(echo "${src}" | sed 's|source.*||' | sed 's|_$||')"
 		arch_name="$(echo "${src}" | sed 's|.*source||' | sed 's|^_||')"

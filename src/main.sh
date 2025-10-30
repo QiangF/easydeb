@@ -45,7 +45,7 @@ unset GREP_OPTIONS
 
 declare -r makepkg_program_name="easydeb"
 declare -r confdir='/etc'
-declare -r BUILDSCRIPT='PKGBUILD'
+declare -r BUILDSCRIPT='DEBBUILD'
 declare -r startdir="$(pwd -P)"
 
 # Values in the '{}' format here are automatically substituted at build time in the Makefile.
@@ -88,7 +88,7 @@ IGNOREARCH=0
 INFAKEROOT=0
 INSTALL=0
 LOGGING=0
-LINTPKGBUILD=0
+LINTDEBBUILD=0
 MPR_CHECK=0
 EASYDEB_MESSAGE=''
 EASYDEB_MESSAGE_TYPE=''
@@ -117,7 +117,7 @@ SYNCDEPS=0
 VERIFYSOURCE=0
 CONTROL_FIELDS=()
 
-# A default list of extensions to load, these extensions are included with easydeb. This is a publically-exposed variable for PKGBUILDs that can be overwritten.
+# A default list of extensions to load, these extensions are included with easydeb. This is a publically-exposed variable for DEBBUILDs that can be overwritten.
 extensions=(
 	'strip'
 	'zipman'
@@ -224,7 +224,7 @@ enter_fakeroot() {
 }
 
 # Automatically update pkgver variable if a pkgver() function is provided
-# Re-sources the PKGBUILD afterwards to allow for other variables that use $pkgver
+# Re-sources the DEBBUILD afterwards to allow for other variables that use $pkgver
 update_pkgver() {
 	msg "$(gettext "Starting %s()...")" "pkgver"
 	newpkgver=$(run_function_safe pkgver)
@@ -233,7 +233,7 @@ update_pkgver() {
 	fi
 	if ! check_pkgver "$newpkgver"; then
 		error "$(gettext "pkgver() generated an invalid version: %s")" "$newpkgver"
-		exit $E_PKGBUILD_ERROR
+		exit $E_DEBBUILD_ERROR
 	fi
 
 	if [[ -n $newpkgver && $newpkgver != "$pkgver" ]]; then
@@ -244,7 +244,7 @@ update_pkgver() {
 			if ! printf '%s\n' "${buildfile[@]}" > "$BUILDFILE"; then
 				error "$(gettext "Failed to update %s from %s to %s")" \
 						"pkgver" "$pkgver" "$newpkgver"
-				exit $E_PKGBUILD_ERROR
+				exit $E_DEBBUILD_ERROR
 			fi
 			source_safe "$BUILDFILE"
 			local fullver=$(get_full_version)
@@ -378,7 +378,7 @@ write_kv_pair() {
 	for val in "$@"; do
 		if [[ $val = *$'\n'* ]]; then
 			error "$(gettext "Invalid value for %s: %s")" "$key" "$val"
-			exit $E_PKGBUILD_ERROR
+			exit $E_DEBBUILD_ERROR
 		fi
 		printf "%s = %s\n" "$key" "$val"
 	done
@@ -868,14 +868,14 @@ check_distro_variables() {
 usage() {
 	printf "easydeb (%s)\n" "${EASYDEB_VERSION}"
 	echo
-	printf -- "$(gettext "easydeb takes PKGBUILD files and creates archives installable via APT")\n"
+	printf -- "$(gettext "easydeb takes DEBBUILD files and creates archives installable via APT")\n"
 	echo
 	printf -- "$(gettext "Usage: %s [options]")\n" "easydeb"
 	echo
 	printf -- "$(gettext "Common options:")\n"
 	printf -- "$(gettext "  -A, --ignore-arch     Ignore errors about mismatching architectures")\n"
 	printf -- "$(gettext "  -d, --no-deps         Skip all dependency checks")\n"
-	printf -- "$(gettext "  -F, --file, -p        Specify a location to the build file (defaults to 'PKGBUILD')")\n"
+	printf -- "$(gettext "  -F, --file, -p        Specify a location to the build file (defaults to 'DEBBUILD')")\n"
 	printf -- "$(gettext "  -g, --gen-integ       Generate hashes for source files")\n"
 	printf -- "$(gettext "  -h, --help            Show this help menu and exit")\n"
 	printf -- "$(gettext "  -H, --field           Append the packaged control file with custom control fields")\n"
@@ -883,9 +883,9 @@ usage() {
 	printf -- "$(gettext "  -V, --version         Show version information and exit")\n"
 	printf -- "$(gettext "  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build")\n"
 	printf -- "$(gettext "  -s, --sync-deps       Install missing dependencies")\n"
-	printf -- "$(gettext "  --lint                Link the PKGBUILD for conformity requirements")\n"
-	printf -- "$(gettext "  --no-build            Skip running of the 'build()' function in the PKGBUILD")\n"
-	printf -- "$(gettext "  --no-check            Skip running of the 'check()' function in the PKGBUILD")\n"
+	printf -- "$(gettext "  --lint                Link the DEBBUILD for conformity requirements")\n"
+	printf -- "$(gettext "  --no-build            Skip running of the 'build()' function in the DEBBUILD")\n"
+	printf -- "$(gettext "  --no-check            Skip running of the 'check()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-color            Disable colored output")\n"
 	printf -- "$(gettext "  --print-control       Print a generated control file and exit")\n"
 	printf -- "$(gettext "  --print-srcinfo       Print a generated .SRCINFO file and exit")\n"
@@ -977,7 +977,7 @@ while true; do
 		-V|--version)            version; exit $E_OK ;;
 		-r|--rm-deps)            RMDEPS=1 ;;
 		-s|--sync-deps)          SYNCDEPS=1 ;;
-		--lint)                  LINTPKGBUILD=1 ;;
+		--lint)                  LINTDEBBUILD=1 ;;
 		--mpr-check|--dur-check) mpr_check; exit $E_OK ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
@@ -1135,17 +1135,17 @@ done
 BUILDFILE=${BUILDFILE:-$BUILDSCRIPT}
 if [[ ! -f $BUILDFILE ]]; then
 	error "$(gettext "%s does not exist.")" "$BUILDFILE"
-	exit $E_PKGBUILD_ERROR
+	exit $E_DEBBUILD_ERROR
 
 else
 	if [[ $(<"$BUILDFILE") = *$'\r'* ]]; then
 		error "$(gettext "%s contains %s characters and cannot be sourced.")" "$BUILDFILE" "CRLF"
-		exit $E_PKGBUILD_ERROR
+		exit $E_DEBBUILD_ERROR
 	fi
 
 	if [[ ! $BUILDFILE -ef $PWD/${BUILDFILE##*/} ]]; then
 		error "$(gettext "%s must be in the current working directory.")" "$BUILDFILE"
-		exit $E_PKGBUILD_ERROR
+		exit $E_DEBBUILD_ERROR
 	fi
 
 	if [[ ${BUILDFILE:0:1} != "/" ]]; then
@@ -1162,8 +1162,8 @@ read_env
 # We don't set to 'pkgbase' yet so that we don't lint that variable when the user didn't set it.
 _pkgbase="${pkgbase:-${pkgname[0]}}"
 
-# check the PKGBUILD for some basic requirements
-lint_debbuild || exit $E_PKGBUILD_ERROR
+# check the DEBBUILD for some basic requirements
+lint_debbuild || exit $E_DEBBUILD_ERROR
 
 # Now we can set 'pkgbase'.
 pkgbase="${_pkgbase}"
@@ -1187,7 +1187,7 @@ if ! (( "${DESTROYSYSTEM}" )); then
 fi
 
 # Exit regardless of sucess status if '--lint' was passed.
-(( "${LINTPKGBUILD}" )) && exit
+(( "${LINTDEBBUILD}" )) && exit
 
 if (( !SOURCEONLY && !PRINTSRCINFO )); then
 	merge_arch_attrs
@@ -1220,14 +1220,14 @@ if have_function pkgver; then
 	PKGVERFUNC=1
 fi
 
-# check we have the software required to process the PKGBUILD
+# check we have the software required to process the DEBBUILD
 check_software || exit $E_MISSING_MAKEPKG_DEPS
 
 if (( ${#pkgname[@]} > 1 )) || have_function package_${pkgname}; then
 	SPLITPKG=1
 fi
 
-# test for available PKGBUILD functions
+# test for available DEBBUILD functions
 if have_function prepare; then
 	# "Hide" prepare() function if not going to be run
 	if [[ $RUN_PREPARE != "n" ]]; then

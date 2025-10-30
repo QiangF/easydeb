@@ -10,7 +10,7 @@ lint_distro_dependencies() {
 		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep "${var}_${var}" | head -c -1)
 
 		for match in "${matches[@]}"; do
-			error "$(gettext "Variable '%s' is not allowed to appear in PKGBUILDs.")" "${match}"
+			error "$(gettext "Variable '%s' is not allowed to appear in DEBBUILDs.")" "${match}"
 		done
 	done
 }

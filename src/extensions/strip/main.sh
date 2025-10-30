@@ -5,7 +5,7 @@ main() {
     local files
 
     if [[ "${EASYDEB_POST_PACKAGE:+x}" != 'x' ]]; then
-        error2 "Don't call '${EASYDEB_EXTENSION_NAME}' from the PKGBUILD."
+        error2 "Don't call '${EASYDEB_EXTENSION_NAME}' from the DEBBUILD."
         exit 1
     fi
     

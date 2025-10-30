@@ -5,7 +5,7 @@ setup() {
     rm test_dir/ -rf
     mkdir test_dir/
 
-    cp ../files/TEMPLATE.PKGBUILD test_dir/PKGBUILD
+    cp ../files/TEMPLATE.DEBBUILD test_dir/DEBBUILD
     cd test_dir/
 
     lsb_release() {
@@ -15,7 +15,7 @@ setup() {
     export -f lsb_release
 }
 
-# Utilities to format a templated PKGBUILD.
+# Utilities to format a templated DEBBUILD.
 debbuild() {
     cmd="${1}"
     variable="${2}"
@@ -26,23 +26,23 @@ debbuild() {
         # We have to use a character that isn't use by any strings.
         # For the time being it's a '%', but feel free to change
         # this if you face issues in tests.
-        sed -i "s%\$\${${variable}}%${strings}%" "${PKGBUILD:-PKGBUILD}"
+        sed -i "s%\$\${${variable}}%${strings}%" "${DEBBUILD:-DEBBUILD}"
 
     elif [[ "${cmd}" == "string" ]]; then
         strings="${strings[@]}"
         strings="${strings@Q}"
-        sed -i "s%\$\${${variable}}%${strings}%" "${PKGBUILD:-PKGBUILD}"
+        sed -i "s%\$\${${variable}}%${strings}%" "${DEBBUILD:-DEBBUILD}"
 
     elif [[ "${cmd}" == "function" ]]; then
         if [[ "$(type -t "${variable}")" != 'function' ]]; then
-            echo "'${variable}' isn't a function. Not adding to PKGBUILD."
+            echo "'${variable}' isn't a function. Not adding to DEBBUILD."
             return 1
         fi
 
-        type "${variable}" | sed 1d | tee -a PKGBUILD 1> /dev/null
+        type "${variable}" | sed 1d | tee -a DEBBUILD 1> /dev/null
 
     elif [[ "${cmd}" == "clean" ]]; then
-        sed -i 's|^.*$${.*$||g' "${PKGBUILD:-PKGBUILD}"
+        sed -i 's|^.*$${.*$||g' "${DEBBUILD:-DEBBUILD}"
 
     else
         echo "Invalid command '${cmd}'."
@@ -51,12 +51,12 @@ debbuild() {
 }
 
 remove_function() {
-    mapfile -t lines < <(cat "${PKGBUILD:-PKGBUILD}")
+    mapfile -t lines < <(cat "${DEBBUILD:-DEBBUILD}")
 
     for i in $(seq "${#lines[@]}"); do
         if echo "${lines[$i]}" | grep -q "${1}()"; then
             two_more="$(( "${i}" + 3 ))"
-            sed -i "${i},${two_more}d" "${PKGBUILD:-PKGBUILD}"
+            sed -i "${i},${two_more}d" "${DEBBUILD:-DEBBUILD}"
             break
         fi
     done

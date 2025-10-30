@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_PKGBUILD_CHECKDEPENDS_SH" ]] && return
-LIBMAKEPKG_LINT_PKGBUILD_CHECKDEPENDS_SH=1
+[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_CHECKDEPENDS_SH" ]] && return
+LIBMAKEPKG_LINT_DEBBUILD_CHECKDEPENDS_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 

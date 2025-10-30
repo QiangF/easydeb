@@ -13,7 +13,7 @@ easydeb - the modern packaging tool for Debian archives
 *easydeb* [-H, --field] _control-field_
 
 == DESCRIPTION
-*easydeb* is a packaging tool for creating Debian archives via the *PKGBUILD*(5) packaging format.
+*easydeb* is a packaging tool for creating Debian archives via the *DEBBUILD*(5) packaging format.
 
 *easydeb* aims to be simplistic and easy to learn, all the while still remaining just as powerful as the standard Debian build tools.
 
@@ -27,7 +27,7 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
   Skips checks to ensure needed build dependencies are installed on the system.
 
 *-F, -p, --file*::
-  Specifies a build file other than 'PKGBUILD' to source information from.
+  Specifies a build file other than 'DEBBUILD' to source information from.
 
 *-g, --gen-integ*::
   Generates hashes for items in 'source' arrays and quits.
@@ -51,16 +51,16 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
   Checks for any missing build dependencies and installs them.
 
 *--lint*::
-  Lint the PKGBUILD for conformity requirements. This checks that things like variables are declared when needed, and contain valid values.
+  Lint the DEBBUILD for conformity requirements. This checks that things like variables are declared when needed, and contain valid values.
 
 *--no-build*::
-  Skip running of the 'build()' function in the PKGBUILD.
+  Skip running of the 'build()' function in the DEBBUILD.
 
 *--no-check*::
-  Skip running of the 'check()' function in the PKGBUILD.
+  Skip running of the 'check()' function in the DEBBUILD.
 
 *--no-color*::
-  Disable colored output from easydeb. Programs called in the PKGBUILD may still display color though.
+  Disable colored output from easydeb. Programs called in the DEBBUILD may still display color though.
 
 *--print-control*::
   Prints a generated control file and exits.
@@ -84,22 +84,22 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
   Passes the current user's environment variables to *sudo*(8) calls. This is needed for things like dependency installation when you want to pass the *DEBIAN_FRONTEND* environment variable to *apt-get*(8) calls.
 
 *--msg*::
-  Print a message styled in the format of running *msg* from a PKGBUILD.
+  Print a message styled in the format of running *msg* from a DEBBUILD.
 
 *--msg2*::
-  Print a message styled in the format of running *msg2* from a PKGBUILD.
+  Print a message styled in the format of running *msg2* from a DEBBUILD.
 
 *--warning*::
-  Print a message styled in the format of running *warning* from a PKGBUILD.
+  Print a message styled in the format of running *warning* from a DEBBUILD.
 
 *--warning2*::
-  Print a message styled in the format of running *warning2* from a PKGBUILD.
+  Print a message styled in the format of running *warning2* from a DEBBUILD.
 
 *--error*::
-  Print a message styled in the format of running *error* from a PKGBUILD.
+  Print a message styled in the format of running *error* from a DEBBUILD.
 
 *--error2*::
-  Print a message styled in the format of running *error2* from a PKGBUILD.
+  Print a message styled in the format of running *error2* from a DEBBUILD.
 
 == EXIT STATUS
 *easydeb* exits with an exit code of 0 on success, and 1 in all other events.
@@ -122,4 +122,4 @@ Thank you to the Pacman Development Team for their work in *makepkg*, without wh
 A full list of contributors can be found by running *git shortlog -esn* in easydeb's Git repository (linked under *BUGS*).
 
 == SEE ALSO
-*PKGBUILD*(5), *dpkg*(1), *APT*(8)
+*DEBBUILD*(5), *dpkg*(1), *APT*(8)

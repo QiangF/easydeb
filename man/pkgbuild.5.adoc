@@ -1,19 +1,19 @@
-= PKGBUILD(5)
+= DEBBUILD(5)
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
 :mansource: EASYDEB $${EASYDEB_VERSION}
 
 == NAME
-PKGBUILD - file format used by easydeb(8)
+DEBBUILD - file format used by easydeb(8)
 
 == DESCRIPTION
-PKGBUILD files are simple Bash scripts that tell *easydeb*(8) how to build a package.
+DEBBUILD files are simple Bash scripts that tell *easydeb*(8) how to build a package.
 
 Users just provide the needed variables and functions, then easydeb creates a package than can be installed directly via *APT*(8).
 
 == VARIABLES
-A completely basic PKGBUILD would contain the *pkgname*, *pkgver*, *pkgrel*, and *arch* variables, which *easydeb*(8) requires in order to build a package.
+A completely basic DEBBUILD would contain the *pkgname*, *pkgver*, *pkgrel*, and *arch* variables, which *easydeb*(8) requires in order to build a package.
 
 If you need to set custom variables for your own use in a build script, it is recommended to prefix the variable name with an underscore (*_*) to prevent any possible naming collisions with internal variables used by *easydeb*(8) (i.e. instead of using *varname* as a variable name, use *_varname* instead).
 
@@ -28,7 +28,7 @@ If you need to set custom variables for your own use in a build script, it is re
 
 === PACKAGE NAME
 *pkgbase (optional, nofunction, string)*::
-The package base used to refer to a group of packages. Usually you don't need this set unless your PKGBUILD is building multiple packages. Defaults to *${pkgname[0]}* if not set.
+The package base used to refer to a group of packages. Usually you don't need this set unless your DEBBUILD is building multiple packages. Defaults to *${pkgname[0]}* if not set.
 
 *pkgname (required, nofunction, mixed)*::
 The package name set inside of the built package.
@@ -45,7 +45,7 @@ The following rules show how a version is generated: ::
 The version number of a package. If packaging from a upstream source that is also versioned, this should generally be kept the same as said source's version unless required to work properly with *easydeb*(8). Allowed characters are all alphanumerics, periods (.) and plus signs (+).
 
 *pkgrel (required, nofunction, string)*::
-The release number of a package. This variable should be set to *1* by default, and then incremented by *1* as additional changes are made to the PKGBUILD that require *pkgver* to not change. Whenever *pkgver* does change, this variable should be reset back to *1*.
+The release number of a package. This variable should be set to *1* by default, and then incremented by *1* as additional changes are made to the DEBBUILD that require *pkgver* to not change. Whenever *pkgver* does change, this variable should be reset back to *1*.
 
 *epoch (optional, nofunction, string)*::
 This forces the package to be seen as a newer version than any other with a lower version (i.e. *2:1.1* is greater than *1:3.7*). This variable shouldn't be used in most packages, and should only be added when absolutely required to do so (such as when an upstream source changes their version numbering scheme).
@@ -54,9 +54,9 @@ This forces the package to be seen as a newer version than any other with a lowe
 *Maintainer (mandatory, nofunction, string)*::
 The maintainer of a package. The maintainer should be listed with their name followed by their email (i.e. *Foo Bar <\foobar@example.com>*).
 +
-This variable is unique in that it's given in the form of a comment (see below). This is due to the PKGBUILD format seen on Arch Linux (from which easydeb was originally based), where maintainers are also listed in such a fashion.
+This variable is unique in that it's given in the form of a comment (see below). This is due to the DEBBUILD format seen on Arch Linux (from which easydeb was originally based), where maintainers are also listed in such a fashion.
 +
-To list a maintainer, use the following format, preferrably at the top of the PKGBUILD:
+To list a maintainer, use the following format, preferrably at the top of the DEBBUILD:
 +
 *# Maintainer: Foo Bar <\foobar@example.com>*
 +
@@ -87,7 +87,7 @@ A list of files to be treates as conffiles(*deb-conffiles*(5)). Entries should s
 
 === DEPENDENCIES
 *depends (optional, function, array)*::
-A list of packages needed to execute a program. When listed as a variable from the root of a PKGBUILD, the dependencies get installed before a build takes place. If placed inside of a function such as *package()*, the dependencies get marked as needed by the built package, but won't be checked for while building.
+A list of packages needed to execute a program. When listed as a variable from the root of a DEBBUILD, the dependencies get installed before a build takes place. If placed inside of a function such as *package()*, the dependencies get marked as needed by the built package, but won't be checked for while building.
 +
 Version restrictions can be specified via comparison operators (*>*, *>=*, *=*, *<=*, *<*) to require a certain version of a package.
 +
@@ -98,7 +98,7 @@ If you need more specificity than the above allows (i.e. greater than one versio
 An array of packages that are only required to build a program. This variable takes the same syntax as *depends*. Packages put here will be removed when using easydeb's *-r* option. Any packages listed under *depends* should not be duplicated here.
 
 *checkdepends (optional, nofunction, array)*::
-An array of packages needed to run the *check()* function in a PKGBUILD. This variable behaves the same way as *makedepends*.
+An array of packages needed to run the *check()* function in a DEBBUILD. This variable behaves the same way as *makedepends*.
 +
 *BUG:* Packages in this list should only be checked for when the *check()* function is present and command-line arguments aren't stopping the function from running (likewise though, they aren't). Currently that means this variable is quite interchangeable with *makedepends*, though you shouldn't rely on that behavior.
 
@@ -117,7 +117,7 @@ This variable takes the same syntax as *depends* with a few additions: ::
 A list of packages that the built package can't be installed at the same time with. This variable takes the same syntax as *depends*. Any packages listed here will be required to be uninstalled before the built package can be installed. Specifying comparison operators will cause the package to only conflict with package versions that the operator covers.
 
 *provides (optional, function, array)*::
-A list of packages that the built package provides the dependency for. For example, if the PKGBUILD is building the *foo-new* program and another package depends on *foo*, you could put the following in a PKGBUILD to make *foo-new* satisfy the dependency:
+A list of packages that the built package provides the dependency for. For example, if the DEBBUILD is building the *foo-new* program and another package depends on *foo*, you could put the following in a DEBBUILD to make *foo-new* satisfy the dependency:
 +
 *provides=('foo')*
 +
@@ -129,7 +129,7 @@ Specifying comparison operators here will cause the provided package to only be 
 === PACKAGING SCRIPTS
 It's possible to specify certain scripts as part of your package which will get automatically ran when your package is installed, upgraded, or removed.
 
-To specify these files in a PKGBUILD, just specify the variable name like you would for any other variable, then enter the path to the script in relation to the directory containing the PKGBUILD file.
+To specify these files in a DEBBUILD, just specify the variable name like you would for any other variable, then enter the path to the script in relation to the directory containing the DEBBUILD file.
 
 The only requirement for running the scripts is that they must be properly executable. This means that the scripts (or programs rather) may come precompiled in the form of a binary, or should start with the standard interpreter shebang (i.e. *#!/usr/bin/env bash*) on the first line of the script.
 
@@ -158,7 +158,7 @@ A string that specifies the path to a script to execute after a package is remov
 *extensions (optional, nofunction, array)*::
 A list of extensions to be called during execution. This defaults to *extensions=('strip' 'zipman')* if not set. See *easydeb-extension*(5) for information on the directory structure and file formats for extensions.
 +
-Note that easydeb reserves the extension all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your PKGBUILD may result in naming conflicts with extensions, and is undefined behavior.
+Note that easydeb reserves the extension all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your DEBBUILD may result in naming conflicts with extensions, and is undefined behavior.
 
 === SOURCES
 *source (optional, nofunction, array)*::
@@ -243,7 +243,7 @@ This logic also applies to all other variables supporting prefixes and suffixes.
 Note that when using this functionality under the *source* variable, one or more matching hashsum variables must also be present containing the same distro codename and system architecture (i.e. if *focal_source_amd64* is present, a hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* must also be present).
 
 == FUNCTIONS
-When building a package, *easydeb*(8) will call the following five functions if they have been defined in the PKGBUILD. The *package()* function must always be present; omitting any of the rest will simply cause easydeb to skip running it.
+When building a package, *easydeb*(8) will call the following five functions if they have been defined in the DEBBUILD. The *package()* function must always be present; omitting any of the rest will simply cause easydeb to skip running it.
 
 *prepare()*::
 This function defines commands used to prepare sources for building, such as patching. This function runs right after package sources are extracted, and before the *pkgver()* and *build()* functions. This function is run with the *errexit* Bash option, which will cause the function to immediately exit if any of the contained commands exit with a non-zero status code.
@@ -252,7 +252,7 @@ This function defines commands used to prepare sources for building, such as pat
 *pkgver()* is executed after *prepare()* is ran. This function should output a valid version identifier, which *easydeb*(8) will automatically update the package version to. This can be particularly useful when working with VCS sources such as Git, where packages may receive updates multiple times a day (in which case it would be quite inconvenient to continuously update the *pkgver* variable).
 
 *build()*::
-This function is called after *prepare()* and *pkgver()*, and should contain commands needed to properly build a program. *easydeb*(8) will change the current directory to *${srcdir}* (which will be *./src/* from the directory containing the PKGBUILD) before executing *build()*, which will then put you into the directory containing all sources obtained from the *source* array.
+This function is called after *prepare()* and *pkgver()*, and should contain commands needed to properly build a program. *easydeb*(8) will change the current directory to *${srcdir}* (which will be *./src/* from the directory containing the DEBBUILD) before executing *build()*, which will then put you into the directory containing all sources obtained from the *source* array.
 
 *check()*::
 This function should contain *make check* and/or other commands used to check if a program was built correctly and all needed dependencies are installed.

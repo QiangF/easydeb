@@ -34,7 +34,7 @@ msgid "  --error2              Print an error2 message to stderr"
 msgstr ""
 
 #: src/main.sh:872
-msgid "  --lint                Link the PKGBUILD for conformity requirements"
+msgid "  --lint                Link the DEBBUILD for conformity requirements"
 msgstr ""
 
 #: src/main.sh:889
@@ -48,13 +48,13 @@ msgstr ""
 #: src/main.sh:873
 msgid ""
 "  --no-build            Skip running of the 'build()' function in the "
-"PKGBUILD"
+"DEBBUILD"
 msgstr ""
 
 #: src/main.sh:874
 msgid ""
 "  --no-check            Skip running of the 'check()' function in the "
-"PKGBUILD"
+"DEBBUILD"
 msgstr ""
 
 #: src/main.sh:875
@@ -97,7 +97,7 @@ msgstr ""
 #: src/main.sh:864
 msgid ""
 "  -F, --file, -p        Specify a location to the build file (defaults to "
-"'PKGBUILD')"
+"'DEBBUILD')"
 msgstr ""
 
 #: src/main.sh:867
@@ -262,7 +262,7 @@ msgstr ""
 #: src/functions/lint_debbuild/options.sh:34
 msgid ""
 "'%s' has been deprecated, and will no longer function. Please use the '%s' "
-"variable (PKGBUILD(5)) instead."
+"variable (DEBBUILD(5)) instead."
 msgstr ""
 
 #: src/functions/util/compress.sh:38
@@ -320,7 +320,7 @@ msgid "Adding %s..."
 msgstr ""
 
 #: src/functions/lint_debbuild/arch.sh:78
-msgid "Architecture '%s' cannot contain PKGBUILD variable reference '%s'."
+msgid "Architecture '%s' cannot contain DEBBUILD variable reference '%s'."
 msgstr ""
 
 #: src/main.sh:539
@@ -923,7 +923,7 @@ msgid "Validating %s files with %s..."
 msgstr ""
 
 #: src/functions/lint_debbuild/distro_dependencies.sh:13
-msgid "Variable '%s' is not allowed to appear in PKGBUILDs."
+msgid "Variable '%s' is not allowed to appear in DEBBUILDs."
 msgstr ""
 
 #: src/functions/integrity/verify_signature.sh:33
@@ -969,7 +969,7 @@ msgid "invalid public key"
 msgstr ""
 
 #: src/main.sh:857
-msgid "easydeb takes PKGBUILD files and creates archives installable via APT"
+msgid "easydeb takes DEBBUILD files and creates archives installable via APT"
 msgstr ""
 
 #: src/functions/util/parseopts.sh:148

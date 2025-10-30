@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_PKGBUILD_OPTIONS_SH" ]] && return
-LIBMAKEPKG_LINT_PKGBUILD_OPTIONS_SH=1
+[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_OPTIONS_SH" ]] && return
+LIBMAKEPKG_LINT_DEBBUILD_OPTIONS_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
@@ -31,6 +31,6 @@ lint_debbuild_functions+=('lint_options')
 
 lint_options() {
 	if [[ "${#options[@]}" -gt 0 ]]; then
-		warning "$(gettext "'%s' has been deprecated, and will no longer function. Please use the '%s' variable (PKGBUILD(5)) instead.")" 'options' 'extensions'
+		warning "$(gettext "'%s' has been deprecated, and will no longer function. Please use the '%s' variable (DEBBUILD(5)) instead.")" 'options' 'extensions'
 	fi
 }

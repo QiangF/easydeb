@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   debbuild.sh - functions to extract information from PKGBUILD files
+#   debbuild.sh - functions to extract information from DEBBUILD files
 #
 #   Copyright (c) 2009-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_UTIL_PKGBUILD_SH" ]] && return
-LIBMAKEPKG_UTIL_PKGBUILD_SH=1
+[[ -n "$LIBMAKEPKG_UTIL_DEBBUILD_SH" ]] && return
+LIBMAKEPKG_UTIL_DEBBUILD_SH=1
 
 source "$LIBRARY/util/schema.sh"
 

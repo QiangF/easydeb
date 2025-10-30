@@ -73,8 +73,8 @@ check_opt_array() {
 
 
 ##
-# Checks to see if options are present in makepkg.conf or PKGBUILD;
-# PKGBUILD options always take precedence.
+# Checks to see if options are present in makepkg.conf or DEBBUILD;
+# DEBBUILD options always take precedence.
 #
 #  usage : check_option( $option, $expected_val )
 # return : 0   - matches expected
@@ -100,8 +100,8 @@ check_buildenv() {
 
 
 ##
-# Checks to see if options are present in BUILDENV or PKGBUILD;
-# PKGBUILD options always take precedence.
+# Checks to see if options are present in BUILDENV or DEBBUILD;
+# DEBBUILD options always take precedence.
 #
 #  usage : check_buildoption( $option, $expected_val )
 # return : 0   - matches expected
