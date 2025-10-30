@@ -1419,6 +1419,8 @@ else
 			fi
 
 			unset prev_installed_packages cur_installed_packages newly_installed_packages
+			# Save the list of newly installed build dependencies in a global variable for later removal
+			BUILDTIME_INSTALLED_BUILD_DEPS=("${newly_installed_packages[@]}")
 		else
 			error "$(gettext "The following build dependencies are missing:")"
 			for dep in "${missing_deps[@]}"; do
@@ -1505,10 +1507,12 @@ msg "$(gettext "Finished making: %s")" "$pkgbase $basever ($(date +%c))"
 
 # Remove installed build dependencies.
 if (( "${RMDEPS}" )); then
-	msg "$(gettext "Removing unneeded dependencies...")"
-	if ! sudo "${SUDOARGS[@]}" -- apt-get "${APTARGS[@]}" -- autoremove; then
-		error "$(gettext "Failed to remove dependencies.")"
-		exit "${E_REMOVE_DEPS_FAILED}"
+	if [[ "${#BUILDTIME_INSTALLED_BUILD_DEPS[@]}" -gt 0 ]]; then
+		msg "$(gettext "Removing build dependencies installed for this build...")"
+		if ! sudo "${SUDOARGS[@]}" -- apt-get remove "${APTARGS[@]}" -- "${BUILDTIME_INSTALLED_BUILD_DEPS[@]}"; then
+			error "$(gettext "Failed to remove build dependencies.")"
+			exit "${E_REMOVE_DEPS_FAILED}"
+		fi
 	fi
 fi
 

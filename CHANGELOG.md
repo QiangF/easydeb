@@ -10,6 +10,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Changed
 - mass renaming
 - full git clone
+- -r remove only added packages
 
 ## [16.0.0] - 2022-10-10
 ### Added
