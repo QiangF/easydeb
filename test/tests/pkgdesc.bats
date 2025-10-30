@@ -1,47 +1,47 @@
 load ../util/util
 
 @test "correct pkgdesc - all allowed characters" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "Normal package description: on the package"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "Normal package description: on the package"
+    debbuild array arch any
+    debbuild clean
     easydeb --lint
 }
 
 @test "incorrect pkgdesc - only whitespace" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "     "
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "     "
+    debbuild array arch any
+    debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] pkgdesc must contain characters other than spaces." ]]
 }
 
 @test "incorrect pkgdesc - empty pkgdesc" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc ""
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc ""
+    debbuild array arch any
+    debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] pkgdesc cannot be empty." ]]
 }
 
 @test "incorrect pkgdesc - no pkgdesc" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild array arch any
+    debbuild clean
     run easydeb --lint
     [[ "${output}" == "[!] pkgdesc must be set." ]]
 }

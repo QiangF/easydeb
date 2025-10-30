@@ -1,26 +1,26 @@
 load ../util/util
 
 @test "correct prepare()" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -d
 }
 
 @test "incorrect prepare() - bad exit code" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
     remove_function "prepare"
     echo -e '\nprepare() { false; }' >> PKGBUILD
-    pkgbuild clean
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "4" ]]
 }
@@ -30,14 +30,14 @@ load ../util/util
         echo "hi me"
     }
 
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild function pkgver
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild function pkgver
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
 }
@@ -47,14 +47,14 @@ load ../util/util
         true
     }
 
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild function build
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild function build
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
 }

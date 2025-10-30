@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   pkgbuild.sh - functions to extract information from PKGBUILD files
+#   debbuild.sh - functions to extract information from PKGBUILD files
 #
 #   Copyright (c) 2009-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -109,7 +109,7 @@ exists_function_variable() {
 		extract_function_variable "$funcname" "$attr" 1 out
 }
 
-get_pkgbuild_attribute() {
+get_debbuild_attribute() {
 	# $1: package name
 	# $2: attribute name
 	# $3: multivalued
@@ -131,7 +131,7 @@ get_pkgbuild_attribute() {
 	fi
 }
 
-get_pkgbuild_all_split_attributes() {
+get_debbuild_all_split_attributes() {
 	local attrname=$1 outputvar=$2 all_list list
 
 	if extract_global_variable "$attrname" 1 list; then
@@ -183,7 +183,7 @@ get_pkg_arch() {
 		fi
 	else
 		local arch_override
-		get_pkgbuild_attribute "$1" arch 1 arch_override
+		get_debbuild_attribute "$1" arch 1 arch_override
 		(( ${#arch_override[@]} == 0 )) && arch_override=("${arch[@]}")
 		if [[ $arch_override = "all" ]]; then
 			printf "%s\n" "all"

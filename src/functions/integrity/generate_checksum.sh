@@ -24,7 +24,7 @@ LIBMAKEPKG_INTEGRITY_GENERATE_CHECKSUM_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 source "$LIBRARY/util/schema.sh"
 
 generate_one_checksum() {

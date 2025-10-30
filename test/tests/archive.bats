@@ -2,14 +2,14 @@ load ../util/util
 
 @test "correct preinst - valid path" {
     touch file
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch all
-    pkgbuild string preinst './file'
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch all
+    debbuild string preinst './file'
+    debbuild clean
     easydeb -d
 
     ar xf testpkg_1.0.0-1_all.deb
@@ -24,14 +24,14 @@ load ../util/util
 }
 
 @test "incorrect preinst - invalid path" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild string preinst './file'
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild string preinst './file'
+    debbuild clean
     run easydeb -d
     [[ "${status}" != 0 ]]
 }

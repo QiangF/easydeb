@@ -1,79 +1,79 @@
 load ../util/util
 
 @test "run easydeb with singled short options" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -d -r
 }
 
 @test "run easydeb with singled long options" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb --no-deps --rm-deps
 }
 
 @test "run easydeb with grouped short options" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -dr
 }
 
 @test "run easydeb with long options and singled short options" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -d --rm-deps
 }
 
 @test "run easydeb with long options and grouped short options" {
     sudo_check
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -dr --install --no-confirm
 }
 
 @test "run easydeb with invalid singled short option" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run ! easydeb -d -z
 }
 
 @test "run easydeb with invalid grouped short option" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname test-pkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname test-pkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run ! easydeb -dz
 }

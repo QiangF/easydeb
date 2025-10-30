@@ -1,39 +1,39 @@
 load ../util/util
 
 @test "correct optdepends - all valid characters" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild array optdepends 'bats>0: good shell testing framework' 'bash: king of shell'
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild array optdepends 'bats>0: good shell testing framework' 'bash: king of shell'
+    debbuild clean
     easydeb -d
 }
 
 @test "correct optdepends - install missing dependencies" {
     sudo_check
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild array optdepends 'zsh: adding a reason so we can see if easydeb strips it before adding it to the control file' 'yash>=0.0.1'
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild array optdepends 'zsh: adding a reason so we can see if easydeb strips it before adding it to the control file' 'yash>=0.0.1'
+    debbuild clean
     easydeb -s --no-confirm --allow-downgrades
 }
 
 @test "correct optdepends - valid dependency prefixes" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild array optdepends 'r!bats>0' 's!bash' 'yash'
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild array optdepends 'r!bats>0' 's!bash' 'yash'
+    debbuild clean
     easydeb -d
 
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep 'Suggests:')" == "Suggests: bash, yash" ]]
@@ -41,14 +41,14 @@ load ../util/util
 }
 
 @test "incorrect optdepends - invalid dependency prefix" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch all
-    pkgbuild array optdepends 'z!bats'
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch all
+    debbuild array optdepends 'z!bats'
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] Dependency 'z!bats' under 'optdepends' contains an invalid prefix: 'z'" ]]

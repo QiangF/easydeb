@@ -25,7 +25,7 @@ LIBMAKEPKG_SOURCE_SVN_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 
 download_svn() {

@@ -24,7 +24,7 @@ LIBMAKEPKG_UTIL_COMPRESS_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 
 # Wrapper around many stream compression formats, for use in the middle of a

@@ -1,4 +1,4 @@
-lint_pkgbuild_functions+=('get_maintainers')
+lint_debbuild_functions+=('get_maintainers')
 
 get_maintainers() {
 	mapfile -t maintainer < <(cat "${BUILDFILE}" | grep '^# Maintainer: ' | sed 's|^# Maintainer: ||')

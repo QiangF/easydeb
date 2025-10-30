@@ -27,7 +27,7 @@ source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/util.sh"
 
 
-lint_pkgbuild_functions+=('lint_pkglist')
+lint_debbuild_functions+=('lint_pkglist')
 
 
 lint_pkglist() {

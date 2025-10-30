@@ -438,7 +438,7 @@ write_buildinfo() {
 
 	local sum="$(sha256sum "${BUILDFILE}")"
 	sum=${sum%% *}
-	write_kv_pair "pkgbuild_sha256sum" $sum
+	write_kv_pair "debbuild_sha256sum" $sum
 
 	write_kv_pair "packager" "${PACKAGER}"
 	write_kv_pair "builddate" "${SOURCE_DATE_EPOCH}"
@@ -757,7 +757,7 @@ check_build_status() {
 
 backup_package_variables() {
 	local var
-	for var in ${pkgbuild_schema_package_overrides[@]}; do
+	for var in ${debbuild_schema_package_overrides[@]}; do
 		local indirect="${var}_backup"
 		eval "${indirect}=(\"\${$var[@]}\")"
 	done
@@ -765,7 +765,7 @@ backup_package_variables() {
 
 restore_package_variables() {
 	local var
-	for var in ${pkgbuild_schema_package_overrides[@]}; do
+	for var in ${debbuild_schema_package_overrides[@]}; do
 		local indirect="${var}_backup"
 		if [[ -n ${!indirect} ]]; then
 			eval "${var}=(\"\${$indirect[@]}\")"
@@ -1108,7 +1108,7 @@ else
 fi
 
 # Unset variables from a user's environment variables.
-unset pkgname "${pkgbuild_schema_strings[@]}" "${pkgbuild_schema_arrays[@]}"
+unset pkgname "${debbuild_schema_strings[@]}" "${debbuild_schema_arrays[@]}"
 unset "${known_hash_algos[@]/%/sums}"
 unset -f pkgver prepare build check package "${!package_@}"
 unset "${!makedepends_@}" "${!depends_@}" "${!source_@}" "${!checkdepends_@}"
@@ -1124,7 +1124,7 @@ read_env
 # Unset distro-specific environment variables from a user's environment variables.
 # This processes distro-specific global variables (i.e. 'focal_depends') as well
 # as architecture-specific ones (i.e. 'focal_depends_x86_64').
-for a in "${pkgbuild_schema_arch_arrays[@]}"; do
+for a in "${debbuild_schema_arch_arrays[@]}"; do
 	mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep -E "^[^_]*_${a}$|^[^_]*_${a}_")
 
 	for match in "${matches[@]}"; do
@@ -1163,7 +1163,7 @@ read_env
 _pkgbase="${pkgbase:-${pkgname[0]}}"
 
 # check the PKGBUILD for some basic requirements
-lint_pkgbuild || exit $E_PKGBUILD_ERROR
+lint_debbuild || exit $E_PKGBUILD_ERROR
 
 # Now we can set 'pkgbase'.
 pkgbase="${_pkgbase}"

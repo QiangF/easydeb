@@ -24,12 +24,12 @@ LIBMAKEPKG_LINT_PKGBUILD_PACKAGE_FUNCTION_VARIABLE_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 source "$LIBRARY/util/schema.sh"
 source "$LIBRARY/util/util.sh"
 
 
-lint_pkgbuild_functions+=('lint_package_function_variable')
+lint_debbuild_functions+=('lint_package_function_variable')
 
 
 lint_package_function_variable() {
@@ -40,8 +40,8 @@ lint_package_function_variable() {
 		for a in ${arch[@]}; do
 			[[ $a == "any" ]] && continue
 
-			for i in ${pkgbuild_schema_arrays[@]} ${pkgbuild_schema_strings[@]}; do
-				in_array "$i" ${pkgbuild_schema_package_overrides[@]} && continue
+			for i in ${debbuild_schema_arrays[@]} ${debbuild_schema_strings[@]}; do
+				in_array "$i" ${debbuild_schema_package_overrides[@]} && continue
 				if exists_function_variable "package_$pkg" "${i}_${a}"; then
 					error "$(gettext "%s can not be set inside a package function")" "${i}_${a}"
 					ret=1
@@ -49,8 +49,8 @@ lint_package_function_variable() {
 			done
 		done
 
-		for i in ${pkgbuild_schema_arrays[@]} ${pkgbuild_schema_strings[@]}; do
-			in_array "$i" ${pkgbuild_schema_package_overrides[@]} && continue
+		for i in ${debbuild_schema_arrays[@]} ${debbuild_schema_strings[@]}; do
+			in_array "$i" ${debbuild_schema_package_overrides[@]} && continue
 			if exists_function_variable "package_$pkg" "$i"; then
 				error "$(gettext "%s can not be set inside a package function")" "$i"
 				ret=1

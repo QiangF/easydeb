@@ -19,13 +19,13 @@ git checkout stable
 You need a few packages in order to build easydeb. These can change quickly as new releases are made, so you can find the list of build dependencies by running the following from the `PKGBUILD/` directory in your cloned repository (note that the listed dependencies will apply to that of Debian/Ubuntu - if you're packaging for a different distribution, you may need to change them):
 
 ```sh
-TARGET=apt RELEASE=stable ./pkgbuild.sh | grep 'makedepends'
+TARGET=apt RELEASE=stable ./debbuild.sh | grep 'makedepends'
 ```
 
 easydeb also has some runtime dependencies. You can find those by running the following in the same `PKGBUILD/` directory (these packages are also listed as their Debian/Ubuntu package names):
 
 ```sh
-TARGET=apt RELEASE=stable ./pkgbuild.sh | grep '^depends'
+TARGET=apt RELEASE=stable ./debbuild.sh | grep '^depends'
 ```
 
 ### Building

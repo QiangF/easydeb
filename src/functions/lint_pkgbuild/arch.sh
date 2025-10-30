@@ -24,10 +24,10 @@ LIBMAKEPKG_LINT_PKGBUILD_ARCH_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 
-lint_pkgbuild_functions+=('lint_arch')
+lint_debbuild_functions+=('lint_arch')
 
 
 lint_arch() {
@@ -62,7 +62,7 @@ lint_arch() {
 	fi
 
 	for name in "${pkgname[@]}"; do
-		get_pkgbuild_attribute "$name" 'arch' 1 list
+		get_debbuild_attribute "$name" 'arch' 1 list
 		if [[ $list && $list != 'any' ]] && ! in_array "${EASYDEB_DPKG_ARCHITECTURE}" "${list[@]}"; then
 			if (( ! IGNOREARCH )); then
 				error "$(gettext "%s is not available for the '%s' architecture.")" "$name" "${EASYDEB_DPKG_ARCHITECTURE}"
@@ -72,10 +72,10 @@ lint_arch() {
 	done
 
 	# Make sure the user didn't provide an architecture-overridable item as an item in 'arch=()' (see https://github.com/easydeb/easydeb/issues/92).
-	for pkgbuild_variable in "${pkgbuild_schema_arch_arrays[@]}"; do
+	for debbuild_variable in "${debbuild_schema_arch_arrays[@]}"; do
 		for a in "${arch[@]}"; do
-			if echo "${a}" | grep -q "${pkgbuild_variable}"; then
-				error "$(gettext "Architecture '%s' cannot contain PKGBUILD variable reference '%s'.")" "${a}" "${pkgbuild_variable}"
+			if echo "${a}" | grep -q "${debbuild_variable}"; then
+				error "$(gettext "Architecture '%s' cannot contain PKGBUILD variable reference '%s'.")" "${a}" "${debbuild_variable}"
 				ret=1
 			fi
 		done

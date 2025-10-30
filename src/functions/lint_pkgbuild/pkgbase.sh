@@ -23,11 +23,11 @@ LIBMAKEPKG_LINT_PKGBUILD_PKGBASE_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
-source "$LIBRARY/lint_pkgbuild/pkgname.sh"
+source "$LIBRARY/lint_debbuild/pkgname.sh"
 source "$LIBRARY/util/message.sh"
 
 
-lint_pkgbuild_functions+=('lint_pkgbase')
+lint_debbuild_functions+=('lint_pkgbase')
 
 
 lint_pkgbase() {

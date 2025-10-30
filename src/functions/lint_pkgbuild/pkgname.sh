@@ -26,7 +26,7 @@ LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 source "$LIBRARY/util/message.sh"
 
 
-lint_pkgbuild_functions+=('lint_pkgname')
+lint_debbuild_functions+=('lint_pkgname')
 
 
 lint_one_pkgname() {

@@ -24,7 +24,7 @@ LIBMAKEPKG_INTEGRITY_VERIFY_SIGNATURE_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 check_pgpsigs() {
 	(( SKIPPGPCHECK )) && return 0

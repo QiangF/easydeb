@@ -19,7 +19,7 @@ prepare:
 	
 	# man pages.
 	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/easydeb.8.adoc
-	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/pkgbuild.5.adoc
+	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/debbuild.5.adoc
 
 package:
 	# easydeb.
@@ -44,4 +44,4 @@ package:
 	# man pages
 	asciidoctor -b manpage man/easydeb.8.adoc -o "$(DESTDIR)/usr/share/man/man8/easydeb.8"
 	asciidoctor -b manpage man/easydeb-extension.5.adoc -o "$(DESTDIR)/usr/share/man/man5/easydeb-extension.5"
-	asciidoctor -b manpage man/pkgbuild.5.adoc -o "$(DESTDIR)/usr/share/man/man5/pkgbuild.5"
+	asciidoctor -b manpage man/debbuild.5.adoc -o "$(DESTDIR)/usr/share/man/man5/debbuild.5"

@@ -23,9 +23,9 @@ LIBMAKEPKG_LINT_PKGBUILD_FULLPKGVER_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
-source "$LIBRARY/lint_pkgbuild/epoch.sh"
-source "$LIBRARY/lint_pkgbuild/pkgrel.sh"
-source "$LIBRARY/lint_pkgbuild/pkgver.sh"
+source "$LIBRARY/lint_debbuild/epoch.sh"
+source "$LIBRARY/lint_debbuild/pkgrel.sh"
+source "$LIBRARY/lint_debbuild/pkgver.sh"
 
 
 check_fullpkgver() {

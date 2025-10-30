@@ -24,7 +24,7 @@ LIBMAKEPKG_LINT_PKGBUILD_SOURCE_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 source "$LIBRARY/util/message.sh"
 
-lint_pkgbuild_functions+=('lint_source')
+lint_debbuild_functions+=('lint_source')
 
 # Check that each source entry ('source' itself, as well as those with distro and/or architecture extensions) conforms to our requirements.
 lint_source() {

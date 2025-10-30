@@ -1,4 +1,4 @@
-lint_pkgbuild_functions+=('lint_pkgdesc')
+lint_debbuild_functions+=('lint_pkgdesc')
 
 lint_pkgdesc() {
     if [[ "${pkgdesc-x}" == "x" ]]; then

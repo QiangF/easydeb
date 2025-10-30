@@ -24,11 +24,11 @@ LIBMAKEPKG_LINT_PKGBUILD_CHANGELOG_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
-source "$LIBRARY/lint_pkgbuild/util.sh"
+source "$LIBRARY/util/debbuild.sh"
+source "$LIBRARY/lint_debbuild/util.sh"
 
 
-lint_pkgbuild_functions+=('lint_changelog')
+lint_debbuild_functions+=('lint_changelog')
 
 
 lint_changelog() {

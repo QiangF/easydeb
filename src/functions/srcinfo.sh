@@ -23,7 +23,7 @@ LIBMAKEPKG_SRCINFO_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 source "$LIBRARY/util/schema.sh"
 
 srcinfo_write_value() {
@@ -50,11 +50,11 @@ write_srcinfo() {
 		srcinfo_write_value pkgname "${item}"
 	done
 
-	for string in "${pkgbuild_schema_strings[@]}"; do
+	for string in "${debbuild_schema_strings[@]}"; do
 		in_array "${string}" "${env_keys[@]}" && srcinfo_write_value "${string}" "${!string}"
 	done
 
-	for array_item in "${pkgbuild_schema_arrays[@]}"; do
+	for array_item in "${debbuild_schema_arrays[@]}"; do
 		! in_array "${array_item}" "${env_keys[@]}" && continue
 
 		current_array_item="${array_item}[@]"
@@ -65,7 +65,7 @@ write_srcinfo() {
 		done
 	done
 
-	for string in "${pkgbuild_schema_arch_strings[@]}"; do
+	for string in "${debbuild_schema_arch_strings[@]}"; do
 		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep "${string}" | grep -v "^${string}\$" | head -c -1)
 
 		for match in "${matches[@]}"; do
@@ -73,7 +73,7 @@ write_srcinfo() {
 		done
 	done
 
-	for array_item in "${pkgbuild_schema_arch_arrays[@]}"; do
+	for array_item in "${debbuild_schema_arch_arrays[@]}"; do
 		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep "${array_item}" | grep -v "^${array_item}\$" | head -c -1)
 
 		for match in "${matches[@]}"; do

@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   util.sh - utility functions for pkgbuild linting.
+#   util.sh - utility functions for debbuild linting.
 #
 #   Copyright (c) 2014-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #

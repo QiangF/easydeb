@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   lint_pkgbuild.sh - functions for detecting PKGBUILD errors
+#   lint_debbuild.sh - functions for detecting PKGBUILD errors
 #
 #   Copyright (c) 2015-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -26,19 +26,19 @@ LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 source "$LIBRARY/util/message.sh"
 
 
-declare -a lint_pkgbuild_functions
+declare -a lint_debbuild_functions
 
-for lib in "$LIBRARY/lint_pkgbuild/"*.sh; do
+for lib in "$LIBRARY/lint_debbuild/"*.sh; do
 	source "$lib"
 done
 
-readonly -a lint_pkgbuild_functions
+readonly -a lint_debbuild_functions
 
 
-lint_pkgbuild() {
+lint_debbuild() {
 	local ret=0
 
-	for func in ${lint_pkgbuild_functions[@]}; do
+	for func in ${lint_debbuild_functions[@]}; do
 		$func || ret=1
 	done
 

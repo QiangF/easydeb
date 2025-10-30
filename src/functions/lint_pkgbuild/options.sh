@@ -24,10 +24,10 @@ LIBMAKEPKG_LINT_PKGBUILD_OPTIONS_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 
-lint_pkgbuild_functions+=('lint_options')
+lint_debbuild_functions+=('lint_options')
 
 lint_options() {
 	if [[ "${#options[@]}" -gt 0 ]]; then

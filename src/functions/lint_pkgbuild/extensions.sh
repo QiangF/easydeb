@@ -7,7 +7,7 @@ LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 source "$LIBRARY/util/message.sh"
 
 
-lint_pkgbuild_functions+=('lint_extensions')
+lint_debbuild_functions+=('lint_extensions')
 
 lint_extensions() {
 	local extension

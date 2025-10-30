@@ -16,7 +16,7 @@ setup() {
 }
 
 # Utilities to format a templated PKGBUILD.
-pkgbuild() {
+debbuild() {
     cmd="${1}"
     variable="${2}"
     strings=("${@:3}")

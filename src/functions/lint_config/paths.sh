@@ -24,7 +24,7 @@ LIBMAKEPKG_LINT_CONFIG_PATHS_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 lint_config_functions+=('lint_paths')
 

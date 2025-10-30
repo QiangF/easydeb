@@ -1,4 +1,4 @@
-lint_pkgbuild_functions+=('lint_control_fields')
+lint_debbuild_functions+=('lint_control_fields')
 
 lint_control_fields() {
 	local ret=0

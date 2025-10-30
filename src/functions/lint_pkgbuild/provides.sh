@@ -23,13 +23,13 @@ LIBMAKEPKG_LINT_PKGBUILD_PROVIDES_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
 
-source "$LIBRARY/lint_pkgbuild/fullpkgver.sh"
-source "$LIBRARY/lint_pkgbuild/pkgname.sh"
+source "$LIBRARY/lint_debbuild/fullpkgver.sh"
+source "$LIBRARY/lint_debbuild/pkgname.sh"
 source "$LIBRARY/util/message.sh"
-source "$LIBRARY/util/pkgbuild.sh"
+source "$LIBRARY/util/debbuild.sh"
 
 
-lint_pkgbuild_functions+=('lint_provides')
+lint_debbuild_functions+=('lint_provides')
 
 
 lint_provides() {

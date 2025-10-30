@@ -1,66 +1,66 @@
 load ../util/util
 
 @test "install a package with '-i' that contains an epoch" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string epoch 2
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string epoch 2
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -i --allow-downgrades
 }
 
 @test "correct epoch - all allowed characters" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string epoch 200
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string epoch 200
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -d
 }
 
 @test "incorrect epoch - negative number" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string epoch '-50'
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string epoch '-50'
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == '[!] epoch must be an integer, not -50.' ]]
 }
 
 @test "incorrect epoch - decimal" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string epoch 20.1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string epoch 20.1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == '[!] epoch must be an integer, not 20.1.' ]]
 }
 
 @test "incorrect epoch - letter" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string epoch a5
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string epoch a5
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
 }

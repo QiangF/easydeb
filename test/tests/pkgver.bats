@@ -1,37 +1,37 @@
 load ../util/util
 
 @test "correct pkgver - all allowed characters" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver 1.0.0+alpha
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0+alpha
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     easydeb -d
 }
 
 @test "incorrect pkgver - starts with a letter" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver alpha1.0.0
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver alpha1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] pkgver doesn't start with a digit." ]]
 }
 
 @test "incorrect pkgver - invalid character" {
-    pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    pkgbuild string pkgname testpkg
-    pkgbuild string pkgver '1.0.0+al#ha'
-    pkgbuild string pkgrel 1
-    pkgbuild string pkgdesc "package description"
-    pkgbuild array arch any
-    pkgbuild clean
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver '1.0.0+al#ha'
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch any
+    debbuild clean
     run easydeb -d
     [[ "${status}" == '12' ]]
     [[ "${output}" == "[!] pkgver contains invalid characters." ]]
