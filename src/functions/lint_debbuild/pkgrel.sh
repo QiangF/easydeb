@@ -32,8 +32,7 @@ lint_debbuild_functions+=('lint_pkgrel')
 check_pkgrel() {
 	local rel=$1 type=$2
 	if [[ -z $rel ]]; then
-		error "$(gettext "%s is not allowed to be empty.")" "pkgrel${type:+ in $type}"
-		return 1
+		return 0
 	fi
 
 	if ! echo "${rel}" | grep -q '^[a-z0-9.+~]*$'; then
