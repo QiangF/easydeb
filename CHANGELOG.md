@@ -14,6 +14,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Fixed
 - Fixed bug, only check build and check dependencies, not dependencies
+- Fixed bug, installed size
 
 ## [16.0.0] - 2022-10-10
 ### Added

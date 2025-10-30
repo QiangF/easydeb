@@ -471,6 +471,7 @@ write_control_info() {
 	write_control_pair "Version" "${fullver}"
 	write_control_pair "Description" "${pkgdesc}"
 	write_control_pair "Architecture" "${pkgarch}"
+	write_control_pair "Installed-Size" "$(dirsize)"
 	write_control_pair "License" "${license[@]}"
 	write_control_pair "Maintainer" "${maintainer}"
 	write_control_pair "Homepage" "${url}"

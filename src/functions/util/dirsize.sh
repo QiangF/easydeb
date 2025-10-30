@@ -37,5 +37,5 @@ dirsize() {
 				cat "$file"
 			fi
 		done < <(find . -type f -links +1 -exec stat -c '%i %n' {} + 2>/dev/null)
-	} | wc -c
+	} | wc -c | { read bytes; echo $((bytes / 1024)); }
 }
