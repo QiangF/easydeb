@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easydeb git\n"
 "Report-Msgid-Bugs-To: https://github.com/easydeb/issues\n"
-"POT-Creation-Date: 2025-08-17 15:56+0200\n"
+"POT-Creation-Date: 2025-08-17 23:35+0200\n"
 "PO-Revision-Date: 2025-08-12 12:10+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -12,275 +12,109 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/easydeb.sh.in:908
-msgid "  --allow-downgrades    Allow packages to be downgraded"
-msgstr "-Abschlüsse ermöglichen es, Pakete herunterzubauen"
-
-#: src/easydeb.sh.in:907
-msgid "  --as-deps             Mark built packages as automatically installed"
-msgstr "-AS-Deps markieren erstellte Pakete wie automatisch installiert"
-
-#: src/easydeb.sh.in:904
-msgid "  --aur-check           Needed for registering an account in the AUR"
+#, perl-format
+msgid "                        (default: %s)\n"
 msgstr ""
 
-#: src/easydeb.sh.in:919
-msgid "  --error               Print an error message to stderr"
-msgstr "–Error drucken Sie eine Fehlermeldung an stderr drucken"
-
-#: src/easydeb.sh.in:920
-msgid "  --error2              Print an error2 message to stderr"
-msgstr "-ERROR2 Drucken Sie eine Fehler2-Nachricht an STDERR"
-
-#: src/easydeb.sh.in:896
-msgid "  --lint                Link the DEBBUILD for conformity requirements"
-msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
-
-#: src/easydeb.sh.in:915
-msgid "  --msg                 Print a msg message to stdout"
-msgstr "-MSG Drucken Sie eine MSG-Nachricht auf stdout"
-
-#: src/easydeb.sh.in:916
-msgid "  --msg2                Print a msg2 message to stdout"
-msgstr "-MSG2 Drucken Sie eine MSG2-Nachricht auf stdout"
-
-#: src/easydeb.sh.in:898
 msgid ""
-"  --no-build            Skip running of the 'build()' function in the "
-"DEBBUILD"
-msgstr "-No-Build Skip Running Running der 'Build ()' im Debbuild"
-
-#: src/easydeb.sh.in:899
-msgid ""
-"  --no-check            Skip running of the 'check()' function in the "
-"DEBBUILD"
+"                        (default: use version specified in the template "
+"markers)\n"
 msgstr ""
-"-No-Check-Überspringen Sie das Ausführen der Funktion 'check ()' im Debbuild"
 
-#: src/easydeb.sh.in:900
-msgid "  --no-color            Disable colored output"
-msgstr "-No-Color Deaktivieren Sie die farbige Ausgabe"
-
-#: src/easydeb.sh.in:909
-msgid "  --no-confirm          Don't ask before installing packages"
-msgstr "-No-Confirm-Fragen Sie nicht vor der Installation von Paketen fragen"
-
-#: src/easydeb.sh.in:897
 #, fuzzy
-msgid ""
-"  --no-prelint          Don't check the DEBBUILD for conformity before "
-"building"
-msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
-
-#: src/easydeb.sh.in:912
-msgid "  --pass-env            Pass the current user's environment variables"
-msgstr "-Pass-Env übergeben Sie die Umgebungsvariablen des aktuellen Benutzers"
-
-#: src/easydeb.sh.in:901
-msgid "  --print-control       Print a generated control file and exit"
-msgstr "-Druck-Kontroll-Drucken Sie eine generierte Steuerdatei und beenden"
-
-#: src/easydeb.sh.in:902
-msgid "  --print-srcinfo       Print a generated .SRCINFO file and exit"
-msgstr ""
-"-Print-srcinfo drucken Sie eine generierte .srcinfo-Datei und beenden Sie"
-
-#: src/easydeb.sh.in:903
-msgid ""
-"  --skip-pgp-check      Do not verify source files against PGP signatures"
-msgstr "-SKIP-PGP-Check überprüfen keine Quelldateien mit PGP-Signaturen"
-
-#: src/easydeb.sh.in:917
-msgid "  --warning             Print a warning message to stderr"
-msgstr "-WARNING eine Warnmeldung an stderr ausdrucken"
-
-#: src/easydeb.sh.in:918
-msgid "  --warning2            Print a warning2 message to stderr"
-msgstr "-WARNING2 Drucken Sie eine Warnung2-Nachricht an Stderr"
-
-#: src/easydeb.sh.in:886
-msgid "  -A, --ignore-arch     Ignore errors about mismatching architectures"
-msgstr ""
-"-A,-IGNORE-ARCH Ignorieren Fehler über nicht übereinstimmende Architekturen"
-
-#: src/easydeb.sh.in:888
-msgid ""
-"  -F, --file, -p        Specify a location to the build file (defaults to "
-"'DEBBUILD')"
-msgstr ""
-"-F, - -file, -p Geben Sie einen Speicherort zur Build -Datei an "
-"(Standardeinstellung zu 'Debbuild'))"
-
-#: src/easydeb.sh.in:891
-msgid ""
-"  -H, --field           Append the packaged control file with custom control "
-"fields"
-msgstr ""
-"-H, -Feld anhängen die verpackte Steuerdatei mit benutzerdefinierten "
-"Steuerfeldern"
-
-#: src/easydeb.sh.in:893
-#, fuzzy
-msgid "  -V, --version         Show version information and exit"
-msgstr "-V, --version Versionsinformationen und Beenden"
-
-#: src/easydeb.sh.in:887
-msgid "  -d, --no-deps         Skip all dependency checks"
-msgstr "-D,-No-Deps überspringen alle Abhängigkeitsüberprüfungen"
-
-#: src/easydeb.sh.in:889
-msgid "  -g, --gen-integ       Generate hashes for source files"
-msgstr "-G, --gen-Integ generieren Hashes für Quelldateien"
-
-#: src/easydeb.sh.in:890
-#, fuzzy
-msgid "  -h, --help            Show this help menu and exit"
+msgid "  --help, -h            This help message\n"
 msgstr "-h, -HELP Zeigen Sie dieses Hilfemenü an und beenden Sie"
 
-#: src/easydeb.sh.in:892
-msgid ""
-"  -i, --install         Automatically install the built package(s) after "
-"building"
-msgstr "-i, -installieren"
+#, perl-format
+msgid "  --input, -p <file>    Build script to read (default: %s)\n"
+msgstr ""
 
-#: src/easydeb.sh.in:894
-msgid ""
-"  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build"
-msgstr "-R,--RM-Deps laufen nach einem Erfolg"
+msgid "  --newest, -n          update templates to newest version\n"
+msgstr ""
 
-#: src/easydeb.sh.in:895
-msgid "  -s, --sync-deps       Install missing dependencies"
-msgstr "-S, -sync Deps installieren fehlende Abhängigkeiten"
+msgid "  --output, -o <file>   file to output to (default: input file)\n"
+msgstr ""
 
-#: src/functions/lint_debbuild/arch_specific.sh:53
-#: src/functions/lint_debbuild/arch_specific.sh:74
+msgid "  --template-dir <dir>  directory to search for templates\n"
+msgstr ""
+
+#, fuzzy
+msgid "  --version             Version information\n"
+msgstr "-V, --version Versionsinformationen und Beenden"
+
 msgid "%s can not be architecture specific: %s"
 msgstr "___Format_0___ kann nicht architekturspezifisch sein: ___Format_0___"
 
-#: src/functions/lint_debbuild/package_function_variable.sh:46
-#: src/functions/lint_debbuild/package_function_variable.sh:55
 msgid "%s can not be set inside a package function"
 msgstr "___Format_0___ kann nicht in einer Paketfunktion festgelegt werden"
 
-#: src/easydeb.sh.in:1168
-msgid "%s contains %s characters and cannot be sourced."
-msgstr ""
-"___Format_0___ enthält ___Format_0___ Zeichen und kann nicht bezogen werden."
-
-#: src/functions/lint_debbuild/pkgname.sh:60
 msgid "%s contains an invalid prefix: '%s'"
 msgstr "___Format_0___ enthält ein ungültiges Präfix: '___Format_0___'"
 
-#: src/functions/lint_debbuild/pkgver.sh:45
 msgid "%s contains invalid characters."
 msgstr "___Format_0___ enthält ungültige Zeichen."
 
-#: src/functions/lint_config/source_date_epoch.sh:33
 msgid "%s contains invalid characters: %s"
 msgstr "___Format_0___ enthält ungültige Zeichen: ___Format_0___"
 
-#: src/functions/lint_config/paths.sh:39 src/functions/lint_debbuild/arch.sh:47
-#: src/functions/lint_debbuild/pkgname.sh:73
 msgid "%s contains invalid characters: '%s'"
 msgstr "___Format_0___ enthält ungültige Zeichen: '___Format_0___'"
 
-#: src/functions/lint_config/ext.sh:38
 msgid "%s does not contain a valid package suffix (needs '%s', got '%s')"
 msgstr ""
 "___Format_0___ enthält kein gültiges Paket -Suffix (erfordert "
 "'___Format_0___', Got '___Format_0___')."
 
-#: src/easydeb.sh.in:1164
-msgid "%s does not exist."
-msgstr "___Format_0___ existiert nicht."
-
-#: src/functions/lint_debbuild/pkgver.sh:50
 msgid "%s doesn't start with a digit."
 msgstr "___Format_0___ beginnt nicht mit einer Ziffer."
 
-#: src/functions/lint_package/missing_backup.sh:35
 msgid "%s entry file not in package : %s"
 msgstr "___Format_0___ Eintragsdatei nicht in Paket: ___Format_0___"
 
-#: src/functions/lint_debbuild/backup.sh:45
 msgid "%s entry should start with a foward slash : %s"
 msgstr ""
 "___Format_0___ Eintrag sollte mit einem Foward Slash beginnen: ___Format_0___"
 
-#: src/functions/lint_debbuild/util.sh:34
 msgid "%s file (%s) does not exist or is not a regular file."
 msgstr ""
 "___Format_0___ Datei (___Format_0___) existiert nicht oder ist keine "
 "reguläre Datei."
 
-#: src/functions/source/git.sh:85
 msgid "%s is not a clone of %s"
 msgstr "___Format_0___ ist kein Klon von ___Format_0___"
 
-#: src/functions/lint_debbuild/pkgname.sh:38
-#: src/functions/lint_debbuild/pkgname.sh:85
-#: src/functions/lint_debbuild/pkgver.sh:38
 msgid "%s is not allowed to be empty."
 msgstr "___Format_0___ darf nicht leer sein."
 
-#: src/functions/lint_debbuild/pkgname.sh:48
 msgid "%s is not allowed to start with a dot."
 msgstr "___Format_0___ darf nicht mit einem Punkt beginnen."
 
-#: src/functions/lint_debbuild/pkgname.sh:43
 msgid "%s is not allowed to start with a hyphen."
 msgstr "___Format_0___ darf nicht mit einem Bindestrich beginnen."
 
-#: src/functions/lint_debbuild/arch.sh:59
-#: src/functions/lint_debbuild/arch.sh:68
 msgid "%s is not available for the '%s' architecture."
 msgstr ""
 "___Format_0___ ist für die Architektur '___Format_0___' nicht verfügbar."
 
-#: src/easydeb.sh.in:259
-msgid "%s is not writeable -- pkgver will not be updated"
-msgstr "___Format_0___ ist nicht schriftlich - PKGver wird nicht aktualisiert"
-
-#: src/functions/lint_debbuild/pkgname.sh:53
 msgid "%s may only contain ascii characters."
 msgstr "___Format_0___ kann nur ASCII -Zeichen enthalten."
 
-#: src/functions/lint_debbuild/epoch.sh:36
 msgid "%s must be an integer, not %s."
 msgstr "___Format_0___ muss eine Ganzzahl sein, nicht ___Format_0___."
 
-#: src/easydeb.sh.in:1173
-msgid "%s must be in the current working directory."
-msgstr "___Format_0___ muss im aktuellen Arbeitsverzeichnis sein."
-
-#: src/functions/util/config.sh:41
 msgid "%s not found."
 msgstr "___Format_0___ nicht gefunden."
 
-#: src/functions/lint_config/variable.sh:47
-#: src/functions/lint_debbuild/variable.sh:40
-#: src/functions/lint_debbuild/variable.sh:52
-#: src/functions/lint_debbuild/variable.sh:72
-#: src/functions/lint_debbuild/variable.sh:82
 msgid "%s should be an array"
 msgstr "___Format_0___ sollte ein Array sein"
 
-#: src/functions/lint_config/variable.sh:57
-#: src/functions/lint_debbuild/variable.sh:62
-#: src/functions/lint_debbuild/variable.sh:90
 msgid "%s should not be an array"
 msgstr "___Format_0___ sollte kein Array sein"
 
-#: src/easydeb.sh.in:1050
-msgid "%s signal caught. Exiting..."
-msgstr "___Format_0___ Signal gefangen. Austreten ..."
-
-#: src/functions/source/local.sh:39
 msgid "%s was not found in the build directory and is not a URL."
 msgstr ""
 "___Format_0___ wurde im Build -Verzeichnis nicht gefunden und ist keine URL."
 
-#: src/functions/lint_debbuild/options.sh:34
 msgid ""
 "'%s' has been deprecated, and will no longer function. Please use the '%s' "
 "variable (DEBBUILD(5)) instead."
@@ -288,476 +122,238 @@ msgstr ""
 "'___Format_0___' wurde veraltet und funktioniert nicht mehr. Bitte verwenden "
 "Sie stattdessen die Variable '___Format_0___' (Debbuild (5))."
 
-#: src/functions/util/compress.sh:38
 msgid "'%s' is not a valid archive extension."
 msgstr "'___Format_0___' ist keine gültige Archivverwaltung."
 
-#: src/functions/lint_debbuild/extensions.sh:20
 msgid "'%s' under '%s' contains invalid characters: '%s'."
 msgstr ""
 "'___Format_0___' unter '___Format_0___' enthält ungültige Zeichen: "
 "'___Format_0___'."
 
-#: src/easydeb.sh.in:275
-msgid "A failure occurred in %s()."
-msgstr "Ein Fehler trat in ___ format_0 ___ () auf."
-
-#: src/functions/lint_debbuild/maintainer.sh:7
 msgid ""
 "A maintainer must be specified. This will be an error in a future release."
 msgstr ""
 "Ein Betreuer muss angegeben werden. Dies wird ein Fehler in einer "
 "zukünftigen Veröffentlichung sein."
 
-#: src/easydeb.sh.in:729
-msgid "A package has already been built, installing existing package..."
-msgstr ""
-"Es wurde bereits ein Paket erstellt, das vorhandenes Paket installiert "
-"wird ..."
-
-#: src/easydeb.sh.in:733
-msgid "A package has already been built. (use %s to overwrite)"
-msgstr ""
-"Ein Paket wurde bereits gebaut. (Verwenden Sie ___Format_0___, um zu "
-"überschreiben)"
-
-#: src/easydeb.sh.in:1373
-msgid "A source package has already been built. (use %s to overwrite)"
-msgstr ""
-"Es wurde bereits ein Quellpaket erstellt. (Verwenden Sie ___Format_0___, um "
-"zu überschreiben)"
-
-#: src/easydeb.sh.in:268 src/easydeb.sh.in:276 src/easydeb.sh.in:500
-#: src/easydeb.sh.in:1088 src/easydeb.sh.in:1093 src/easydeb.sh.in:1098
-#: src/easydeb.sh.in:1104 src/easydeb.sh.in:1114
-#: src/functions/executable/vcs.sh:46 src/functions/source/file.sh:75
-#: src/functions/source/file.sh:145 src/functions/source/git.sh:61
-#: src/functions/source/git.sh:71 src/functions/source/git.sh:77
-#: src/functions/source/git.sh:86 src/functions/source/git.sh:115
-#: src/functions/source/git.sh:121 src/functions/source/svn.sh:63
-#: src/functions/source/svn.sh:73 src/functions/util/config.sh:42
-#: src/functions/util/source.sh:156 src/functions/util/source.sh:165
-#: src/functions/util/util.sh:115
 msgid "Aborting..."
 msgstr "Abbruch ..."
 
-#: src/easydeb.sh.in:661
-msgid "Adding %s file (%s)..."
-msgstr "Hinzufügen von ___Format_0___ Datei (___ format_0 ___) ..."
-
-#: src/easydeb.sh.in:539
-msgid "Adding %s file to package..."
-msgstr "Hinzufügen von ___Format_0___ Datei zum Paket ..."
-
-#: src/easydeb.sh.in:627 src/easydeb.sh.in:640
-msgid "Adding %s..."
-msgstr "Hinzufügen von ___ format_0 ___..."
-
-#: src/functions/lint_debbuild/arch.sh:78
 msgid "Architecture '%s' cannot contain DEBBUILD variable reference '%s'."
 msgstr ""
 "Architektur '___Format_0___' kann keine Debbuild -Variablenreferenz "
 "enthalten '___Format_0___'."
 
-#: src/easydeb.sh.in:563
-msgid "Built package %s exists. Removing..."
-msgstr "Erstellte Paket ___Format_0___ existiert. Entfernen ..."
-
-#: src/functions/lint_debbuild/arch_specific.sh:43
-#: src/functions/lint_debbuild/arch_specific.sh:65
 msgid ""
 "Can not provide architecture specific variables for the '%s' architecture: %s"
 msgstr ""
 "Kann Architekturspezifische Variablen für die Architektur '___Format_0___' "
 "nicht liefern: ___Format_0___"
 
-#: src/functions/lint_debbuild/arch.sh:40
 msgid "Can not use '%s' architecture with other architectures"
 msgstr ""
 "Kann '___Format_0___' Architektur mit anderen Architekturen nicht verwenden"
 
-#: src/functions/executable/ccache.sh:34
 msgid "Cannot find the %s binary required for compiler cache usage."
 msgstr ""
 "Ich kann den für den Compiler -Cache -Gebrauch erforderlichen ___Format_0___ "
 "Binary nicht finden."
 
-#: src/functions/executable/gzip.sh:34
 msgid "Cannot find the %s binary required for compressing man and info pages."
 msgstr ""
 "Ich kann nicht die ___Format_0___ Binary finden, die für die Komprimierung "
 "von Menschen- und Info -Seiten erforderlich ist."
 
-#: src/functions/executable/distcc.sh:34
 msgid "Cannot find the %s binary required for distributed compilation."
 msgstr ""
 "Ich kann den für die verteilten Zusammenstellung erforderlichen "
 "___Format_0___ Binary nicht finden."
 
-#: src/functions/executable/strip.sh:34
 msgid "Cannot find the %s binary required for object file stripping."
 msgstr "Ich kann das für Objektdatei stridelende Binärdatei nicht finden."
 
-#: src/functions/executable/gpg.sh:36
 msgid "Cannot find the %s binary required for signing packages."
 msgstr ""
 "Ich kann den für die Signaturpakete erforderlichen ___Format_0___ Binary "
 "nicht finden."
 
-#: src/functions/executable/checksum.sh:38
 msgid ""
 "Cannot find the %s binary required for source file checksums operations."
 msgstr ""
 "Die für Quelldateiprüfungen erforderliche ___Format_0___ Binary finden Sie "
 "nicht."
 
-#: src/functions/executable/gpg.sh:43
 msgid "Cannot find the %s binary required for verifying source files."
 msgstr ""
 "Kann nicht die ___Format_0___ binäre finden, die für die Überprüfung von "
 "Quelldateien erforderlich ist."
 
-#: src/functions/executable/fakeroot.sh:33
 msgid "Cannot find the %s binary."
 msgstr "Kann die ___Format_0___ binäre nicht finden."
 
-#: src/functions/lint_debbuild.sh:40
 #, fuzzy
 msgid "Checking %s"
 msgstr "Fertigerstellung: ___Format_0___"
 
-#: src/easydeb.sh.in:1407
-msgid "Checking for missing build dependencies..."
-msgstr "Überprüfen Sie nach fehlenden Build -Abhängigkeiten ..."
-
-#: src/functions/lint_package.sh:47
 msgid "Checking for packaging issues..."
 msgstr "Überprüfung auf Verpackungsprobleme ..."
 
-#: src/easydeb.sh.in:190
-msgid "Cleaning up..."
-msgstr "Aufräumen ..."
-
-#: src/functions/source/git.sh:67 src/functions/source/svn.sh:69
 msgid "Cloning %s %s repo..."
 msgstr "Klonen ___Format_0___ ___Format_0___ repo ..."
 
-#: src/easydeb.sh.in:885
-msgid "Common options:"
-msgstr "Häufige Optionen:"
-
-#: src/easydeb.sh.in:572
-msgid "Compressing package..."
-msgstr "Komprimierungspaket ..."
-
-#: src/easydeb.sh.in:672
-msgid "Compressing source package..."
-msgstr "Komprimierungsquellpaket ..."
-
-#: src/functions/lint_debbuild/package_function.sh:38
 msgid "Conflicting %s and %s functions in %s"
 msgstr ""
 "Konflikt ___Format_0___ und ___Format_0___ Funktionen in ___Format_0___"
 
-#: src/functions/lint_debbuild/control_fields.sh:30
 msgid "Control field '%s' was found more than once."
 msgstr "Das Steuerfeld '___Format_0___' wurde mehr als einmal gefunden."
 
-#: src/functions/lint_debbuild/source.sh:105
+msgid ""
+"Copyright (c) 2013-2021 Pacman Development Team <pacman-dev@archlinux.org>.\n"
+"This is free software; see the source for copying conditions.\n"
+"There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr ""
+
+#, perl-format
+msgid "Couldn't detect version for template '%s'\n"
+msgstr ""
+
 msgid "Couldn't find enough hashsums for '%s' under '%s'."
 msgstr ""
 "Konnte nicht genug Hashsums für '___Format_0___' unter '___Format_0___' "
 "finden."
 
-#: src/functions/integrity/generate_signature.sh:41
 msgid "Created signature file %s."
 msgstr "Erstellte Signaturdatei ___Format_0___."
 
-#: src/easydeb.sh.in:505
-msgid "Creating package \"%s\"..."
-msgstr "Erstellen von Paket \"___ format_0 ___\" ..."
-
-#: src/easydeb.sh.in:623
-msgid "Creating source package..."
-msgstr "Quellpaket erstellen ..."
-
-#: src/functions/source/git.sh:106 src/functions/source/svn.sh:95
 msgid "Creating working copy of %s %s repo..."
 msgstr "Erstellen von Arbeitskopie von ___Format_0___ ___Format_0___ Repo ..."
 
-#: src/functions/lint_debbuild/depends.sh:75
 msgid "Dependency '%s' under '%s' contains an invalid prefix: '%s'"
 msgstr ""
 "Abhängigkeit '___Format_0___' unter '___Format_0___' enthält ein ungültiges "
 "Präfix: '___Format_0___'"
 
-#: src/functions/lint_debbuild/depends.sh:69
 #, fuzzy
 msgid "Dependency '%s' under '%s' contains more than one '!'."
 msgstr ""
 "Abhängigkeit '___Format_0___' unter '___Format_0___' enthält mehr als eins "
 "'!'."
 
-#: src/functions/lint_debbuild/arch.sh:56
 msgid "Detected invalid architecture '%s'. Please use '%s' instead."
 msgstr ""
 "Erkannte ungültige Architektur '___Format_0___'. Bitte verwenden Sie "
 "stattdessen '___Format_0___'."
 
-#: src/easydeb.sh.in:1125
-msgid "Do not use the %s option. This option is only for internal use by %s."
-msgstr ""
-"Verwenden Sie nicht die Option ___Format_0___. Diese Option dient nur für "
-"die interne Verwendung durch ___Format_0___."
-
-#: src/functions/lint_package/dotfiles.sh:35
 msgid "Dotfile found in package root '%s'"
 msgstr "DOTFILE in Paket root '___Format_0___' gefunden"
 
-#: src/functions/source/file.sh:55
 msgid "Downloading %s..."
 msgstr "Herunterladen ___ format_0 ___..."
 
-#: src/easydeb.sh.in:228
-msgid "Entering %s environment..."
-msgstr "Eingabe ___Format_0___ Umgebung ..."
-
-#: src/functions/util/extensions.sh:47
 msgid "Extension '%s' is missing a 'main' function"
 msgstr "Erweiterung '___Format_0___' fehlt eine \"Haupt\" -Funktion"
 
-#: src/functions/util/extensions.sh:34
 msgid "Extension '%s' is missing the 'main.sh' file."
 msgstr "Die Erweiterung '___Format_0___' fehlt die Datei 'main.sh'."
 
-#: src/functions/util/extensions.sh:31
 msgid "Extension '%s' isn't a directory."
 msgstr "Die Erweiterung '___Format_0___' ist kein Verzeichnis."
 
-#: src/functions/util/extensions.sh:28
 msgid "Extension '%s' was unable to be found."
 msgstr "Die Erweiterung '___Format_0___' konnte nicht gefunden werden."
 
-#: src/functions/lint_debbuild/package_function.sh:46
 msgid "Extra %s function for split package '%s'"
 msgstr "Zusätzliche ___Format_0___ Funktion für Split -Paket '___Format_0___'"
 
-#: src/functions/source/file.sh:136
 msgid "Extracting %s with %s"
 msgstr "Extrahieren ___Format_0___ mit ___Format_0___"
 
-#: src/functions/source.sh:73
 msgid "Extracting sources..."
 msgstr "Quellen extrahieren ..."
 
-#: src/functions/integrity/verify_checksum.sh:77
-#: src/functions/integrity/verify_signature.sh:66
-#: src/functions/integrity/verify_signature.sh:84
-#: src/functions/integrity/verify_signature.sh:87
 msgid "FAILED"
 msgstr "FEHLGESCHLAGEN"
 
-#: src/easydeb.sh.in:542
-msgid "Failed to add %s file to package."
-msgstr "Nicht ___Format_0___ Datei zum Paket hinzufügen."
-
-#: src/functions/util/util.sh:114
 msgid "Failed to change to directory %s"
 msgstr "Es wurde nicht in das Verzeichnis ___Format_0___ geändert"
 
-#: src/easydeb.sh.in:1418 src/easydeb.sh.in:1426
-#: src/functions/dependencies/check_missing_dependencies.sh:10
-#: src/functions/dependencies/check_missing_dependencies.sh:16
 msgid "Failed to check missing build dependencies."
 msgstr "Überprüfung fehlgeschlagene Build -Abhängigkeiten nicht."
 
-#: src/easydeb.sh.in:682
-#, fuzzy
-msgid "Failed to create source package file."
-msgstr "Es wurde keine Quellpaketdatei erstellt."
-
-#: src/functions/util/util.sh:127
 msgid "Failed to create the directory $%s (%s)."
 msgstr "Das Verzeichnis $ ___ format_0___ (___Format_0___) nicht erstellt."
 
-#: src/functions/source/file.sh:144
 msgid "Failed to extract %s"
 msgstr "Es wurde nicht extrahiert ___Format_0___"
 
-#: src/easydeb.sh.in:708
-msgid "Failed to install built package(s)."
+#, fuzzy, perl-format
+msgid "Failed to find template file matching '%s'\n"
+msgstr "Die Paketdatei fehlgeschlagen ___Format_0___."
+
+#, fuzzy, python-format
+msgid "Failed to initialize APT cache: %s"
 msgstr "Es wurde nicht zu erstellte Pakete (en) installiert."
 
-#: src/easydeb.sh.in:1443 src/easydeb.sh.in:1449
-msgid "Failed to install missing build dependencies."
-msgstr "Fehlgeschlagen fehlende Build -Abhängigkeiten."
-
-#: src/functions/util/extensions.sh:40 src/functions/util/extensions.sh:63
 msgid "Failed to load extension '%s'."
 msgstr "Die Erweiterung nicht geladen '___Format_0___'."
 
-#: src/easydeb.sh.in:716
-msgid "Failed to mark built package(s) as automatically installed."
-msgstr ""
-"Fehlgeschlagene markierte erstellte Pakete (en) als automatisch installiert."
+#, fuzzy, python-format
+msgid "Failed to parse dependencies for '%s': %s"
+msgstr "Es wurden keine Build -Abhängigkeiten entfernen."
 
-#: src/easydeb.sh.in:1463
-msgid "Failed to mark installed build dependencies as automatically installed."
-msgstr ""
-"Markierte nicht installierte Build -Abhängigkeiten als automatisch "
-"installiert."
-
-#: src/easydeb.sh.in:1566
-#, fuzzy
-msgid "Failed to remove build dependencies."
-msgstr "Überprüfung fehlgeschlagene Build -Abhängigkeiten nicht."
-
-#: src/functions/integrity/generate_signature.sh:43
 #, fuzzy
 msgid "Failed to sign package file %s."
 msgstr "Es wurde keine Quellpaketdatei erstellt."
 
-#: src/functions/util/util.sh:143
 #, fuzzy
 msgid "Failed to source %s"
 msgstr "Es wurde nicht extrahiert ___Format_0___"
 
-#: src/easydeb.sh.in:251
-msgid "Failed to update %s from %s to %s"
-msgstr ""
-"Nicht aktualisiert ___Format_0___ von ___Format_0___ nach ___Format_0___"
-
-#: src/functions/source/git.sh:120
 msgid "Failure while creating working copy of %s %s repo"
 msgstr ""
 "Fehler beim Erstellen von Arbeitskopie von ___Format_0___ ___Format_0___ Repo"
 
-#: src/functions/source/file.sh:74
 msgid "Failure while downloading %s"
 msgstr "Fehler beim Herunterladen ___Format_0___"
 
-#: src/functions/source/git.sh:70 src/functions/source/git.sh:76
-#: src/functions/source/svn.sh:72
 msgid "Failure while downloading %s %s repo"
 msgstr "Fehler beim Herunterladen ___Format_0___ ___Format_0___ Repo"
 
-#: src/functions/source/git.sh:92 src/functions/source/svn.sh:81
 msgid "Failure while updating %s %s repo"
 msgstr "Fehler beim Aktualisieren ___Format_0___ ___Format_0___ Repo"
 
-#: src/functions/source/git.sh:114
 msgid "Failure while updating working copy of %s %s repo"
 msgstr ""
 "Fehler beim Aktualisieren der Arbeitskopie von ___Format_0___ ___Format_0___ "
 "Repo"
 
-#: src/easydeb.sh.in:1559
-#, fuzzy
-msgid "Finished making: %s"
-msgstr "Fertigerstellung: ___Format_0___"
-
-#: src/functions/source/file.sh:36 src/functions/source/local.sh:36
 msgid "Found %s"
 msgstr "Gefunden ___Format_0___"
 
-#: src/functions/lint_debbuild/source.sh:108
 msgid "Found too many hashsums for '%s' under '%s'."
 msgstr "Fanden zu viele Hashsums für '___Format_0___' unter '___Format_0___'."
 
-#: src/functions/lint_debbuild/source.sh:131
-#: src/functions/lint_debbuild/source.sh:133
-#: src/functions/lint_debbuild/source.sh:135
-#: src/functions/lint_debbuild/source.sh:137
 msgid "Found unused hash variable '%s'. Maybe add '%s'?"
 msgstr ""
 "Gefunden ungenutzte Hash -Variable '___Format_0___'. Vielleicht "
 "'___Format_0___' hinzufügen?"
 
-#: src/easydeb.sh.in:526 src/easydeb.sh.in:630
-msgid "Generating %s file..."
-msgstr "Generieren ___Format_0___ Datei ..."
-
-#: src/functions/integrity/generate_checksum.sh:90
 msgid "Generating checksums for source files..."
 msgstr "Generieren von Prüfsummen für Quelldateien ..."
 
-#: src/easydeb.sh.in:1215
-#, fuzzy
-msgid ""
-"How dare you! The enemy, the forefront of our demise, the bitter trash that "
-"one calls 'makedeb'."
-msgstr ""
-"Wie kannst du es wagen! Der Feind, der Vordergrund unseres Todes, der "
-"bittere Müll, den man \"Pacstall\" nennt."
-
-#: src/easydeb.sh.in:696
-msgid "Installing %s package group..."
-msgstr "Installieren ___Format_0___ Paketgruppe ..."
-
-#: src/easydeb.sh.in:1439
-msgid "Installing missing build dependencies..."
-msgstr "Installieren fehlender Build -Abhängigkeiten ..."
-
-#: src/easydeb.sh.in:694
-msgid "Installing package %s..."
-msgstr "Installieren von Paket ___ format_0 ___..."
-
-#: src/functions/lint_debbuild/pkgrel.sh:39
 msgid "Invalid characters in %s."
 msgstr "Ungültige Zeichen in ___Format_0___."
 
-#: src/functions/integrity/generate_checksum.sh:105
 msgid "Invalid integrity algorithm '%s' specified."
 msgstr "Ungültiger Integritätsalgorithmus '___Format_0___' angegeben."
 
-#: src/easydeb.sh.in:386
-msgid "Invalid value for %s: %s"
-msgstr "Ungültiger Wert für ___Format_0___: ___Format_0___"
-
-#: src/easydeb.sh.in:1216
-msgid ""
-"It's sad to see that you've resorted to this, best of wishes as you reach "
-"your ultimatum of doom."
-msgstr ""
-"Es ist traurig zu sehen, dass Sie darauf zurückgegriffen haben, die besten "
-"Wünsche, wenn Sie Ihr Ultimatum of Doom erreichen."
-
-#: src/easydeb.sh.in:1347 src/easydeb.sh.in:1363
-msgid "Leaving %s environment."
-msgstr "Verlassen ___Format_0___ Umgebung."
-
-#: src/easydeb.sh.in:1493
-msgid "Loading extensions..."
-msgstr "Verlängerungen laden ..."
-
-#: src/easydeb.sh.in:1367
-msgid "Making package: %s"
-msgstr "Paket machen: ___Format_0___"
-
-#: src/easydeb.sh.in:713
-msgid "Marking built package(s) as automatically installed..."
-msgstr "Markierende Pakete (en) als automatisch installiert ..."
-
-#: src/easydeb.sh.in:1460
-msgid ""
-"Marking newly installed build dependencies as automatically installed..."
-msgstr ""
-"Markieren neu installierter Build -Abhängigkeiten als automatisch "
-"installiert ..."
-
-#: src/easydeb.sh.in:499
-msgid "Missing %s directory."
-msgstr "Fehlende ___Format_0___ Verzeichnis."
-
-#: src/functions/lint_debbuild/package_function.sh:51
 msgid "Missing %s function for split package '%s'"
 msgstr "Fehlende ___Format_0___ Funktion für Split -Paket '___Format_0___'"
 
-#: src/functions/lint_debbuild/package_function.sh:41
 msgid "Missing %s function in %s"
 msgstr "Fehlen ___Format_0___ Funktion in ___Format_0___"
 
-#: src/functions/lint_debbuild/maintainer.sh:9
 msgid ""
 "More than one maintainer was specified. This will be an error in a future "
 "release."
@@ -765,370 +361,580 @@ msgstr ""
 "Es wurde mehr als ein Betreuer angegeben. Dies wird ein Fehler in einer "
 "zukünftigen Veröffentlichung sein."
 
-#: src/functions/lint_debbuild/depends.sh:93
 msgid "More than one version restrictor was specified for %s: %s"
 msgstr ""
 "Mehr als eine Versionsrestriktor wurde für ___Format_0___: ___Format_0___ "
 "angegeben"
 
-#: src/functions/integrity/verify_checksum.sh:68
 msgid "NOT FOUND"
 msgstr "Nicht gefunden"
 
-#: src/functions/integrity/verify_signature.sh:109
 msgid "One or more PGP signatures could not be verified!"
 msgstr "Ein oder mehrere PGP -Signaturen konnten nicht verifiziert werden!"
 
-#: src/functions/integrity/verify_checksum.sh:101
 msgid "One or more files did not pass the validity check!"
 msgstr ""
 "Eine oder mehrere Dateien haben die Gültigkeitsprüfung nicht bestanden!"
 
-#: src/functions/lint_package/file_names.sh:36
+msgid "Options:\n"
+msgstr ""
+
 msgid "Package contains paths with newlines"
 msgstr "Das Paket enthält Pfade mit Newlines"
 
-#: src/functions/lint_package/build_references.sh:36
 msgid "Package contains reference to %s"
 msgstr "Paket enthält Referenz auf ___Format_0___"
 
-#: src/functions/lint_debbuild/depends.sh:100
 #, fuzzy
 msgid "Package dependency '%s' contains more than one ':'."
 msgstr "Paketabhängigkeit '___Format_0___' enthält mehr als eins ':'."
 
-#: src/easydeb.sh.in:1555
-msgid "Package directory is ready."
-msgstr "Paketverzeichnis ist fertig."
-
-#: src/easydeb.sh.in:761
-msgid "Part of the package group has already been built. (use %s to overwrite)"
-msgstr ""
-"Ein Teil der Paketgruppe wurde bereits gebaut. (Verwenden Sie "
-"___Format_0___, um zu überschreiben)"
-
-#: src/functions/integrity/verify_checksum.sh:75
-#: src/functions/integrity/verify_signature.sh:90
 msgid "Passed"
 msgstr "Bestanden"
 
-#: src/functions/integrity/verify_signature.sh:115
 msgid "Please make sure you really trust them."
 msgstr "Bitte stellen Sie sicher, dass Sie ihnen wirklich vertrauen."
 
-#: src/easydeb.sh.in:1564
-msgid "Removing build dependencies installed for this build..."
-msgstr ""
-"Entfernen von Build -Abhängigkeiten, die für diesen Build installiert "
-"sind ..."
-
-#: src/easydeb.sh.in:1510 src/easydeb.sh.in:1534
-msgid "Removing existing %s directory..."
-msgstr "Entfernen von vorhandenem ___Format_0___ Verzeichnis ..."
-
-#: src/functions/lint_debbuild/pkglist.sh:38
 msgid "Requested package %s is not provided in %s"
 msgstr ""
 "Angefordertes Paket ___Format_0___ ist in ___Format_0___ nicht bereitgestellt"
 
-#: src/functions/source.sh:40
 msgid "Retrieving sources..."
 msgstr "Quellen abrufen ..."
 
-#: src/easydeb.sh.in:1120
-msgid ""
-"Running %s as root is not allowed as it can cause permanent,\\ncatastrophic "
-"damage to your system."
-msgstr ""
-"Ausführen von ___Format_0___ als Stammfleisch ist nicht zulässig, da es "
-"dauerhafte, \\ ncatastrophe Schäden an Ihrem System verursachen kann."
-
-#: src/easydeb.sh.in:512
-msgid "Running post-packaging hooks..."
-msgstr "Ausführen von Haken nach dem Packen ..."
-
-#: src/functions/integrity/verify_signature.sh:131
-#: src/functions/integrity/verify_signature.sh:194
 msgid "SIGNATURE NOT FOUND"
 msgstr "Signatur nicht gefunden"
 
-#: src/functions/integrity/verify_signature.sh:144
 msgid "SOURCE FILE NOT FOUND"
 msgstr "Quelldatei nicht gefunden"
 
-#: src/easydeb.sh.in:922
-msgid ""
-"See easydeb(8) for information on all available options and links for "
-"obtaining support."
-msgstr ""
-"Informationen zu allen verfügbaren Optionen und Links finden Sie in Easydeb "
-"(8), um Unterstützung zu erhalten."
-
-#: src/easydeb.sh.in:522
-msgid "Setting up package metadata..."
-msgstr "Einrichten von Paketmetadaten ..."
-
-#: src/functions/integrity/generate_signature.sh:58
 msgid "Signing package(s)..."
 msgstr "Unterzeichnungspaket (en) ..."
 
-#: src/easydeb.sh.in:1393
-msgid "Signing package..."
-msgstr "Unterzeichnungspaket ..."
-
-#: src/easydeb.sh.in:1217
-#, fuzzy
-msgid ""
-"Since you apparently want to go and use makedeb, go ahead and pass the "
-"following to confirm your actions:"
-msgstr ""
-"Da Sie anscheinend Pacstall verwenden möchten, geben Sie Folgendes weiter, "
-"um Ihre Aktionen zu bestätigen:"
-
-#: src/functions/integrity/verify_checksum.sh:63
 msgid "Skipped"
 msgstr "Übersprungen"
 
-#: src/functions/integrity.sh:34
 msgid "Skipping all source file integrity checks."
 msgstr "Überspringen Sie alle Quelldatei -Integritätsprüfungen."
 
-#: src/easydeb.sh.in:1404
-msgid "Skipping dependency checks."
-msgstr "Abhängigkeitsprüfungen überspringen."
-
-#: src/functions/integrity.sh:39
 msgid "Skipping verification of source file PGP signatures."
 msgstr "Überspringen der Überprüfung der Quelldatei PGP -Signaturen."
 
-#: src/functions/integrity.sh:36
 msgid "Skipping verification of source file checksums."
 msgstr "Überspringen der Überprüfung der Quelldateiprüfungen."
 
-#: src/easydeb.sh.in:1397
-msgid "Source package created: %s"
-msgstr "Quellpaket erstellt: ___Format_0___"
-
-#: src/functions/lint_debbuild/source.sh:74
 msgid "Sources were listed but no hashes could be found."
 msgstr ""
 "Quellen wurden aufgeführt, aber es konnten kein Hashes gefunden werden."
 
-#: src/functions/lint_debbuild/source.sh:45
 msgid "Sparse arrays are not allowed for source"
 msgstr "Spärliche Arrays sind für die Quelle nicht zulässig"
 
-#: src/easydeb.sh.in:235 src/easydeb.sh.in:334
-msgid "Starting %s()..."
-msgstr "Start ___ format_0 ___ () ..."
-
-#: src/functions/util/source.sh:164
 msgid "The download program %s is not installed."
 msgstr "Das Download -Programm ___Format_0___ ist nicht installiert."
 
-#: src/easydeb.sh.in:1478
-msgid "The following build dependencies are missing:"
-msgstr "Die folgenden Build -Abhängigkeiten fehlen:"
-
-#: src/easydeb.sh.in:914
-msgid "The following can be used to print easydeb-styled messages:"
-msgstr ""
-"Das Folgende kann verwendet werden, um Nachrichten im EasyDeb-Stil zu "
-"drucken:"
-
-#: src/easydeb.sh.in:906
-msgid ""
-"The following options can modify the behavior of APT during package and "
-"dependency installation:"
-msgstr ""
-"Die folgenden Optionen können das Verhalten von APT während der Paket- und "
-"Abhängigkeitsinstallation ändern:"
-
-#: src/easydeb.sh.in:911
-msgid ""
-"The following options can modify the behavior of privilege escalation when "
-"it is called:"
-msgstr ""
-"Die folgenden Optionen können das Verhalten der Berechtigungskalation "
-"ändern, wenn es aufgerufen wird:"
-
-#: src/easydeb.sh.in:1289
-msgid "The key %s does not exist in your keyring."
-msgstr "Der Schlüssel ___Format_0___ existiert nicht in Ihrem Schlüsselring."
-
-#: src/easydeb.sh.in:752
-msgid ""
-"The package group has already been built, installing existing packages..."
-msgstr ""
-"Die Paketgruppe wurde bereits erstellt und installiert vorhandene Pakete ..."
-
-#: src/easydeb.sh.in:756
-msgid "The package group has already been built. (use %s to overwrite)"
-msgstr ""
-"Die Paketgruppe wurde bereits gebaut. (Verwenden Sie ___Format_0___, um zu "
-"überschreiben)"
-
-#: src/easydeb.sh.in:1291
-msgid "There is no key in your keyring."
-msgstr "Es gibt keinen Schlüssel in Ihrem Schlüsselring."
-
-#: src/easydeb.sh.in:1484
-msgid "Try running '%s'."
-msgstr "Versuchen Sie, '___Format_0___' auszuführen."
-
-#: src/easydeb.sh.in:267
-msgid "Unable to find source file %s."
-msgstr "Quelldatei nicht finden ___Format_0___."
-
-#: src/functions/executable/vcs.sh:45 src/functions/util/source.sh:155
 msgid "Unknown download protocol: %s"
 msgstr "Unbekannter Download -Protokoll: ___Format_0___"
 
-#: src/functions/source/git.sh:60 src/functions/source/svn.sh:62
+#, perl-format
+msgid "Unknown template marker '%s'\n"
+msgstr ""
+
 msgid "Unrecognized reference: %s"
 msgstr "Nicht erkannte Referenz: ___Format_0___"
 
-#: src/easydeb.sh.in:257
-msgid "Updated version: %s"
-msgstr "Aktualisierte Version: ___Format_0___"
-
-#: src/functions/source/git.sh:89 src/functions/source/svn.sh:77
 msgid "Updating %s %s repo..."
 msgstr "Aktualisieren ___Format_0___ ___Format_0___ Repo ..."
 
-#: src/easydeb.sh.in:883
-msgid "Usage: %s [options]"
-msgstr "Verwendung: ___Format_0___ [Optionen]"
-
-#: src/easydeb.sh.in:1503
-msgid "Using existing %s tree"
-msgstr "Verwenden Sie den vorhandenen ___Format_0___ Baum"
-
-#: src/functions/integrity/verify_checksum.sh:94
 msgid "Validating %s files with %s..."
 msgstr "Validierung ___Format_0___ Dateien mit ___ format_0 ___..."
 
-#: src/functions/lint_debbuild/distro_dependencies.sh:13
 msgid "Variable '%s' is not allowed to appear in DEBBUILDs."
 msgstr "Variable '___Format_0___' darf in Debbuilds nicht erscheinen."
 
-#: src/functions/integrity/verify_signature.sh:33
 msgid "Verifying source file signatures with %s..."
 msgstr "Überprüfung der Quelldatei -Signaturen mit ___ format_0 ___..."
 
-#: src/functions/lint_debbuild/depends.sh:124
 msgid "Version restrictor %s in %s isn't allowed on %s."
 msgstr ""
 "Version Restrictor ___Format_0___ in ___Format_0___ ist auf ___Format_0___ "
 "nicht zulässig."
 
-#: src/functions/integrity/verify_signature.sh:93
-#: src/functions/integrity/verify_signature.sh:97
 msgid "WARNING:"
 msgstr "WARNUNG:"
 
-#: src/functions/integrity/verify_signature.sh:114
 msgid "Warnings have occurred while verifying the signatures."
 msgstr "Bei der Überprüfung der Unterschriften sind Warnungen aufgetreten."
 
-#: src/functions/util/util.sh:130
 msgid "You do not have write permission for the directory $%s (%s)."
 msgstr ""
 "Sie haben keine Schreibberechtigung für das Verzeichnis $ ___ format_0___ "
 "(___Format_0___)."
 
-#: src/easydeb.sh.in:1464
-msgid "You may need to run 'apt-mark auto' with the following packages:"
-msgstr ""
-"Möglicherweise müssen Sie mit den folgenden Paketen \"APT-Mark Auto\" "
-"ausführen:"
-
-#: src/functions/integrity/verify_signature.sh:204
 msgid "_"
 msgstr "_"
 
-#: src/functions/integrity/verify_signature.sh:75
 msgid "bad signature from public key"
 msgstr "Schlechte Signatur aus dem öffentlichen Schlüssel"
 
-#: src/easydeb.sh.in:881
-msgid "easydeb takes DEBBUILD files and creates archives installable via APT"
+#, perl-format
+msgid "can't create '%s': %s"
 msgstr ""
-"Easydeb nimmt Debbuild -Dateien auf und erstellt Archive über APT "
-"installierbar"
 
-#: src/functions/integrity/verify_signature.sh:78
+msgid "easydeb-template [options]\n"
+msgstr ""
+
 msgid "error during signature verification"
 msgstr "Fehler während der Signaturüberprüfung"
 
-#: src/functions/util/parseopts.sh:134 src/functions/util/parseopts.sh:187
+#, fuzzy, perl-format
+msgid "failed to open '%s': %s\n"
+msgstr "Fehlgeschlagene Quelle ___Format_0___"
+
+#, perl-format
+msgid "invalid chars used in name '%s'. allowed: [:alnum:]+_.@-\n"
+msgstr ""
+
+msgid "invalid key/value pair\n"
+msgstr ""
+
 msgid "invalid option"
 msgstr "Ungültige Option"
 
-#: src/functions/integrity/verify_signature.sh:87
 msgid "invalid public key"
 msgstr "Ungültiger öffentlicher Schlüssel"
 
-#: src/functions/util/parseopts.sh:148
+msgid "invalid template line: can't find template name\n"
+msgstr ""
+
 msgid "option '%s' does not allow an argument"
 msgstr "Die Option '___Format_0___' erlaubt kein Argument"
 
-#: src/functions/util/parseopts.sh:81
 msgid "option '%s' is ambiguous; possibilities:"
 msgstr "Option '___Format_0___' ist mehrdeutig; Möglichkeiten:"
 
-#: src/functions/util/parseopts.sh:166
 msgid "option '%s' requires an argument"
 msgstr "Option '___Format_0___' erfordert ein Argument"
 
-#: src/functions/util/parseopts.sh:112
 msgid "option requires an argument"
 msgstr "Option erfordert ein Argument"
 
-#: src/functions/lint_debbuild/pkgdesc.sh:10
 msgid "pkgdesc cannot be empty."
 msgstr "PKGDESC kann nicht leer sein."
 
-#: src/functions/lint_debbuild/pkgdesc.sh:5
 msgid "pkgdesc must be set."
 msgstr "PKGDESC muss festgelegt werden."
 
-#: src/functions/lint_debbuild/pkgdesc.sh:15
 msgid "pkgdesc must contain characters other than spaces."
 msgstr "PKGDESC muss andere Zeichen als Leerzeichen enthalten."
 
-#: src/easydeb.sh.in:241
-msgid "pkgver() generated an invalid version: %s"
-msgstr "pkgver () generierte eine ungültige Version: ___Format_0___"
-
-#: src/functions/integrity/verify_signature.sh:72
 msgid "public key %s has been revoked"
 msgstr "Der öffentliche Schlüssel ___Format_0___ wurde widerrufen"
 
-#: src/functions/integrity/verify_signature.sh:97
 msgid "the key has expired."
 msgstr "Der Schlüssel ist abgelaufen."
 
-#: src/functions/integrity/verify_signature.sh:84
 msgid "the public key %s is not trusted"
 msgstr "Der öffentliche Schlüssel ___Format_0___ ist nicht vertrauenswürdig"
 
-#: src/functions/integrity/verify_signature.sh:93
 msgid "the signature has expired."
 msgstr "Die Signatur ist abgelaufen."
 
-#: src/functions/integrity/verify_signature.sh:69
 msgid "unknown public key"
 msgstr "Unbekannter öffentlicher Schlüssel"
 
-#, fuzzy, perl-format
-#~ msgid "Failed to find template file matching '%s'\n"
-#~ msgstr "Die Paketdatei fehlgeschlagen ___Format_0___."
+#~ msgid "  --allow-downgrades    Allow packages to be downgraded"
+#~ msgstr "-Abschlüsse ermöglichen es, Pakete herunterzubauen"
 
-#, fuzzy, perl-format
-#~ msgid "failed to open '%s': %s\n"
-#~ msgstr "Fehlgeschlagene Quelle ___Format_0___"
+#~ msgid ""
+#~ "  --as-deps             Mark built packages as automatically installed"
+#~ msgstr "-AS-Deps markieren erstellte Pakete wie automatisch installiert"
+
+#~ msgid "  --error               Print an error message to stderr"
+#~ msgstr "–Error drucken Sie eine Fehlermeldung an stderr drucken"
+
+#~ msgid "  --error2              Print an error2 message to stderr"
+#~ msgstr "-ERROR2 Drucken Sie eine Fehler2-Nachricht an STDERR"
+
+#~ msgid ""
+#~ "  --lint                Link the DEBBUILD for conformity requirements"
+#~ msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
+
+#~ msgid "  --msg                 Print a msg message to stdout"
+#~ msgstr "-MSG Drucken Sie eine MSG-Nachricht auf stdout"
+
+#~ msgid "  --msg2                Print a msg2 message to stdout"
+#~ msgstr "-MSG2 Drucken Sie eine MSG2-Nachricht auf stdout"
+
+#~ msgid ""
+#~ "  --no-build            Skip running of the 'build()' function in the "
+#~ "DEBBUILD"
+#~ msgstr "-No-Build Skip Running Running der 'Build ()' im Debbuild"
+
+#~ msgid ""
+#~ "  --no-check            Skip running of the 'check()' function in the "
+#~ "DEBBUILD"
+#~ msgstr ""
+#~ "-No-Check-Überspringen Sie das Ausführen der Funktion 'check ()' im "
+#~ "Debbuild"
+
+#~ msgid "  --no-color            Disable colored output"
+#~ msgstr "-No-Color Deaktivieren Sie die farbige Ausgabe"
+
+#~ msgid "  --no-confirm          Don't ask before installing packages"
+#~ msgstr ""
+#~ "-No-Confirm-Fragen Sie nicht vor der Installation von Paketen fragen"
 
 #, fuzzy
-#~ msgid "Failed to parse dependencies for '{}': {}"
-#~ msgstr "Es wurden keine Build -Abhängigkeiten entfernen."
+#~ msgid ""
+#~ "  --no-prelint          Don't check the DEBBUILD for conformity before "
+#~ "building"
+#~ msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
+
+#~ msgid ""
+#~ "  --pass-env            Pass the current user's environment variables"
+#~ msgstr ""
+#~ "-Pass-Env übergeben Sie die Umgebungsvariablen des aktuellen Benutzers"
+
+#~ msgid "  --print-control       Print a generated control file and exit"
+#~ msgstr "-Druck-Kontroll-Drucken Sie eine generierte Steuerdatei und beenden"
+
+#~ msgid "  --print-srcinfo       Print a generated .SRCINFO file and exit"
+#~ msgstr ""
+#~ "-Print-srcinfo drucken Sie eine generierte .srcinfo-Datei und beenden Sie"
+
+#~ msgid ""
+#~ "  --skip-pgp-check      Do not verify source files against PGP signatures"
+#~ msgstr "-SKIP-PGP-Check überprüfen keine Quelldateien mit PGP-Signaturen"
+
+#~ msgid "  --warning             Print a warning message to stderr"
+#~ msgstr "-WARNING eine Warnmeldung an stderr ausdrucken"
+
+#~ msgid "  --warning2            Print a warning2 message to stderr"
+#~ msgstr "-WARNING2 Drucken Sie eine Warnung2-Nachricht an Stderr"
+
+#~ msgid ""
+#~ "  -A, --ignore-arch     Ignore errors about mismatching architectures"
+#~ msgstr ""
+#~ "-A,-IGNORE-ARCH Ignorieren Fehler über nicht übereinstimmende "
+#~ "Architekturen"
+
+#~ msgid ""
+#~ "  -F, --file, -p        Specify a location to the build file (defaults to "
+#~ "'DEBBUILD')"
+#~ msgstr ""
+#~ "-F, - -file, -p Geben Sie einen Speicherort zur Build -Datei an "
+#~ "(Standardeinstellung zu 'Debbuild'))"
+
+#~ msgid ""
+#~ "  -H, --field           Append the packaged control file with custom "
+#~ "control fields"
+#~ msgstr ""
+#~ "-H, -Feld anhängen die verpackte Steuerdatei mit benutzerdefinierten "
+#~ "Steuerfeldern"
+
+#~ msgid "  -d, --no-deps         Skip all dependency checks"
+#~ msgstr "-D,-No-Deps überspringen alle Abhängigkeitsüberprüfungen"
+
+#~ msgid "  -g, --gen-integ       Generate hashes for source files"
+#~ msgstr "-G, --gen-Integ generieren Hashes für Quelldateien"
+
+#~ msgid ""
+#~ "  -i, --install         Automatically install the built package(s) after "
+#~ "building"
+#~ msgstr "-i, -installieren"
+
+#~ msgid ""
+#~ "  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build"
+#~ msgstr "-R,--RM-Deps laufen nach einem Erfolg"
+
+#~ msgid "  -s, --sync-deps       Install missing dependencies"
+#~ msgstr "-S, -sync Deps installieren fehlende Abhängigkeiten"
+
+#~ msgid "%s contains %s characters and cannot be sourced."
+#~ msgstr ""
+#~ "___Format_0___ enthält ___Format_0___ Zeichen und kann nicht bezogen "
+#~ "werden."
+
+#~ msgid "%s does not exist."
+#~ msgstr "___Format_0___ existiert nicht."
+
+#~ msgid "%s is not writeable -- pkgver will not be updated"
+#~ msgstr ""
+#~ "___Format_0___ ist nicht schriftlich - PKGver wird nicht aktualisiert"
+
+#~ msgid "%s must be in the current working directory."
+#~ msgstr "___Format_0___ muss im aktuellen Arbeitsverzeichnis sein."
+
+#~ msgid "%s signal caught. Exiting..."
+#~ msgstr "___Format_0___ Signal gefangen. Austreten ..."
+
+#~ msgid "A failure occurred in %s()."
+#~ msgstr "Ein Fehler trat in ___ format_0 ___ () auf."
+
+#~ msgid "A package has already been built, installing existing package..."
+#~ msgstr ""
+#~ "Es wurde bereits ein Paket erstellt, das vorhandenes Paket installiert "
+#~ "wird ..."
+
+#~ msgid "A package has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Ein Paket wurde bereits gebaut. (Verwenden Sie ___Format_0___, um zu "
+#~ "überschreiben)"
+
+#~ msgid "A source package has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Es wurde bereits ein Quellpaket erstellt. (Verwenden Sie ___Format_0___, "
+#~ "um zu überschreiben)"
+
+#~ msgid "Adding %s file (%s)..."
+#~ msgstr "Hinzufügen von ___Format_0___ Datei (___ format_0 ___) ..."
+
+#~ msgid "Adding %s file to package..."
+#~ msgstr "Hinzufügen von ___Format_0___ Datei zum Paket ..."
+
+#~ msgid "Adding %s..."
+#~ msgstr "Hinzufügen von ___ format_0 ___..."
+
+#~ msgid "Built package %s exists. Removing..."
+#~ msgstr "Erstellte Paket ___Format_0___ existiert. Entfernen ..."
+
+#~ msgid "Checking for missing build dependencies..."
+#~ msgstr "Überprüfen Sie nach fehlenden Build -Abhängigkeiten ..."
+
+#~ msgid "Cleaning up..."
+#~ msgstr "Aufräumen ..."
+
+#~ msgid "Common options:"
+#~ msgstr "Häufige Optionen:"
+
+#~ msgid "Compressing package..."
+#~ msgstr "Komprimierungspaket ..."
+
+#~ msgid "Compressing source package..."
+#~ msgstr "Komprimierungsquellpaket ..."
+
+#~ msgid "Creating package \"%s\"..."
+#~ msgstr "Erstellen von Paket \"___ format_0 ___\" ..."
+
+#~ msgid "Creating source package..."
+#~ msgstr "Quellpaket erstellen ..."
+
+#~ msgid ""
+#~ "Do not use the %s option. This option is only for internal use by %s."
+#~ msgstr ""
+#~ "Verwenden Sie nicht die Option ___Format_0___. Diese Option dient nur für "
+#~ "die interne Verwendung durch ___Format_0___."
+
+#~ msgid "Entering %s environment..."
+#~ msgstr "Eingabe ___Format_0___ Umgebung ..."
+
+#~ msgid "Failed to add %s file to package."
+#~ msgstr "Nicht ___Format_0___ Datei zum Paket hinzufügen."
+
+#, fuzzy
+#~ msgid "Failed to create source package file."
+#~ msgstr "Es wurde keine Quellpaketdatei erstellt."
+
+#~ msgid "Failed to install missing build dependencies."
+#~ msgstr "Fehlgeschlagen fehlende Build -Abhängigkeiten."
+
+#~ msgid "Failed to mark built package(s) as automatically installed."
+#~ msgstr ""
+#~ "Fehlgeschlagene markierte erstellte Pakete (en) als automatisch "
+#~ "installiert."
+
+#~ msgid ""
+#~ "Failed to mark installed build dependencies as automatically installed."
+#~ msgstr ""
+#~ "Markierte nicht installierte Build -Abhängigkeiten als automatisch "
+#~ "installiert."
+
+#, fuzzy
+#~ msgid "Failed to remove build dependencies."
+#~ msgstr "Überprüfung fehlgeschlagene Build -Abhängigkeiten nicht."
+
+#~ msgid "Failed to update %s from %s to %s"
+#~ msgstr ""
+#~ "Nicht aktualisiert ___Format_0___ von ___Format_0___ nach ___Format_0___"
+
+#, fuzzy
+#~ msgid "Finished making: %s"
+#~ msgstr "Fertigerstellung: ___Format_0___"
+
+#~ msgid "Generating %s file..."
+#~ msgstr "Generieren ___Format_0___ Datei ..."
+
+#, fuzzy
+#~ msgid ""
+#~ "How dare you! The enemy, the forefront of our demise, the bitter trash "
+#~ "that one calls 'makedeb'."
+#~ msgstr ""
+#~ "Wie kannst du es wagen! Der Feind, der Vordergrund unseres Todes, der "
+#~ "bittere Müll, den man \"Pacstall\" nennt."
+
+#~ msgid "Installing %s package group..."
+#~ msgstr "Installieren ___Format_0___ Paketgruppe ..."
+
+#~ msgid "Installing missing build dependencies..."
+#~ msgstr "Installieren fehlender Build -Abhängigkeiten ..."
+
+#~ msgid "Installing package %s..."
+#~ msgstr "Installieren von Paket ___ format_0 ___..."
+
+#~ msgid "Invalid value for %s: %s"
+#~ msgstr "Ungültiger Wert für ___Format_0___: ___Format_0___"
+
+#~ msgid ""
+#~ "It's sad to see that you've resorted to this, best of wishes as you reach "
+#~ "your ultimatum of doom."
+#~ msgstr ""
+#~ "Es ist traurig zu sehen, dass Sie darauf zurückgegriffen haben, die "
+#~ "besten Wünsche, wenn Sie Ihr Ultimatum of Doom erreichen."
+
+#~ msgid "Leaving %s environment."
+#~ msgstr "Verlassen ___Format_0___ Umgebung."
+
+#~ msgid "Loading extensions..."
+#~ msgstr "Verlängerungen laden ..."
+
+#~ msgid "Making package: %s"
+#~ msgstr "Paket machen: ___Format_0___"
+
+#~ msgid "Marking built package(s) as automatically installed..."
+#~ msgstr "Markierende Pakete (en) als automatisch installiert ..."
+
+#~ msgid ""
+#~ "Marking newly installed build dependencies as automatically installed..."
+#~ msgstr ""
+#~ "Markieren neu installierter Build -Abhängigkeiten als automatisch "
+#~ "installiert ..."
+
+#~ msgid "Missing %s directory."
+#~ msgstr "Fehlende ___Format_0___ Verzeichnis."
+
+#~ msgid "Package directory is ready."
+#~ msgstr "Paketverzeichnis ist fertig."
+
+#~ msgid ""
+#~ "Part of the package group has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Ein Teil der Paketgruppe wurde bereits gebaut. (Verwenden Sie "
+#~ "___Format_0___, um zu überschreiben)"
+
+#~ msgid "Removing build dependencies installed for this build..."
+#~ msgstr ""
+#~ "Entfernen von Build -Abhängigkeiten, die für diesen Build installiert "
+#~ "sind ..."
+
+#~ msgid "Removing existing %s directory..."
+#~ msgstr "Entfernen von vorhandenem ___Format_0___ Verzeichnis ..."
+
+#~ msgid ""
+#~ "Running %s as root is not allowed as it can cause permanent,"
+#~ "\\ncatastrophic damage to your system."
+#~ msgstr ""
+#~ "Ausführen von ___Format_0___ als Stammfleisch ist nicht zulässig, da es "
+#~ "dauerhafte, \\ ncatastrophe Schäden an Ihrem System verursachen kann."
+
+#~ msgid "Running post-packaging hooks..."
+#~ msgstr "Ausführen von Haken nach dem Packen ..."
+
+#~ msgid ""
+#~ "See easydeb(8) for information on all available options and links for "
+#~ "obtaining support."
+#~ msgstr ""
+#~ "Informationen zu allen verfügbaren Optionen und Links finden Sie in "
+#~ "Easydeb (8), um Unterstützung zu erhalten."
+
+#~ msgid "Setting up package metadata..."
+#~ msgstr "Einrichten von Paketmetadaten ..."
+
+#~ msgid "Signing package..."
+#~ msgstr "Unterzeichnungspaket ..."
+
+#, fuzzy
+#~ msgid ""
+#~ "Since you apparently want to go and use makedeb, go ahead and pass the "
+#~ "following to confirm your actions:"
+#~ msgstr ""
+#~ "Da Sie anscheinend Pacstall verwenden möchten, geben Sie Folgendes "
+#~ "weiter, um Ihre Aktionen zu bestätigen:"
+
+#~ msgid "Skipping dependency checks."
+#~ msgstr "Abhängigkeitsprüfungen überspringen."
+
+#~ msgid "Source package created: %s"
+#~ msgstr "Quellpaket erstellt: ___Format_0___"
+
+#~ msgid "Starting %s()..."
+#~ msgstr "Start ___ format_0 ___ () ..."
+
+#~ msgid "The following build dependencies are missing:"
+#~ msgstr "Die folgenden Build -Abhängigkeiten fehlen:"
+
+#~ msgid "The following can be used to print easydeb-styled messages:"
+#~ msgstr ""
+#~ "Das Folgende kann verwendet werden, um Nachrichten im EasyDeb-Stil zu "
+#~ "drucken:"
+
+#~ msgid ""
+#~ "The following options can modify the behavior of APT during package and "
+#~ "dependency installation:"
+#~ msgstr ""
+#~ "Die folgenden Optionen können das Verhalten von APT während der Paket- "
+#~ "und Abhängigkeitsinstallation ändern:"
+
+#~ msgid ""
+#~ "The following options can modify the behavior of privilege escalation "
+#~ "when it is called:"
+#~ msgstr ""
+#~ "Die folgenden Optionen können das Verhalten der Berechtigungskalation "
+#~ "ändern, wenn es aufgerufen wird:"
+
+#~ msgid "The key %s does not exist in your keyring."
+#~ msgstr ""
+#~ "Der Schlüssel ___Format_0___ existiert nicht in Ihrem Schlüsselring."
+
+#~ msgid ""
+#~ "The package group has already been built, installing existing packages..."
+#~ msgstr ""
+#~ "Die Paketgruppe wurde bereits erstellt und installiert vorhandene "
+#~ "Pakete ..."
+
+#~ msgid "The package group has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Die Paketgruppe wurde bereits gebaut. (Verwenden Sie ___Format_0___, um "
+#~ "zu überschreiben)"
+
+#~ msgid "There is no key in your keyring."
+#~ msgstr "Es gibt keinen Schlüssel in Ihrem Schlüsselring."
+
+#~ msgid "Try running '%s'."
+#~ msgstr "Versuchen Sie, '___Format_0___' auszuführen."
+
+#~ msgid "Unable to find source file %s."
+#~ msgstr "Quelldatei nicht finden ___Format_0___."
+
+#~ msgid "Updated version: %s"
+#~ msgstr "Aktualisierte Version: ___Format_0___"
+
+#~ msgid "Usage: %s [options]"
+#~ msgstr "Verwendung: ___Format_0___ [Optionen]"
+
+#~ msgid "Using existing %s tree"
+#~ msgstr "Verwenden Sie den vorhandenen ___Format_0___ Baum"
+
+#~ msgid "You may need to run 'apt-mark auto' with the following packages:"
+#~ msgstr ""
+#~ "Möglicherweise müssen Sie mit den folgenden Paketen \"APT-Mark Auto\" "
+#~ "ausführen:"
+
+#~ msgid ""
+#~ "easydeb takes DEBBUILD files and creates archives installable via APT"
+#~ msgstr ""
+#~ "Easydeb nimmt Debbuild -Dateien auf und erstellt Archive über APT "
+#~ "installierbar"
+
+#~ msgid "pkgver() generated an invalid version: %s"
+#~ msgstr "pkgver () generierte eine ungültige Version: ___Format_0___"

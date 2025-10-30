@@ -5,7 +5,7 @@ set -e
 # gettext
 
 # Update PO files for easydeb translations
-# Usage: ./update-translations.sh [LANGUAGES...]
+# Usage: ./update-translations-po.sh [LANGUAGES...]
 # If no languages are specified, updates all existing translations
 
 # Default languages if none provided
@@ -45,6 +45,9 @@ for lang in "${LANGUAGES[@]}"; do
     else
         echo "Creating new translation: $po_file"
         msginit --no-translator --input="$POT_FILE" --locale="$lang" --output-file="$po_file"
+        # Set the correct header values
+        sed -i "s/Language: \\n/Language: $lang\\n/" "$po_file"
+        sed -i "s/Content-Type: text\/plain; charset=CHARSET\\n/Content-Type: text\/plain; charset=UTF-8\\n/" "$po_file"
     fi
 done
 

@@ -1,15 +1,44 @@
 #!/usr/bin/env python3
 import apt_pkg
 import gettext
+import locale
 import os
 import sys
 
+# Initialize locale
+locale.setlocale(locale.LC_ALL, '')
+
 # Set up gettext
 try:
-    t = gettext.translation('easydeb', fallback=True)
+    # Try to find translations in standard locations
+    localedir = os.environ.get('DEB_LOCALEDIR', '/usr/share/locale')
+    
+    # Get language from environment with fallback
+    lang = os.environ.get('LANGUAGE') or \
+           os.environ.get('LC_ALL') or \
+           os.environ.get('LC_MESSAGES') or \
+           os.environ.get('LANG', 'en_US.UTF-8')
+    
+    # Clean up language code
+    lang = lang.split('.')[0].split('_')[0]
+    
+    # Initialize translation
+    t = gettext.translation(
+        'easydeb',
+        localedir=localedir,
+        languages=[lang],
+        fallback=True
+    )
     _ = t.gettext
 except Exception as e:
-    _ = gettext.gettext  # Fallback to default gettext if translation fails
+    # Fallback to null translations if gettext fails
+    import warnings
+    warnings.warn(f'Failed to set up translations: {str(e)}')
+    _ = gettext.gettext
+
+# This is a debug message to test translation
+#print(_("invalid option"))
+
 
 def error_exit(message):
     # Check NOCOLOR environment variable
@@ -34,7 +63,7 @@ try:
     apt_pkg.init()
     cache = apt_pkg.Cache(None)
 except Exception as e:
-    error_exit(_("Failed to initialize APT cache: {}").format(str(e)))
+    error_exit(_("Failed to initialize APT cache: %s") % str(e))
 
 # bad_dep keeps track of if any dependency in sys.argv is unable
 # to be satisfied. good_dep (seen later in this script) checks
@@ -49,7 +78,7 @@ for i in sys.argv[1:]:
     try:
         deps = apt_pkg.parse_depends(i)[0]
     except Exception as e:
-        error_exit(_("Failed to parse dependencies for '{}': {}").format(i, str(e)))
+        error_exit(_("Failed to parse dependencies for '%s': %s") % (i, str(e)))
     
     # See if one of the provided deps were found.
     good_dep = False

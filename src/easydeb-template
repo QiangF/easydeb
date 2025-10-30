@@ -35,8 +35,8 @@ my $template_marker = qr/# template/;
 # runtime loading to avoid dependency on cpan since this is the only non-core module
 my $loaded_gettext = can_load(modules => {'Locale::gettext' => undef});
 if ($loaded_gettext) {
-	Locale::gettext::bindtextdomain("pacman-scripts", '/usr/share/locale');
-	Locale::gettext::textdomain("pacman-scripts");
+	Locale::gettext::bindtextdomain("easydeb", '/usr/share/locale');
+	Locale::gettext::textdomain("easydeb");
 }
 
 sub gettext {
