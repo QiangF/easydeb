@@ -35,6 +35,12 @@ _easydeb() {
         '--rm-deps'
         '--sync-deps'
         '--version'
+        '--msg'
+        '--msg2'
+        '--warning'
+        '--warning2'
+        '--error'
+        '--error2'
     )
 
     local cur prev words cword
