@@ -66,7 +66,7 @@ write_srcinfo() {
 	done
 
 	for string in "${debbuild_schema_arch_strings[@]}"; do
-		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep "${string}" | grep -v "^${string}\$" | head -c -1)
+		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep -E "^[^_][^ ]*_${string}$|^${string}_[^_][^ ]*$" | head -c -1)
 
 		for match in "${matches[@]}"; do
 			srcinfo_write_value "${match}" "${!match}"
@@ -74,7 +74,7 @@ write_srcinfo() {
 	done
 
 	for array_item in "${debbuild_schema_arch_arrays[@]}"; do
-		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep "${array_item}" | grep -v "^${array_item}\$" | head -c -1)
+		mapfile -t matches < <(printf '%s\n' "${env_keys[@]}" | grep -E "^[^_][^ ]*_${array_item}$|^${array_item}_[^_][^ ]*$" | head -c -1)
 
 		for match in "${matches[@]}"; do
 			current_array_item="${match}[@]"

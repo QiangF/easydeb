@@ -36,3 +36,12 @@ jammy_provides=$${jammy_provides}
 jammy_replaces=$${jammy_replaces}
 jammy_source=$${jammy_source}
 jammy_sha256sums=$${jammy_sha256sums}
+
+var_makedepends=$${var_makedepends}
+makedepends_x86_64=$${makedepends_x86_64}
+bullseye_makedepends=$${bullseye_makedepends}
+makedepends_test=$${makedepends_test}
+_user_makedepends=$${_user_makedepends}
+makedepends_=$${makedepends_}
+_var_makedepends=$${_var_makedepends}
+var_=$${var_}
