@@ -469,21 +469,22 @@ write_control_info() {
 
 	write_control_pair "Package" "${pkgname}"
 	write_control_pair "Version" "${fullver}"
-	write_control_pair "Description" "${pkgdesc}"
-	write_control_pair "Architecture" "${pkgarch}"
-	write_control_pair "Installed-Size" "$(dirsize)"
-	write_control_pair "License" "${license[@]}"
-	write_control_pair "Maintainer" "${maintainer}"
-	write_control_pair "Homepage" "${url}"
-	write_control_pair "Pre-Depends" "${predepends[@]}"
-	write_control_pair "Depends" "${depends[@]}"
-	write_control_pair "Recommends" "${recommends[@]}"
-	write_control_pair "Suggests" "${suggests[@]}"
+        write_control_pair "Installed-Size" "$(dirsize)"
+        write_control_pair "Maintainer" "${maintainer}"
+        write_control_pair "Architecture" "${pkgarch}"
+        write_control_pair "Replaces" "${replaces[@]}"
+        write_control_pair "Provides" "${provides[@]}"
+        write_control_pair "Pre-Depends" "${predepends[@]}"
+        write_control_pair "Depends" "${depends[@]}"
+        write_control_pair "Recommends" "${recommends[@]}"
+        write_control_pair "Suggests" "${suggests[@]}"
+        write_control_pair "Breaks" "${breaks[@]}"
 	write_control_pair "Conflicts" "${conflicts[@]}"
-	write_control_pair "Provides" "${provides[@]}"
-	write_control_pair "Replaces" "${replaces[@]}"
-	write_control_pair "Breaks" "${breaks[@]}"
+        write_control_pair "License" "${license[@]}"
 	write_extra_control_fields
+        write_control_pair "Description" "${pkgdesc}"
+        write_control_pair "Homepage" "${url}"
+
 }
 
 create_package() {
