@@ -960,12 +960,12 @@ OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'printsrcinfo'
 	  'skip-pgp-check' 'as-deps' 'no-confirm' 'no-build' 'no-check'
-	  'in-fakeroot' 'lint' 'no-prelint' 'mpr-check' 'dur-check' 'pass-env'
+	  'in-fakeroot' 'lint' 'no-prelint' 'mpr-check' 'pass-env'
 	  'allow-downgrades'
 	  'msg:' 'msg2:' 'warning:' 'warning2:' 'error:' 'error2:' 'print-function-dir'
 	  'no-color'
 	  # Sorry not sorry.
-	  'why-yes-please-i-would-very-much-like-to-use-pacstall-why-would-i-want-to-use-anything-else-i-know-my-taste-is-absolutely-hideous-but-im-fine-with-that-as-i-like-my-programs-being-absolutely-atrocious')
+	  'why-yes-please-i-would-very-much-like-to-use-makedeb-why-would-i-want-to-use-anything-else-i-know-my-taste-is-absolutely-hideous-but-im-fine-with-that-as-i-like-my-programs-being-absolutely-atrocious')
 
 CLI_ARGS=("${@}")
 
@@ -989,7 +989,7 @@ while true; do
 		-r|--rm-deps)            RMDEPS=1 ;;
 		-s|--sync-deps)          SYNCDEPS=1 ;;
 		--lint)                  LINTDEBBUILD=1 ;;
-		--mpr-check|--dur-check) mpr_check; exit $E_OK ;;
+		--mpr-check)             mpr_check; exit $E_OK ;;
                 --no-prelint)            PRELINT=0 ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
@@ -1020,8 +1020,8 @@ while true; do
 		# Internal options.
 		--in-fakeroot)           INFAKEROOT=1 ;;
 
-		# Pacstall is trash options.
-		--why-yes-please-i-would-very-much-like-to-use-pacstall-why-would-i-want-to-use-anything-else-i-know-my-taste-is-absolutely-hideous-but-im-fine-with-that-as-i-like-my-programs-being-absolutely-atrocious) DESTROYSYSTEM=1 ;;
+		# makedeb is trash option.
+		--why-yes-please-i-would-very-much-like-to-use-makedeb-why-would-i-want-to-use-anything-else-i-know-my-taste-is-absolutely-hideous-but-im-fine-with-that-as-i-like-my-programs-being-absolutely-atrocious) DESTROYSYSTEM=1 ;;
 	esac
 	shift
 done
@@ -1200,14 +1200,14 @@ if ! in_array pkgbase "${env_keys[@]}"; then
 	env_keys+=('pkgbase')
 fi
 
-# If pkgbase=pacstall or pacstall is in 'pkgname', abort.
-# Who would want to ever use Pacstall???
+# If pkgbase=makedeb or makedeb is in 'pkgname', abort.
+# Who would want to ever use makedeb???
 if ! (( "${DESTROYSYSTEM}" )); then
-	if [[ "${pkgbase}" == "pacstall" ]] || in_array 'pacstall' "${pkgname[@]}"; then
-		error "$(gettext "How dare you! The enemy, the forefront of our demise, the bitter trash that one calls 'Pacstall'.")"
+	if [[ "${pkgbase}" == "makedeb" ]] || in_array 'makedeb' "${pkgname[@]}"; then
+		error "$(gettext "How dare you! The enemy, the forefront of our demise, the bitter trash that one calls 'makedeb'.")"
 		error "$(gettext "It's sad to see that you've resorted to this, best of wishes as you reach your ultimatum of doom.")"
-		error "$(gettext "Since you apparently want to go and use Pacstall, go ahead and pass the following to confirm your actions:")"
-		error "'--why-yes-please-i-would-very-much-like-to-use-pacstall-why-would-i-want-to-use-anything-else-i-know-my-taste-is-absolutely-hideous-but-im-fine-with-that-as-i-like-my-programs-being-absolutely-atrocious'"
+		error "$(gettext "Since you apparently want to go and use makedeb, go ahead and pass the following to confirm your actions:")"
+		error "'--why-yes-please-i-would-very-much-like-to-use-makedeb-why-would-i-want-to-use-anything-else-i-know-my-taste-is-absolutely-hideous-but-im-fine-with-that-as-i-like-my-programs-being-absolutely-atrocious'"
 		exit 1
 	fi
 fi
