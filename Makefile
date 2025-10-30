@@ -23,12 +23,37 @@ prepare:
 
 # Compile and install .mo files
 install-messages-translations:
-       @for po in po/easydeb/*.po; do \
-               lang=$$(basename "$$po" .po); \
-               target="$(DESTDIR)/usr/share/locale/$$lang/LC_MESSAGES/easydeb.mo"; \
-               install -d "$$(dirname "$$target")"; \
-               msgfmt -o "$$target" "$$po"; \
-       done
+	@for po in po/easydeb/*.po; do \
+		lang=$$(basename "$$po" .po); \
+		target="$(DESTDIR)/usr/share/locale/$$lang/LC_MESSAGES/easydeb.mo"; \
+		install -d "$$(dirname "$$target")"; \
+		msgfmt -o "$$target" "$$po"; \
+	done
+
+# Generate translated man pages from po files
+translate-manpages:
+	po4a po4a.cfg --no-update
+
+# Install translated man pages
+install-man-translations: translate-manpages
+	@for lang in po/man/*/; do \
+		if [ -d "$$lang" ]; then \
+			target_lang=$$(basename "$$lang"); \
+			# Process each known man page if it exists
+			if [ -f "$$lang/easydeb.8.adoc" ]; then \
+				install -d "$(DESTDIR)/usr/share/man/$${target_lang}/man8"; \
+				asciidoctor -b manpage -o "$(DESTDIR)/usr/share/man/$${target_lang}/man8/easydeb.8" "$$lang/easydeb.8.adoc"; \
+			fi; \
+			if [ -f "$$lang/debbuild.5.adoc" ]; then \
+				install -d "$(DESTDIR)/usr/share/man/$${target_lang}/man5"; \
+				asciidoctor -b manpage -o "$(DESTDIR)/usr/share/man/$${target_lang}/man5/debbuild.5" "$$lang/debbuild.5.adoc"; \
+			fi; \
+			if [ -f "$$lang/easydeb-extension.5.adoc" ]; then \
+				install -d "$(DESTDIR)/usr/share/man/$${target_lang}/man5"; \
+				asciidoctor -b manpage -o "$(DESTDIR)/usr/share/man/$${target_lang}/man5/easydeb-extension.5" "$$lang/easydeb-extension.5.adoc"; \
+			fi; \
+		fi; \
+	done
 
 package:
 	# easydeb.

@@ -1,0 +1,471 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2025-08-12 17:46+0200\n"
+"PO-Revision-Date: 2025-08-12 17:46+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. type: Title =
+msgid "EASYDEB(8)"
+msgstr "EasyDeb (8)"
+
+#. type: Title ==
+msgid "NAME"
+msgstr "NOM"
+
+#. type: Plain text
+msgid "easydeb - the modern packaging tool for Debian archives"
+msgstr "EasyDeb - L'outil d'emballage moderne pour les archives Debian"
+
+#. type: Title ==
+msgid "SYNOPSIS"
+msgstr "SYNOPSIS"
+
+#. type: Plain text
+msgid ""
+"*easydeb* [_options_] ...\n"
+"*easydeb* [-pf, --file] _buildfile_\n"
+"*easydeb* [-H, --field] _control-field_\n"
+msgstr ""
+"* EasyDeb * [_Options_] ...\r\n"
+"* easyDeb * [-pf, --file] _buildfile_\r\n"
+"* EasyDeb * [-H, - champ] _Control-Field_"
+
+#. type: Title ==
+msgid "DESCRIPTION"
+msgstr "DESCRIPTION"
+
+#. type: Plain text
+msgid ""
+"*easydeb* is a packaging tool for creating Debian archives via the "
+"*DEBBUILD*(5) packaging format.\n"
+msgstr ""
+"* EasyDeb * est un outil d'emballage pour créer des archives Debian via le "
+"format d'emballage * debbuild * (5)."
+
+#. type: Plain text
+msgid ""
+"*easydeb* aims to be simplistic and easy to learn, all the while still "
+"remaining just as powerful as the standard Debian build tools.\n"
+msgstr ""
+"* EasyDeb * vise à être simpliste et facile à apprendre, tout en restant "
+"tout aussi puissant que les outils de construction de Debian standard."
+
+#. type: Plain text
+msgid ""
+"On the other hand, *easydeb* is NOT meant to be a replacement for package "
+"management tools like *apt*(8) and *dpkg*(1). Rather, it is a compliment to "
+"them, by creating the packages that the said programs end up actually "
+"installing."
+msgstr ""
+"D'un autre côté, * EasyDeb * n'est pas censé remplacer les outils de gestion"
+" des packages comme * apt * (8) et * dpkg * (1). C'est plutôt un compliment "
+"pour eux, en créant les packages que lesdits programmes finissent "
+"réellement."
+
+#. type: Title ==
+msgid "OPTIONS"
+msgstr "Options"
+
+#. type: Labeled list
+msgid "*-A, --ignore-arch*"
+msgstr "* -A, --ignore-arch *"
+
+#. type: Plain text
+msgid ""
+"Skips checks to verify that a package can be built and installed for the "
+"system's architecture type."
+msgstr ""
+"Skips vérifie pour vérifier qu'un package peut être construit et installé "
+"pour le type d'architecture du système."
+
+#. type: Labeled list
+msgid "*-d, --no-deps*"
+msgstr "* -d, --no-deps *"
+
+#. type: Plain text
+msgid ""
+"Skips checks to ensure needed build dependencies are installed on the "
+"system."
+msgstr ""
+"Les vérifications de sauts pour s'assurer que les dépendances de "
+"construction nécessaires sont installées sur le système."
+
+#. type: Labeled list
+msgid "*-F, -p, --file*"
+msgstr "* -F, -p, --fichier *"
+
+#. type: Plain text
+msgid ""
+"Specifies a build file other than 'DEBBUILD' to source information from."
+msgstr ""
+"Spécifie un fichier de build autre que «Debbuild» pour trouver des "
+"informations à partir de."
+
+#. type: Labeled list
+msgid "*-g, --gen-integ*"
+msgstr "* -g, --gen-Integ *"
+
+#. type: Plain text
+msgid "Generates hashes for items in 'source' arrays and quits."
+msgstr ""
+"Génère des hachages pour les articles dans les tableaux et les questions "
+"«source»."
+
+#. type: Labeled list
+msgid "*-h, --help*"
+msgstr "* -H, - help *"
+
+#. type: Plain text
+msgid "Brings up the help menu and quits."
+msgstr "Soulève le menu d'aide et quitte."
+
+#. type: Labeled list
+msgid "*-H, --field*"
+msgstr "* -H, - champ *"
+
+#. type: Plain text
+msgid "Appends the generated control file with extra fields."
+msgstr "Ajoute le fichier de contrôle généré avec des champs supplémentaires."
+
+#. type: Labeled list
+msgid "*-i, --install*"
+msgstr "* -i, - install *"
+
+#. type: Plain text
+msgid "Automatically installs the built package(s) after a successful build."
+msgstr ""
+"Installe automatiquement le ou les packages construits après une version "
+"réussie."
+
+#. type: Labeled list
+msgid "*-V, --version*"
+msgstr "* -V, --version *"
+
+#. type: Plain text
+msgid "Prints version information and quits."
+msgstr "Imprime les informations et les questions."
+
+#. type: Labeled list
+msgid "*-r, --rm-deps*"
+msgstr "* -r, --rm-deps *"
+
+#. type: Plain text
+msgid "Removes installed build dependencies after a successful build."
+msgstr ""
+"Supprime les dépendances de construction installées après une construction "
+"réussie."
+
+#. type: Labeled list
+msgid "*-s, --sync-deps*"
+msgstr "* -s, - sync-deps *"
+
+#. type: Plain text
+msgid "Checks for any missing build dependencies and installs them."
+msgstr ""
+"Vérifie toutes les dépendances de construction manquantes et les installe."
+
+#. type: Labeled list
+msgid "*--lint*"
+msgstr "*--peluche*"
+
+#. type: Plain text
+msgid ""
+"Lint the DEBBUILD for conformity requirements. This checks that things like "
+"variables are declared when needed, and contain valid values."
+msgstr ""
+"Peluchez la débbuild pour les exigences de conformité. Cela vérifie que des "
+"choses comme les variables sont déclarées en cas de besoin et contiennent "
+"des valeurs valides."
+
+#. type: Labeled list
+msgid "*--no-build*"
+msgstr "* - pas de construction *"
+
+#. type: Plain text
+msgid "Skip running of the 'build()' function in the DEBBUILD."
+msgstr "Sautez l'exécution de la fonction «build ()» dans la debbuild."
+
+#. type: Labeled list
+msgid "*--no-check*"
+msgstr "* - Pas de vérification *"
+
+#. type: Plain text
+msgid "Skip running of the 'check()' function in the DEBBUILD."
+msgstr "Évitez l'exécution de la fonction «check ()» dans la debbuild."
+
+#. type: Labeled list
+msgid "*--no-color*"
+msgstr "* - sans couleur *"
+
+#. type: Plain text
+msgid ""
+"Disable colored output from easydeb. Programs called in the DEBBUILD may "
+"still display color though."
+msgstr ""
+"Désactivez la sortie colorée de EasyDeb. Les programmes appelés dans la "
+"Debbuild peuvent cependant afficher la couleur."
+
+#. type: Labeled list
+msgid "*--print-control*"
+msgstr "* - Contrôle d'impression *"
+
+#. type: Plain text
+msgid "Prints a generated control file and exits."
+msgstr "Imprime un fichier de contrôle généré et sort."
+
+#. type: Labeled list
+msgid "*--print-srcinfo*"
+msgstr "* - print-srcinfo *"
+
+#. type: Plain text
+msgid "Prints a generated SRCINFO file and exits."
+msgstr "Imprime un fichier Srcinfo généré et sort."
+
+#. type: Labeled list
+msgid "*--skip-pgp-check*"
+msgstr "* - skip-pgp-check *"
+
+#. type: Plain text
+msgid ""
+"Skips verification of downloaded sources against specified PGP signatures."
+msgstr ""
+"Ignore la vérification des sources téléchargées par rapport aux signatures "
+"PGP spécifiées."
+
+#. type: Labeled list
+msgid "*--as-deps*"
+msgstr "* - as-dépasse *"
+
+#. type: Plain text
+msgid ""
+"Marks packages installed via the *-i*/*--install* option as automatically "
+"installed."
+msgstr ""
+"Marque les packages installés via l'option * -i * / * - installer * comme "
+"automatiquement installé."
+
+#. type: Labeled list
+msgid "*--allow-downgrades*"
+msgstr "* - Autoriser les downgrades *"
+
+#. type: Plain text
+msgid ""
+"Passes the *--allow-downgrades* option to *apt-get*(8) when installing build"
+" dependencies and built packages."
+msgstr ""
+"Passe l'option * - Autor-Downradgrades * à * apt-get * (8) lors de "
+"l'installation de dépendances de construction et de packages construits."
+
+#. type: Labeled list
+msgid "*--no-confirm*"
+msgstr "* - sans confirmation *"
+
+#. type: Plain text
+msgid ""
+"Don't prompt before installing build dependencies or built packages. This "
+"passes the *-y* flag to *apt-get*(8) calls."
+msgstr ""
+"N'invitez pas avant d'installer des dépendances de construction ou des "
+"packages construits. Cela passe le drapeau * -y * à * apt-get * (8) appelle."
+
+#. type: Labeled list
+msgid "*--pass-env*"
+msgstr "* - pass-env *"
+
+#. type: Plain text
+msgid ""
+"Passes the current user's environment variables to *sudo*(8) calls. This is "
+"needed for things like dependency installation when you want to pass the "
+"*DEBIAN_FRONTEND* environment variable to *apt-get*(8) calls."
+msgstr ""
+"Passe les variables d'environnement de l'utilisateur actuel à * sudo * (8). "
+"Cela est nécessaire pour des choses comme l'installation de dépendance "
+"lorsque vous souhaitez passer la variable d'environnement * debian_fronttend"
+" * aux appels * apt-get * (8)."
+
+#. type: Labeled list
+msgid "*--msg*"
+msgstr "* - msg *"
+
+#. type: Plain text
+msgid "Print a message styled in the format of running *msg* from a DEBBUILD."
+msgstr ""
+"Imprimez un message stylé sous le format de l'exécution * msg * à partir "
+"d'une debbuild."
+
+#. type: Labeled list
+msgid "*--msg2*"
+msgstr "* - msg2 *"
+
+#. type: Plain text
+msgid ""
+"Print a message styled in the format of running *msg2* from a DEBBUILD."
+msgstr ""
+"Imprimez un message stylé sous le format de l'exécution * msg2 * à partir "
+"d'une debbuild."
+
+#. type: Labeled list
+msgid "*--warning*"
+msgstr "*--avertissement*"
+
+#. type: Plain text
+msgid ""
+"Print a message styled in the format of running *warning* from a DEBBUILD."
+msgstr ""
+"Imprimez un message stylé sous le format de l'exécution * avertissement * à "
+"partir d'une debbuild."
+
+#. type: Labeled list
+msgid "*--warning2*"
+msgstr "* - avertissement2 *"
+
+#. type: Plain text
+msgid ""
+"Print a message styled in the format of running *warning2* from a DEBBUILD."
+msgstr ""
+"Imprimez un message stylé sous le format de l'exécution * Warning2 * à "
+"partir d'une debbuild."
+
+#. type: Labeled list
+msgid "*--error*"
+msgstr "*--erreur*"
+
+#. type: Plain text
+msgid ""
+"Print a message styled in the format of running *error* from a DEBBUILD."
+msgstr ""
+"Imprimez un message stylé sous le format de l'exécution * Erreur * à partir "
+"d'une debbuild."
+
+#. type: Labeled list
+msgid "*--error2*"
+msgstr "* - error2 *"
+
+#. type: Plain text
+msgid ""
+"Print a message styled in the format of running *error2* from a DEBBUILD."
+msgstr ""
+"Imprimez un message stylé au format de l'exécution * Error2 * à partir d'une"
+" debbuild."
+
+#. type: Title ==
+msgid "CONFIGURATION FILE"
+msgstr "Fichier de configuration"
+
+#. type: Plain text
+msgid ""
+"*easydeb* reads configuration options from the following locations in order "
+"of precedence:\n"
+msgstr ""
+"* EasyDeb * lit les options de configuration des emplacements suivants par "
+"ordre de priorité:"
+
+#. type: Plain text
+msgid "*$EASYDEB_CONF* (if the environment variable is set)\n"
+msgstr "* $ Easydeb_conf * (si la variable d'environnement est définie)"
+
+#. type: Plain text
+msgid ""
+"*~/.config/easydeb/easydeb.conf* (or *$XDG_CONFIG_HOME/easydeb/easydeb.conf*"
+" if *$XDG_CONFIG_HOME* is set)\n"
+msgstr ""
+"* ~ / .config / easydeb / easydeb.conf * (ou * $ xdg_config_home / easydeb /"
+" easydeb.conf * if * $ xdg_config_home * est défini)"
+
+#. type: Plain text
+msgid "*/etc/easydeb.conf*\n"
+msgstr "* / etc / easydeb.conf *"
+
+#. type: Plain text
+msgid ""
+"*Note*: This configuration system is mostly left overs from pkgbuild and "
+"most aren't functional.\n"
+msgstr ""
+"* Remarque *: Ce système de configuration est principalement laissé à partir"
+" de PKGBuild et la plupart ne sont pas fonctionnels."
+
+#. type: Plain text
+msgid ""
+"*APT_AUTH* (array):\n"
+"  Command and arguments used for privilege escalation when running APT commands. Defaults to *(sudo)*.\n"
+msgstr ""
+"* Apt_auth * (tableau):\r\n"
+"  Commande et arguments utilisés pour l'escalade des privilèges lors de l'exécution des commandes APT. Par défaut est * (sudo) *."
+
+#. type: Plain text
+msgid ""
+"*APT_AUTH_ENV* (array):\n"
+"  Additional arguments to pass to the privilege escalation command when environment variables need to be preserved. Used with the *--pass-env* flag. Defaults to *(-E)*.\n"
+msgstr ""
+"* Apt_auth_env * (array):\r\n"
+"  Arguments supplémentaires à transmettre à la commande d'escalade de privilège lorsque les variables d'environnement doivent être préservées. Utilisé avec le drapeau * - pass-env *. Par défaut est * (- e) *."
+
+#. type: Plain text
+msgid "Example:"
+msgstr "Exemple:"
+
+#. type: delimited block -
+msgid ""
+"# Working configuration options\n"
+"APT_AUTH=(sudo)\n"
+"APT_AUTH_ENV=(-E)\n"
+msgstr ""
+"# Options de configuration de travail\r\n"
+"Apt_auth = (sudo)\r\n"
+"Apt_auth_env = (- e)"
+
+#. type: Title ==
+msgid "EXIT STATUS"
+msgstr "Statut de sortie"
+
+#. type: Plain text
+msgid ""
+"*easydeb* exits with an exit code of 0 on success, and 1 in all other "
+"events.\n"
+msgstr ""
+"* EasyDeb * sort avec un code de sortie de 0 sur succès, et 1 dans tous les "
+"autres événements."
+
+#. type: Title ==
+msgid "AUTHORS"
+msgstr "Auteurs"
+
+#. type: Plain text
+msgid ""
+"easydeb mainly derived from easydeb with main author Hunter Wittenborn "
+"<\\hunter@hunterwittenborn.com>"
+msgstr ""
+"EasyDeb principalement dérivé de EasyDeb avec l'auteur principal Hunter "
+"Wittenborn <\\hunter@hunterwittenborn.com>"
+
+#. type: Plain text
+msgid ""
+"Thank you to the Pacman Development Team for their work in *easydeb*, "
+"without which *easydeb* wouldn't even be possible."
+msgstr ""
+"Merci à l'équipe de développement de Pacman pour son travail dans * EasyDeb "
+"*, sans lequel * EasyDeb * ne serait même pas possible."
+
+#. type: Plain text
+msgid ""
+"A full list of contributors can be found by running *git shortlog -esn* in "
+"easydeb's Git repository (linked under *BUGS*)."
+msgstr ""
+"Une liste complète des contributeurs peut être trouvée en exécutant * git "
+"shortlog -esn * dans le référentiel git d'EasyDeb (lié sous * bogues *)."
+
+#. type: Title ==
+msgid "SEE ALSO"
+msgstr "Voir aussi"
+
+#. type: Plain text
+msgid "*DEBBUILD*(5), *dpkg*(1), *APT*(8)\n"
+msgstr "* Debbuild * (5), * dpkg * (1), * apt * (8)"

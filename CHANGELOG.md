@@ -11,6 +11,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Added
 - enhances control field
 - messages translation placeholder
+- man translation placeholder
 
 ### Removed
 - removed DEBBUILD
