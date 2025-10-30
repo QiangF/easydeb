@@ -13,6 +13,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - messages translation placeholder
 - man translation placeholder
 - `--no-prelint` no lint before building, other minor lint usability improvements
+- toggle color in python module
 
 ### Removed
 - removed DEBBUILD

@@ -6,13 +6,13 @@ check_missing_dependencies() {
                missing_build_dependencies_no_relations=()
 
     # Get list of missing dependencies.
-    if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}")" ; then
+    if ! tmpdepends="$( NOCOLOR="${NOCOLOR}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}")" ; then
         error "$(gettext "Failed to check missing build dependencies.")"
         exit "${E_INSTALL_DEPS_FAILED}"
     else
         mapfile -t missing_dependencies <<< "$tmpdepends"
     fi
-    if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
+    if ! tmpdepends="$( NOCOLOR="${NOCOLOR}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
         error "$(gettext "Failed to check missing build dependencies.")"
         exit "${E_INSTALL_DEPS_FAILED}"
     else

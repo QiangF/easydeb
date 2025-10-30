@@ -12,11 +12,14 @@ except Exception as e:
     _ = gettext.gettext  # Fallback to default gettext if translation fails
 
 def error_exit(message):
-    # Check if stderr is a terminal and supports color
-    if hasattr(sys.stderr, 'isatty') and sys.stderr.isatty():
-        error_prefix = '\033[91m[!]\033[0m '  # Red [!] with color reset
+    # Check NOCOLOR environment variable
+    nocolor = os.environ.get('NOCOLOR')
+    
+    # Set error prefix with or without color based on COLOR value
+    if nocolor == '0':
+        error_prefix = '\033[91m[!]\033[0m '  # Force color
     else:
-        error_prefix = '[!] '  # Fallback without color
+        error_prefix = '[!] '  # Force no color
     print(error_prefix + message, file=sys.stderr)
     sys.exit(1)
 

@@ -102,6 +102,7 @@ NEEDED=0
 NOARCHIVE=0
 NOBUILD=0
 NOCHECK=0
+NOCOLOR=0
 NOCONFIRM=0
 NODEPS=0
 NOEXTRACT=0
@@ -994,7 +995,7 @@ while true; do
                 --no-prelint)            PRELINT=0 ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
-		--no-color)              NO_COLOR=1 ;;
+		--no-color)              NOCOLOR=1 ;;
 		--print-control)         BUILDPKG=0 PRINTCONTROL=1 IGNOREARCH=1 ;;
 		--print-function-dir)    echo "${LIBRARY}"; exit 0 ;;
 		--print-srcinfo)         BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
@@ -1059,7 +1060,7 @@ done
 unset var
 
 # check if messages are to be printed using color
-if [[ -t 2 ]] && ! (( "${NO_COLOR}" )) && check_buildenv "color" "y"; then
+if [[ -t 2 ]] && [ "${NOCOLOR}" == "0" ] && check_buildenv "color" "y"; then
 	colorize
 else
 	unset ALL_OFF BOLD BLUE GREEN RED YELLOW
@@ -1398,8 +1399,6 @@ if (( NODEPS || ( VERIFYSOURCE && !SYNCDEPS ) )); then
 	fi
 else
 	msg "$(gettext "Checking for missing build dependencies...")"
-	# We need to tell our call to the Python script where easydeb is located because we might need to call it in order to print messages.
-	#
 	# TODO: I'm suspecting there's some kind of bug in the Python APT library. This is being suspected due to the following:
 	# On Ubuntu 20.04, do *not* have libgcc1 installed, but *do* have libgcc-s1 installed.
 	# Running 'apt-get satisfy libgcc1' works as expected, as libgcc-s1 provides libgcc1.
@@ -1409,7 +1408,7 @@ else
 	# packages before running 'apt-mark auto'.
 	if (( NOCHECK == 0 )); then
 		# Check both makedepends and checkdepends when --no-check is not used
-		if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
+		if ! tmpdepends="$( NOCOLOR="${NOCOLOR}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
@@ -1417,7 +1416,7 @@ else
 		fi
 	else
 		# Check only makedepends when --no-check is used
-		if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}")" ; then
+		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
