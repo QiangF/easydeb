@@ -1,5 +1,5 @@
 # Building easydeb
-The following instructions are for people who want to create their own packaging for easydeb. Normal users should follow the [standard installation instructions](./README.md/#installing).
+The following partially outdated instructions are for people who want to create their own packaging for easydeb. Normal users should follow the [standard installation instructions](./README.md/#installing).
 
 ## Cloning the easydeb repository.
 First, you need to clone the easydeb repository:
