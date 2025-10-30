@@ -29,7 +29,6 @@ See
 
 ## DEBBUILDs
 
-[DEBBUILDs](
-https://codeberg.org/easydeb/DEBBUILDs), a collection of building profiles.
+[DEBBUILDs](https://codeberg.org/DUR), a collection of building profiles.
 
 ## Support
