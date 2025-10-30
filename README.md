@@ -27,4 +27,8 @@ See
 `man easydeb`
 `easydeb --help`.
 
+## DEBBUILDs
+
+[DEBBUILDs](https://github.com/exponentialmatrix/DEBBUILDs), a collection of building profiles.
+
 ## Support
