@@ -21,6 +21,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Fixed bug, installed size
 - Fixed bug, duplicates in SRCINFO
 - Documenting control_fields
+- Fixed zipman
 
 ## [16.0.0] - 2022-10-10
 ### Added

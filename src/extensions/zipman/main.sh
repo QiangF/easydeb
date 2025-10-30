@@ -13,13 +13,17 @@ main() {
         return 0
     fi
 
-    mapfile -t man_pages < <(find "${pkgdir}/usr/share/man" -type f)
+    mapfile -t man_pages < <(find "${pkgdir}/usr/share/man" -type f ! -name '*.gz')
 
     if [[ "${#man_pages[@]}" -gt 0 ]]; then
         msg2 "Compressing man pages..."
 
-        for manpage in "${manpages[@]}"; do
-            gzip -9n "${manpage}"
+        for manpage in "${man_pages[@]}"; do
+            if [[ "${manpage##*.}" != "gz" ]]; then
+                if ! gzip -9n "${manpage}"; then
+                    warning "Failed to compress man page: ${manpage}"
+                fi
+            fi
         done
     fi
 }
