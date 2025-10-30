@@ -104,7 +104,7 @@ If you need to define alternative dependencies, you can do it like so, with no s
 *('foo>=8.0|bar>=8.0' 'zoo')*
 
 Optional packages in optmakedepends, optdepends, recommends and suggests can be sufixed with a description of what functionality the dependency adds like so:
-*recommends=('cups: printing support')*
+*recommends=('cups: printing support' 'foo>=8.0|bar>=8.0: zoo')*
 
 Tip: a package of architecture 'all' can depend on packages of multiple architectures, for example: wine.
 
