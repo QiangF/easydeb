@@ -43,6 +43,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - fix sudo tests
 - various version fixes
 - handle virtual packages when checking mising dependencies
+- rm --print-pgp-check from bash completions
 
 ## 0.0.1 - 2025-08-05
 ### Added

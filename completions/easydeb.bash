@@ -33,7 +33,6 @@ _easydeb() {
         '--pass-env'
         '--print-control'
         '--print-srcinfo'
-        '--print-pgp-check'
         '--rm-deps'
         '--sync-deps'
         '--version'
