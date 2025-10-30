@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_LINT_DEBBUILD_EPOCH_SH" ]] && return
 LIBMAKEPKG_LINT_DEBBUILD_EPOCH_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/message.sh"
 

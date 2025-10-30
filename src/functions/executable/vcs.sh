@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_EXECUTABLE_VCS_SH" ]] && return
 LIBMAKEPKG_EXECUTABLE_VCS_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/error.sh"
 source "$LIBRARY/util/message.sh"

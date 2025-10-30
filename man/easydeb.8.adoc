@@ -117,7 +117,7 @@ Matrix is also used as our primary method of real-time communication, being wher
 
 easydeb mainly derived from easydeb with main author Hunter Wittenborn <\hunter@hunterwittenborn.com>
 
-Thank you to the Pacman Development Team for their work in *makepkg*, without which *easydeb* wouldn't even be possible.
+Thank you to the Pacman Development Team for their work in *easydeb*, without which *easydeb* wouldn't even be possible.
 
 A full list of contributors can be found by running *git shortlog -esn* in easydeb's Git repository (linked under *BUGS*).
 

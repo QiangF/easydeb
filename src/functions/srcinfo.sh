@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_SRCINFO_SH" ]] && return
 LIBMAKEPKG_SRCINFO_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/debbuild.sh"
 source "$LIBRARY/util/schema.sh"

@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_EXECUTABLE_CCACHE_SH" ]] && return
 LIBMAKEPKG_EXECUTABLE_CCACHE_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/option.sh"

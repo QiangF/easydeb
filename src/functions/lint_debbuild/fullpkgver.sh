@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_LINT_DEBBUILD_FULLPKGVER_SH" ]] && return
 LIBMAKEPKG_LINT_DEBBUILD_FULLPKGVER_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/lint_debbuild/epoch.sh"
 source "$LIBRARY/lint_debbuild/pkgrel.sh"

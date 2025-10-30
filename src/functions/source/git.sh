@@ -22,7 +22,7 @@
 LIBMAKEPKG_SOURCE_GIT_SH=1
 
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/debbuild.sh"

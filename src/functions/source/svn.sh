@@ -22,7 +22,7 @@
 LIBMAKEPKG_SOURCE_SVN_SH=1
 
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/debbuild.sh"
@@ -67,8 +67,8 @@ download_svn() {
 
 	if [[ ! -d "$dir" ]] || dir_is_empty "$dir" ; then
 		msg2 "$(gettext "Cloning %s %s repo...")" "${repo}" "svn"
-		mkdir -p "$dir/.makepkg"
-		if ! svn checkout -r ${ref} --config-dir "$dir/.makepkg" "$url" "$dir"; then
+		mkdir -p "$dir/.easydeb"
+		if ! svn checkout -r ${ref} --config-dir "$dir/.easydeb" "$url" "$dir"; then
 			error "$(gettext "Failure while downloading %s %s repo")" "${repo}" "svn"
 			plainerr "$(gettext "Aborting...")"
 			exit 1

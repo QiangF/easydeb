@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_UTIL_SOURCE_SH" ]] && return
 LIBMAKEPKG_UTIL_SOURCE_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/message.sh"
 

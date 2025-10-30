@@ -73,7 +73,7 @@ check_opt_array() {
 
 
 ##
-# Checks to see if options are present in makepkg.conf or DEBBUILD;
+# Checks to see if options are present in easydeb.conf or DEBBUILD;
 # DEBBUILD options always take precedence.
 #
 #  usage : check_option( $option, $expected_val )

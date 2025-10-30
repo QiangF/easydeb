@@ -36,8 +36,8 @@ package:
 	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/lib/easydeb/{}' \;
 	cd ../
 	
-	install -Dm 644 ./makepkg.conf '$(DESTDIR)/etc/makepkg.conf'
-	install -Dm 755 ./makepkg-template '$(DESTDIR)/usr/bin/makepkg-template'
+	install -Dm 644 ./easydeb.conf '$(DESTDIR)/etc/easydeb.conf'
+	install -Dm 755 ./easydeb-template '$(DESTDIR)/usr/bin/easydeb-template'
 	
 	cd ../
 	

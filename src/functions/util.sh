@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   util.sh - utility functions for makepkg
+#   util.sh - utility functions for easydeb
 #
 #   Copyright (c) 2015-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_UTIL_SH" ]] && return
 LIBMAKEPKG_UTIL_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 for lib in "$LIBRARY/util/"*.sh; do
 	source "$lib"

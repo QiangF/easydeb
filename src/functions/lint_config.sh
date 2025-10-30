@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   lint_config.sh - functions for checking for makepkg.conf errors
+#   lint_config.sh - functions for checking for easydeb.conf errors
 #
 #   Copyright (c) 2018-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_LINT_CONFIG_SH" ]] && return
 LIBMAKEPKG_LINT_CONFIG_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/util.sh"

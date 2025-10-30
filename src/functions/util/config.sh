@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   config.sh - functions for handling makepkg config files
+#   config.sh - functions for handling easydeb config files
 #
 #   Copyright (c) 2006-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #   Copyright (c) 2002-2006 by Judd Vinet <jvinet@zeroflux.org>
@@ -22,14 +22,14 @@
 [[ -n "$LIBMAKEPKG_UTIL_CONFIG_SH" ]] && return
 LIBMAKEPKG_UTIL_CONFIG_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/error.sh"
 source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/util.sh"
 
-# correctly source makepkg.conf, respecting user precedence and the system conf
-source_makepkg_config() {
+# correctly source easydeb.conf, respecting user precedence and the system conf
+source_easydeb_config() {
 	# $1: override system config file
 
 	local MAKEPKG_CONF=${1:-${MAKEPKG_CONF}}
@@ -43,26 +43,26 @@ source_makepkg_config() {
 		exit $E_CONFIG_ERROR
 	fi
 
-	# Source user-specific makepkg.conf overrides, but only if no override config
+	# Source user-specific easydeb.conf overrides, but only if no override config
 	# file was specified
 	XDG_PACMAN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/pacman"
-	if [[ $MAKEPKG_CONF = "/etc/makepkg.conf" ]]; then
-		if [[ -r $XDG_PACMAN_DIR/makepkg.conf ]]; then
-			source_safe "$XDG_PACMAN_DIR/makepkg.conf"
-		elif [[ -r $HOME/.makepkg.conf ]]; then
-			source_safe "$HOME/.makepkg.conf"
+	if [[ $MAKEPKG_CONF = "/etc/easydeb.conf" ]]; then
+		if [[ -r $XDG_PACMAN_DIR/easydeb.conf ]]; then
+			source_safe "$XDG_PACMAN_DIR/easydeb.conf"
+		elif [[ -r $HOME/.easydeb.conf ]]; then
+			source_safe "$HOME/.easydeb.conf"
 		fi
 	fi
 }
 
-# load makepkg.conf by sourcing the configuration files, and preserving
+# load easydeb.conf by sourcing the configuration files, and preserving
 # existing environment settings
-load_makepkg_config() {
+load_easydeb_config() {
 	# $1: override system config file
 
-	local MAKEPKG_CONF=${1:-${MAKEPKG_CONF:-/etc/makepkg.conf}}
+	local MAKEPKG_CONF=${1:-${MAKEPKG_CONF:-/etc/easydeb.conf}}
 
-	# preserve environment variables to override makepkg.conf
+	# preserve environment variables to override easydeb.conf
 	local restore_envvars=$(
 		for var in PKGDEST SRCDEST SRCPKGDEST LOGDEST BUILDDIR PKGEXT SRCEXT GPGKEY PACKAGER CARCH; do
 			# the output of 'declare -p' results in locally scoped values when used within a function
@@ -70,7 +70,7 @@ load_makepkg_config() {
 		done
 	)
 
-	source_makepkg_config "$MAKEPKG_CONF"
+	source_easydeb_config "$MAKEPKG_CONF"
 
 	eval "$restore_envvars"
 }

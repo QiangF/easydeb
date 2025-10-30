@@ -21,7 +21,7 @@
 [[ -n "$LIBMAKEPKG_SCHEMA_SH" ]] && return
 LIBMAKEPKG_SCHEMA_SH=1
 
-LIBRARY=${LIBRARY:-'/usr/share/makepkg'}
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 source "$LIBRARY/util/util.sh"
 
