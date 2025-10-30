@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "correct pkgbase - digits and minus sign" {
@@ -21,7 +21,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
 }
 
 @test "correct pkgbase - plus sign" {
@@ -33,7 +33,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
 }
 
 @test "correct pkgbase - period" {
@@ -45,7 +45,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
 }
 
 @test "incorrect pkgbase - capital letters" {
@@ -57,7 +57,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] 'pkgbase' contains capital letters" ]]
 }
@@ -71,7 +71,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] pkgbase contains invalid characters: '#'" ]]
 }
@@ -85,7 +85,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == '[!] pkgbase should not be an array' ]]
 }

@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -i --allow-downgrades
+    easydeb -i --allow-downgrades
 }
 
 @test "correct epoch - all allowed characters" {
@@ -21,7 +21,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "incorrect epoch - negative number" {
@@ -33,7 +33,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == '[!] epoch must be an integer, not -50.' ]]
 }
@@ -47,7 +47,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == '[!] epoch must be an integer, not 20.1.' ]]
 }
@@ -61,7 +61,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
 }
 

@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array depends 'bats>0' 'bash'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "correct depends - install missing dependencies" {
@@ -22,7 +22,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array depends 'zsh' 'yash>=0.0.1'
     pkgbuild clean
-    makedeb -s --no-confirm --allow-downgrades
+    easydeb -s --no-confirm --allow-downgrades
 }
 
 @test "correct depends - satisfy a build dependency via a provided package" {
@@ -36,7 +36,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array depends 'awk'
     pkgbuild clean
-    makedeb
+    easydeb
 }
 
 @test "correct depends - valid dependency prefixes" {
@@ -48,7 +48,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array depends 'p!bats>0' 'bash'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep '^Pre-Depends')" == "Pre-Depends: bats (>> 0)" ]]
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep '^Depends:')" == "Depends: bash" ]]
@@ -68,7 +68,7 @@ load ../util/util
     pkgbuild array depends 'p!bats>0' 'bash'
     pkgbuild function package
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep '^Pre-Depends')" == "Pre-Depends: bash2" ]]
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep '^Depends:')" == "Depends: bats2 (>> 0)" ]]
@@ -83,7 +83,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array depends 'pkg1|pkg2' 'pkg3>=2|pkg4=6'
     pkgbuild clean
-    run makedeb --print-control
+    run easydeb --print-control
     [[ "${status}" == 0 ]]
     [[ "$(echo "${output}" | grep '^Depends:')" == 'Depends: pkg1 | pkg2, pkg3 (>= 2) | pkg4 (= 6)' ]]
 }
@@ -97,7 +97,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array depends 'pkg1>=1:2.3-4'
     pkgbuild clean
-    makedeb --lint
+    easydeb --lint
 }
 
 @test "incorrect depends - invalid dependency prefix" {
@@ -109,7 +109,7 @@ load ../util/util
     pkgbuild array arch all
     pkgbuild array depends 'z!bats'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] Dependency 'z!bats' under 'depends' contains an invalid prefix: 'z'" ]]
 }

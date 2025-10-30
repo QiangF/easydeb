@@ -21,7 +21,7 @@ load_extensions() {
 
     for extension in "${extensions[@]}"; do
         extdir="${EXTENSIONS_DIR}/${extension}"
-        extname="makedeb-${extension}"
+        extname="easydeb-${extension}"
         defined_functions=("${extname}")
 
         if ! [[ -e "${extdir}" ]]; then
@@ -54,7 +54,7 @@ load_extensions() {
             local func
             for func in "${env_funcs[@]}"; do
                 if echo "${func}" | grep -q "^${extension}-"; then
-                    local exposed_func="makedeb-${func}"
+                    local exposed_func="easydeb-${func}"
                     echo "defined_functions+=('${exposed_func}')"
                     type "${func}" | sed -e 1d -e "2s|^${func}|${exposed_func}|"
                 fi
@@ -65,12 +65,12 @@ load_extensions() {
         fi
         
         # Generate a wrapper around the script's entrypoint and other defined functions.
-        # We do this so we can handle makedeb-styled message calls to be formatted with a custom prefix.
+        # We do this so we can handle easydeb-styled message calls to be formatted with a custom prefix.
         # In theory a function can set these values to a custom value, but at that point it's a matter
-        # of the function deliberately trying to break makedeb - we're simply trying to provide
+        # of the function deliberately trying to break easydeb - we're simply trying to provide
         # sane defaults so the extension doesn't have to add themselves.
         for function in "${defined_functions[@]}"; do
-            local msg_extname="$(echo "${function}" | sed 's|^makedeb-||')"
+            local msg_extname="$(echo "${function}" | sed 's|^easydeb-||')"
 
             source <(
                 echo "

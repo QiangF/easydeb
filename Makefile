@@ -8,7 +8,7 @@ all:
 	true
 
 prepare:
-	# makedeb.
+	# easydeb.
 	cd src/
 	sed -i 's|{MAKEDEB_VERSION}|$(CURRENT_VERSION)|' main.sh
 	sed -i 's|{MAKEDEB_RELEASE}|$(RELEASE)|' main.sh
@@ -18,22 +18,22 @@ prepare:
 	cd ../
 	
 	# man pages.
-	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/makedeb.8.adoc
+	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/easydeb.8.adoc
 	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/pkgbuild.5.adoc
 
 package:
-	# makedeb.
-	install -Dm 644 ./completions/makedeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/makedeb'
+	# easydeb.
+	install -Dm 644 ./completions/easydeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/easydeb'
 	
 	cd src/
-	install -Dm 755 ./main.sh '$(DESTDIR)/usr/bin/makedeb'
+	install -Dm 755 ./main.sh '$(DESTDIR)/usr/bin/easydeb'
 	
 	cd functions/
-	find ./ -type f -exec install -Dm 755 '{}' '$(DESTDIR)/usr/share/makedeb/{}' \;
+	find ./ -type f -exec install -Dm 755 '{}' '$(DESTDIR)/usr/share/easydeb/{}' \;
 	cd ../
 	
 	cd extensions/
-	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/lib/makedeb/{}' \;
+	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/lib/easydeb/{}' \;
 	cd ../
 	
 	install -Dm 644 ./makepkg.conf '$(DESTDIR)/etc/makepkg.conf'
@@ -42,6 +42,6 @@ package:
 	cd ../
 	
 	# man pages
-	asciidoctor -b manpage man/makedeb.8.adoc -o "$(DESTDIR)/usr/share/man/man8/makedeb.8"
-	asciidoctor -b manpage man/makedeb-extension.5.adoc -o "$(DESTDIR)/usr/share/man/man5/makedeb-extension.5"
+	asciidoctor -b manpage man/easydeb.8.adoc -o "$(DESTDIR)/usr/share/man/man8/easydeb.8"
+	asciidoctor -b manpage man/easydeb-extension.5.adoc -o "$(DESTDIR)/usr/share/man/man5/easydeb-extension.5"
 	asciidoctor -b manpage man/pkgbuild.5.adoc -o "$(DESTDIR)/usr/share/man/man5/pkgbuild.5"

@@ -1,6 +1,6 @@
-image: proget.hunterwittenborn.com/docker/makedeb/makedeb:ubuntu-jammy
-user: makedeb
-location: /home/makedeb/makedeb
+image: proget.hunterwittenborn.com/docker/easydeb/easydeb:ubuntu-jammy
+user: easydeb
+location: /home/easydeb/easydeb
 command_prefix: set -e
 tasks:
   install_dependencies:
@@ -16,6 +16,6 @@ tasks:
     input_paths:
       - ./
     command: |
-      sudo chown 'makedeb:makedeb' "${HOME}/makedeb" -R
-      git remote set-url origin 'https://github.com/makedeb/makedeb'
+      sudo chown 'easydeb:easydeb' "${HOME}/easydeb" -R
+      git remote set-url origin 'https://github.com/easydeb/easydeb'
       release_type=alpha .drone/scripts/run-unit-tests.sh

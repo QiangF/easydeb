@@ -784,7 +784,7 @@ msgstr ""
 
 #: src/main.sh:896
 msgid ""
-"See makedeb(8) for information on all available options and links for "
+"See easydeb(8) for information on all available options and links for "
 "obtaining support."
 msgstr ""
 
@@ -851,7 +851,7 @@ msgid "The following build dependencies are missing:"
 msgstr ""
 
 #: src/main.sh:888
-msgid "The following can be used to print makedeb-styled messages:"
+msgid "The following can be used to print easydeb-styled messages:"
 msgstr ""
 
 #: src/main.sh:885
@@ -969,7 +969,7 @@ msgid "invalid public key"
 msgstr ""
 
 #: src/main.sh:857
-msgid "makedeb takes PKGBUILD files and creates archives installable via APT"
+msgid "easydeb takes PKGBUILD files and creates archives installable via APT"
 msgstr ""
 
 #: src/functions/util/parseopts.sh:148

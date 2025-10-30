@@ -11,7 +11,7 @@ load ../util/util
     pkgbuild array source 'git+https://github.com'
     pkgbuild array sha256sums 'SKIP'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "8" ]]
     [[ "${output}" == "[!] Couldn't find the 'git' package needed to handle 'git' sources." ]]
 }

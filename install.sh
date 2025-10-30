@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# The installation script for makedeb. This is the script that's shown and gets ran from https://makedeb.org.
+# The installation script for easydeb. This is the script that's shown and gets ran from https://easydeb.org.
 set -e
 
 # Handy env vars.
 MAKEDEB_RELEASE="${MAKEDEB_RELEASE:-}"
-makedeb_url='makedeb.org'
+easydeb_url='easydeb.org'
 color_normal="$(tput sgr0)"
 color_bold="$(tput bold)"
 color_green="$(tput setaf 77)"
@@ -48,7 +48,7 @@ fi
 
 # Program start.
 echo "-------------------------"
-echo "${color_green}[#]${color_normal} ${color_orange}makedeb Installer${color_normal} ${color_green}[#]${color_normal}"
+echo "${color_green}[#]${color_normal} ${color_orange}easydeb Installer${color_normal} ${color_green}[#]${color_normal}"
 echo "-------------------------"
 echo
 
@@ -75,17 +75,17 @@ fi
 echo
 
 if (( "${noninteractive_mode}" )) && [[ "${MAKEDEB_RELEASE:+x}" == '' ]]; then
-    error "The script was ran in noninteractive mode, but no makedeb package was specified to install."
+    error "The script was ran in noninteractive mode, but no easydeb package was specified to install."
     die_cmd "Please specify a package to install via the 'MAKEDEB_RELEASE' environment variable."
 elif [[ "${MAKEDEB_RELEASE:+x}" == '' ]]; then
-    msg "Multiple releases of makedeb are available for installation."
-    msg "Currently, you can install one of 'makedeb', 'makedeb-beta', or"
-    msg "'makedeb-alpha'."
+    msg "Multiple releases of easydeb are available for installation."
+    msg "Currently, you can install one of 'easydeb', 'easydeb-beta', or"
+    msg "'easydeb-alpha'."
     
     while true; do
         read -p "$(question "Which release would you like? ")" MAKEDEB_RELEASE
 
-        if ! echo "${MAKEDEB_RELEASE}" | grep -qE '^makedeb$|^makedeb-beta$|^makedeb-alpha$'; then
+        if ! echo "${MAKEDEB_RELEASE}" | grep -qE '^easydeb$|^easydeb-beta$|^easydeb-alpha$'; then
             error "Invalid response: ${MAKEDEB_RELEASE}"
             continue
         fi
@@ -97,7 +97,7 @@ elif [[ "${MAKEDEB_RELEASE:+x}" == '' ]]; then
 fi
 
 case "${MAKEDEB_RELEASE}" in
-    makedeb|makedeb-alpha|makedeb-beta)
+    easydeb|easydeb-alpha|easydeb-beta)
         ;;
     *)
         echo
@@ -105,11 +105,11 @@ case "${MAKEDEB_RELEASE}" in
         exit 1 ;;
 esac
 
-msg "Setting up makedeb APT repository..."
-if ! wget -qO - "https://proget.${makedeb_url}/debian-feeds/makedeb.pub" | gpg --dearmor | sudo tee /usr/share/keyrings/makedeb-archive-keyring.gpg 1> /dev/null; then
-    die_cmd "Failed to set up makedeb APT repository."
+msg "Setting up easydeb APT repository..."
+if ! wget -qO - "https://proget.${easydeb_url}/debian-feeds/easydeb.pub" | gpg --dearmor | sudo tee /usr/share/keyrings/easydeb-archive-keyring.gpg 1> /dev/null; then
+    die_cmd "Failed to set up easydeb APT repository."
 fi
-echo "deb [signed-by=/usr/share/keyrings/makedeb-archive-keyring.gpg arch=all] https://proget.${makedeb_url} makedeb main" | sudo tee /etc/apt/sources.list.d/makedeb.list 1> /dev/null
+echo "deb [signed-by=/usr/share/keyrings/easydeb-archive-keyring.gpg arch=all] https://proget.${easydeb_url} easydeb main" | sudo tee /etc/apt/sources.list.d/easydeb.list 1> /dev/null
 
 msg "Updating APT cache..."
 if ! sudo apt-get update "${apt_args[@]}"; then
@@ -124,11 +124,11 @@ fi
 
 msg "Finished! If you need help of any kind, feel free to reach out:"
 echo
-msg "${color_bold}makedeb Homepage:${color_normal}            https://${makedeb_url}"
-msg "${color_bold}makedeb Package Repository:${color_normal}  https://mpr.${makedeb_url}"
-msg "${color_bold}makedeb Documentation:${color_normal}       https://docs.${makedeb_url}"
-msg "${color_bold}makedeb Support:${color_normal}             https://docs.${makedeb_url}/support/obtaining-support"
+msg "${color_bold}easydeb Homepage:${color_normal}            https://${easydeb_url}"
+msg "${color_bold}easydeb Package Repository:${color_normal}  https://mpr.${easydeb_url}"
+msg "${color_bold}easydeb Documentation:${color_normal}       https://docs.${easydeb_url}"
+msg "${color_bold}easydeb Support:${color_normal}             https://docs.${easydeb_url}/support/obtaining-support"
 echo
-msg "Enjoy makedeb!"
+msg "Enjoy easydeb!"
 
 # vim: set sw=4 expandtab:

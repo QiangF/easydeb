@@ -1,4 +1,4 @@
-_makedeb() {
+_easydeb() {
     shortopts=(
         '-A'
         '-d'
@@ -48,6 +48,6 @@ _makedeb() {
     fi
 }
 
-complete -F _makedeb makedeb
+complete -F _easydeb easydeb
 
 # vim: set sw=4 expandtab:

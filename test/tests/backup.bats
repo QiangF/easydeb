@@ -15,7 +15,7 @@ package() {
     pkgbuild array backup '/etc/hi'
     pkgbuild function package
     pkgbuild clean
-    makedeb
+    easydeb
     mapfile -t conffiles < <(cat pkg/testpkg/DEBIAN/conffiles)
     [[ "${#conffiles[@]}" == 1 ]]
     [[ "${conffiles}" == "/etc/hi" ]]
@@ -31,7 +31,7 @@ package() {
     pkgbuild array backup 'etc/hi'
     pkgbuild function package
     pkgbuild clean
-    run makedeb
+    run easydeb
 
     [[ "{status}" != "0" ]]
 }

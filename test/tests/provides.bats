@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array provides 'bats=0' 'bash'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep '^Provides:')" == "Provides: bats (= 0), bash" ]]
 }
@@ -23,7 +23,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array provides 'bats>=0'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] Version restrictor '>=' in 'bats>=0' isn't allowed on 'provides'." ]]
 }

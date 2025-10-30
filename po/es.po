@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-25 00:50-0500\n"
 "PO-Revision-Date: 2022-04-26 00:56+0000\n"
 "Last-Translator: Twilight is-the-best <hwengerstickel@protonmail.com>\n"
-"Language-Team: Spanish <https://weblate.makedeb.org/projects/makedeb/makedeb/"
+"Language-Team: Spanish <https://weblate.easydeb.org/projects/easydeb/easydeb/"
 "es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -173,7 +173,7 @@ msgid "Part of the package group has already been built. (use %s to overwrite)"
 msgstr ""
 
 #: src/main.sh:802
-msgid "makedeb takes PKGBUILD files and creates archives installable via APT"
+msgid "easydeb takes PKGBUILD files and creates archives installable via APT"
 msgstr ""
 
 #: src/main.sh:804
@@ -265,7 +265,7 @@ msgstr ""
 
 #: src/main.sh:826
 msgid ""
-"See makedeb(8) for information on available options and links for obtaining "
+"See easydeb(8) for information on available options and links for obtaining "
 "support."
 msgstr ""
 

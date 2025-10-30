@@ -1,15 +1,15 @@
 # Contributing
-Welcome! We're glad you're looking into contributing to makedeb - we can always use some extra hands to get things moving, and your help is greatly appreciated.
+Welcome! We're glad you're looking into contributing to easydeb - we can always use some extra hands to get things moving, and your help is greatly appreciated.
 
 ## Translations
-If you'd like to help with translations for the makedeb project, visit the [Weblate page](https://weblate.makedeb.org/projects/makedeb/makedeb).
+If you'd like to help with translations for the easydeb project, visit the [Weblate page](https://weblate.easydeb.org/projects/easydeb/easydeb).
 
-[![Translation status](https://weblate.makedeb.org/widgets/makedeb/-/makedeb/multi-auto.svg)](https://weblate.makedeb.org/projects/makedeb/makedeb)
+[![Translation status](https://weblate.easydeb.org/widgets/easydeb/-/easydeb/multi-auto.svg)](https://weblate.easydeb.org/projects/easydeb/easydeb)
 
 ## Code contributions
 
 ### Setting up your local system
-You'll first need to have forked and cloned the repository of course. Instructions for doing such are plethorous on the internet, but if you find yourself still needing help, feel free to hop into [#makedeb-contributing:hunterwittenborn.com](https://matrix.to/#/#makedeb-contributing:hunterwittenborn.com) on Matrix or the `makedeb-contributing` room on [Discord](https://docs.makedeb.org/support/obtaining-support/#discord).
+You'll first need to have forked and cloned the repository of course. Instructions for doing such are plethorous on the internet, but if you find yourself still needing help, feel free to hop into [#easydeb-contributing:hunterwittenborn.com](https://matrix.to/#/#easydeb-contributing:hunterwittenborn.com) on Matrix or the `easydeb-contributing` room on [Discord](https://docs.easydeb.org/support/obtaining-support/#discord).
 
 ### Setting up Git hooks
 The project utilizes a few Git hooks to help make things a bit easier when changing certain files, with those notably being man pages at current.
@@ -65,23 +65,23 @@ If preferred, you can also first run unit tests before pushing your changes.
 To run unit tests, you'll need [Toast](https://github.com/stepchowfun/toast) installed.
 
 ##### MPR
-[Toast is available on the MPR](https://mpr.makedeb.org/packages/toast) if you want to install Toast with makedeb. You'll likely also need the latest version of the Rust compiler toolchain, which is [also available on the MPR](https://mpr.makedeb.org/packages/rustc).
+[Toast is available on the MPR](https://mpr.easydeb.org/packages/toast) if you want to install Toast with easydeb. You'll likely also need the latest version of the Rust compiler toolchain, which is [also available on the MPR](https://mpr.easydeb.org/packages/rustc).
 
 ```sh
 # Rust toolchain.
 # Note that this may take several hours to build.
-git clone 'https://mpr.makedeb.org/rustc'
+git clone 'https://mpr.easydeb.org/rustc'
 cd rustc/
-makedeb -si
+easydeb -si
 
 # Toast.
-git clone 'https://mpr.makedeb.org/toast'
+git clone 'https://mpr.easydeb.org/toast'
 cd toast/
-makedeb -si
+easydeb -si
 ```
 
 ##### Prebuilt-MPR
-Rust and Toast can take a while to build, which some users may wish to avoid. If you'd prefer to have a prebuilt package, which remediates this issue, you can obtain Toast from the [Prebuilt-MPR](https://docs.makedeb.org/prebuilt-mpr). After setting up the Prebuilt-MPR, just run the following to install Toast:
+Rust and Toast can take a while to build, which some users may wish to avoid. If you'd prefer to have a prebuilt package, which remediates this issue, you can obtain Toast from the [Prebuilt-MPR](https://docs.easydeb.org/prebuilt-mpr). After setting up the Prebuilt-MPR, just run the following to install Toast:
 
 ```sh
 sudo apt install toast

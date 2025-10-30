@@ -8,7 +8,7 @@ load ../util/util
     pkgbuild string pkgdesc "test"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb --lint
+    easydeb --lint
 }
 
 @test "incorrect maintainer - no maintainer" {
@@ -18,7 +18,7 @@ load ../util/util
     pkgbuild string pkgdesc "test"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb --lint
+    run easydeb --lint
     [[ "${output}" == "[!] A maintainer must be specified. This will be an error in a future release." ]]
 }
 
@@ -31,6 +31,6 @@ load ../util/util
     pkgbuild string pkgdesc "test"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb --lint
+    run easydeb --lint
     [[ "${output}" == $'[!] More than one maintainer was specified. This will be an error in a future release.\n[!] Falling back to first maintainer \'\'Foo Bar <foo@bar.com>\'\'...' ]]
 }

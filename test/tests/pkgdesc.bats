@@ -8,7 +8,7 @@ load ../util/util
     pkgbuild string pkgdesc "Normal package description: on the package"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb --lint
+    easydeb --lint
 }
 
 @test "incorrect pkgdesc - only whitespace" {
@@ -19,7 +19,7 @@ load ../util/util
     pkgbuild string pkgdesc "     "
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb --lint
+    run easydeb --lint
     [[ "${output}" == "[!] pkgdesc must contain characters other than spaces." ]]
 }
 
@@ -31,7 +31,7 @@ load ../util/util
     pkgbuild string pkgdesc ""
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb --lint
+    run easydeb --lint
     [[ "${output}" == "[!] pkgdesc cannot be empty." ]]
 }
 
@@ -42,6 +42,6 @@ load ../util/util
     pkgbuild string pkgrel 1
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb --lint
+    run easydeb --lint
     [[ "${output}" == "[!] pkgdesc must be set." ]]
 }

@@ -313,10 +313,10 @@ split_version() {
 	pkgrel="$(echo "${ver}" | grep '-' | sed 's|^[^-]*-||')"
 }
 
-# Convert Debian styled dependencies ('pkg (>> 1)') into makedeb styled ones ('pkg>1').
+# Convert Debian styled dependencies ('pkg (>> 1)') into easydeb styled ones ('pkg>1').
 # This doesn't validate that passed in arguments are syntactically correct, make sure
 # this is called from somewhere where sources have already been validated.
-debian_to_makedeb_deps() {
+debian_to_easydeb_deps() {
 	local prefix="${1}"
 	local packages=("${@:2}")
 

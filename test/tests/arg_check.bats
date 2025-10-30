@@ -1,6 +1,6 @@
 load ../util/util
 
-@test "run makedeb with singled short options" {
+@test "run easydeb with singled short options" {
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
     pkgbuild string pkgver 1.0.0
@@ -8,10 +8,10 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -d -r
+    easydeb -d -r
 }
 
-@test "run makedeb with singled long options" {
+@test "run easydeb with singled long options" {
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
     pkgbuild string pkgver 1.0.0
@@ -19,10 +19,10 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb --no-deps --rm-deps
+    easydeb --no-deps --rm-deps
 }
 
-@test "run makedeb with grouped short options" {
+@test "run easydeb with grouped short options" {
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
     pkgbuild string pkgver 1.0.0
@@ -30,10 +30,10 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -dr
+    easydeb -dr
 }
 
-@test "run makedeb with long options and singled short options" {
+@test "run easydeb with long options and singled short options" {
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
     pkgbuild string pkgver 1.0.0
@@ -41,10 +41,10 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -d --rm-deps
+    easydeb -d --rm-deps
 }
 
-@test "run makedeb with long options and grouped short options" {
+@test "run easydeb with long options and grouped short options" {
     sudo_check
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
@@ -53,10 +53,10 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -dr --install --no-confirm
+    easydeb -dr --install --no-confirm
 }
 
-@test "run makedeb with invalid singled short option" {
+@test "run easydeb with invalid singled short option" {
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
     pkgbuild string pkgver 1.0.0
@@ -64,10 +64,10 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run ! makedeb -d -z
+    run ! easydeb -d -z
 }
 
-@test "run makedeb with invalid grouped short option" {
+@test "run easydeb with invalid grouped short option" {
     pkgbuild string maintainer1 'Foo Bar <foo@bar.com>'
     pkgbuild string pkgname test-pkg
     pkgbuild string pkgver 1.0.0
@@ -75,5 +75,5 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run ! makedeb -dz
+    run ! easydeb -dz
 }

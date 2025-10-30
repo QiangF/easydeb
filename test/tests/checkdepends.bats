@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array checkdepends 'bats>0' 'bash'
     pkgbuild clean
-    makedeb -s --no-confirm --allow-downgrades
+    easydeb -s --no-confirm --allow-downgrades
 }
 
 @test "correct checkdepends - don't add to 'Depends' in control file" {
@@ -21,7 +21,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array checkdepends 'zsh' 'yash>=0.0.1'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep 'Depends:')" == "" ]]
 }
 
@@ -34,7 +34,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array checkdepends 'z!bats'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] Dependency 'z!bats' under 'checkdepends' contains an invalid prefix: 'z'" ]]
 }

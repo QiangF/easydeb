@@ -8,7 +8,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "incorrect prepare() - bad exit code" {
@@ -21,7 +21,7 @@ load ../util/util
     remove_function "prepare"
     echo -e '\nprepare() { false; }' >> PKGBUILD
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "4" ]]
 }
 
@@ -38,7 +38,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild function pkgver
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
 }
 
@@ -55,6 +55,6 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild function build
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
 }

@@ -42,7 +42,7 @@ write_srcinfo() {
 	local matches
 	local match
 	
-	srcinfo_write_value 'generated-by' 'makedeb'
+	srcinfo_write_value 'generated-by' 'easydeb'
 
 	# 'pkgname' is special, as it can be both a string and an array.
 	# Likewise, it's not in the schema_strings or schema_arrays lists.

@@ -8,7 +8,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "incorrect pkgver - starts with a letter" {
@@ -19,7 +19,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] pkgver doesn't start with a digit." ]]
 }
@@ -32,7 +32,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == '12' ]]
     [[ "${output}" == "[!] pkgver contains invalid characters." ]]
 }

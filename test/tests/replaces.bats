@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array replaces 'bats>=0' 'bash'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep '^Replaces:')" == "Replaces: bats (>= 0), bash" ]]
 }

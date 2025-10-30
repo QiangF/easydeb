@@ -10,7 +10,7 @@ load ../util/util
     pkgbuild array arch all
     pkgbuild string preinst './file'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 
     ar xf testpkg_1.0.0-1_all.deb
     mapfile -t files < <(tar tf control.tar.gz | sort -V)
@@ -32,6 +32,6 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild string preinst './file'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" != 0 ]]
 }

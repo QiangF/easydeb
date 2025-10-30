@@ -9,5 +9,5 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array license "custom: It's a % whaccky : what is this ? mess#!"
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }

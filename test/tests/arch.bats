@@ -8,7 +8,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch x86_64
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "incorrect arch - use any with another architecture" {
@@ -19,7 +19,7 @@ load ../util/util
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any x86_64
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] Can not use 'any' architecture with other architectures" ]]
 }
@@ -32,7 +32,7 @@ load ../util/util
     pkgbuild string pkgrel 1
     pkgbuild array arch there_is_no_way_this_architecture_exists
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] testpkg is not available for the 'amd64' architecture." ]]
 }

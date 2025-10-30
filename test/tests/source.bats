@@ -10,7 +10,7 @@ load ../util/util
     pkgbuild array source 'https://mpr.hunterwittenborn.com'
     pkgbuild array sha256sums 'SKIP'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "correct source - valid hashsum" {
@@ -24,7 +24,7 @@ load ../util/util
     pkgbuild array source "file://${PWD}/file"
     pkgbuild array sha256sums "$(sha256sum file | awk '{print $1}')"
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 }
 
 @test "correct source - noextract" {
@@ -34,11 +34,11 @@ load ../util/util
     pkgbuild string pkgrel 1
     pkgbuild string pkgdesc "package description"
     pkgbuild array arch any
-    pkgbuild array source 'makedeb.tar.gz::https://github.com/makedeb/makedeb/archive/refs/tags/v8.5.6-1-stable.tar.gz'
+    pkgbuild array source 'easydeb.tar.gz::https://github.com/easydeb/easydeb/archive/refs/tags/v8.5.6-1-stable.tar.gz'
     pkgbuild array sha256sums 'SKIP'
-    pkgbuild array noextract 'makedeb.tar.gz'
+    pkgbuild array noextract 'easydeb.tar.gz'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
     [[ "$(find src/ -maxdepth 1 | wc -l)" == "2" ]]
 }
 
@@ -52,7 +52,7 @@ load ../util/util
     pkgbuild array source 'https://mpr.hunterwittenborn.corn'
     pkgbuild array sha256sums 'SKIP'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "1" ]]
 }
 
@@ -65,7 +65,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array source 'https://mpr.hunterwittenborn.com'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
 }
 
@@ -80,7 +80,7 @@ load ../util/util
     pkgbuild array source "file://${PWD}/file"
     pkgbuild array sha256sums 'no_way_this_is_the_hashsum_man'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "1" ]]
 }
 
@@ -91,11 +91,11 @@ load ../util/util
     pkgbuild string pkgrel 1
     pkgbuild string pkgdesc 'package description'
     pkgbuild array arch any
-    pkgbuild array source 'git+https://github.com/makedeb/makedeb'
+    pkgbuild array source 'git+https://github.com/easydeb/easydeb'
     pkgbuild array sha256sums 'SKIP'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
 
-    mapfile -t tags < <(cd src/makedeb; git tag)
+    mapfile -t tags < <(cd src/easydeb; git tag)
     [[ "${#tags[@]}" -gt 0 ]]
 }

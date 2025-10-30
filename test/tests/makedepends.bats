@@ -9,7 +9,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array makedepends 'bats>0' 'bash'
     pkgbuild clean
-    makedeb -s --no-confirm --allow-downgrades
+    easydeb -s --no-confirm --allow-downgrades
 }
 
 @test "correct makedepends - don't add to 'Depends' in control file" {
@@ -21,7 +21,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array makedepends 'zsh' 'yash>=0.0.1'
     pkgbuild clean
-    makedeb -d
+    easydeb -d
     [[ "$(cat pkg/testpkg/DEBIAN/control | grep 'Depends:')" == "" ]]
 }
 
@@ -36,7 +36,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array makedepends restic
     pkgbuild clean
-    makedeb -sr --no-confirm --allow-downgrades
+    easydeb -sr --no-confirm --allow-downgrades
 
     run dpkg -s restic
     [[ "${lines[0]}" == "dpkg-query: package 'restic' is not installed and no information is available" ]]
@@ -51,7 +51,7 @@ load ../util/util
     pkgbuild array arch any
     pkgbuild array makedepends 'z!bats'
     pkgbuild clean
-    run makedeb -d
+    run easydeb -d
     [[ "${status}" == "12" ]]
     [[ "${output}" == "[!] Dependency 'z!bats' under 'makedepends' contains an invalid prefix: 'z'" ]]
 }
