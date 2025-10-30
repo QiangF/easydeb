@@ -76,8 +76,8 @@ load_extensions() {
                 echo "
                     ${function}() {
                         local MSG_PREFIX=' ${msg_extname}'
-                        local MAKEDEB_EXTENSION_NAME='${extension}'
-                        local MAKEDEB_EXTENSION_PATH='${EXTENSIONS_DIR}/${extension}'
+                        local EASYDEB_EXTENSION_NAME='${extension}'
+                        local EASYDEB_EXTENSION_PATH='${EXTENSIONS_DIR}/${extension}'
                         $(type "${function}" | sed '1,3d' | tac | sed '1d' | tac)
                     }
                 "

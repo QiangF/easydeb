@@ -1,8 +1,8 @@
-= MAKEDEB(8)
+= EASYDEB(8)
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
-:mansource: MAKEDEB $${MAKEDEB_VERSION}
+:mansource: EASYDEB $${EASYDEB_VERSION}
 
 == NAME
 easydeb-extension - extension format for PKGBUILD(5) files
@@ -27,13 +27,13 @@ All easydeb extensions are stored in a central location on the system, that bein
 
 Each extension should have a script titled *main.sh* in its directory (i.e. */usr/lib/easydeb/strip/init.sh*), inside of which there must be a function defined titled *main*. easydeb converts this function to be called *easydeb-{extension_name}* (where *{extension_name}* is the name of the extension, i.e. *easydeb-strip*), and the result is the public command, if any, that users can use to call the function inside of their PKGBUILDs. It is also used as the entrypoint for any hooks.
 
-To capture the post-packaging build hook described at the top of this page, add the *post_package=1* variable to the top of the init script, above any defined functions. The extension can then tell that easydeb itself called it as a post-packaging hook via the presence of the *MAKEDEB_POST_PACKAGING* variable, which will be set to the value of *1*. The extension can also use this to only run itself when ran as a hook, by erroring out when the function is called without it being set.
+To capture the post-packaging build hook described at the top of this page, add the *post_package=1* variable to the top of the init script, above any defined functions. The extension can then tell that easydeb itself called it as a post-packaging hook via the presence of the *EASYDEB_POST_PACKAGING* variable, which will be set to the value of *1*. The extension can also use this to only run itself when ran as a hook, by erroring out when the function is called without it being set.
 
 == ENVIRONMENT
 easydeb will expose an extension's *main* function with some extra environment variables:
 
-*MAKEDEB_EXTENSION_NAME*: The name of the currently called extension (i.e. *strip*).
-*MAKEDEB_EXTENSION_PATH*: The path to the extension's directory (i.e. */usr/lib/easydeb/strip*).
+*EASYDEB_EXTENSION_NAME*: The name of the currently called extension (i.e. *strip*).
+*EASYDEB_EXTENSION_PATH*: The path to the extension's directory (i.e. */usr/lib/easydeb/strip*).
 
 Other variables may also set, but any present are for internal use and may be removed at any moment, so don't rely on them being available.
 

@@ -179,7 +179,7 @@ get_pkg_arch() {
 		if [[ $arch = "all" ]]; then
 			printf "%s\n" "all"
 		else
-			printf "%s\n" "${MAKEDEB_DPKG_ARCHITECTURE}"
+			printf "%s\n" "${EASYDEB_DPKG_ARCHITECTURE}"
 		fi
 	else
 		local arch_override
@@ -188,7 +188,7 @@ get_pkg_arch() {
 		if [[ $arch_override = "all" ]]; then
 			printf "%s\n" "all"
 		else
-			printf "%s\n" "${MAKEDEB_DPKG_ARCHITECTURE}"
+			printf "%s\n" "${EASYDEB_DPKG_ARCHITECTURE}"
 		fi
 	fi
 }
@@ -237,9 +237,9 @@ get_all_sources() {
 get_all_sources_for_arch() {
 	local aggregate l
 	array_build l 'source' && aggregate=("${l[@]}")
-	array_build l "${MAKEDEB_DISTRO_CODENAME}_source" && aggregate=("${l[@]}")
-	array_build l "source_${MAKEDEB_DPKG_ARCHITECTURE}" && aggregate=("${l[@]}")
-	array_build l "${MAKEDEB_DISTRO_CODENAME}_source_${MAKEDEB_DPKG_ARCHITECTURE}" && aggregate=("${l[@]}")
+	array_build l "${EASYDEB_DISTRO_CODENAME}_source" && aggregate=("${l[@]}")
+	array_build l "source_${EASYDEB_DPKG_ARCHITECTURE}" && aggregate=("${l[@]}")
+	array_build l "${EASYDEB_DISTRO_CODENAME}_source_${EASYDEB_DPKG_ARCHITECTURE}" && aggregate=("${l[@]}")
 	array_build "${1}" "aggregate"
 }
 

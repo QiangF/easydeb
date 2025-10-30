@@ -49,11 +49,11 @@ declare -r BUILDSCRIPT='PKGBUILD'
 declare -r startdir="$(pwd -P)"
 
 # Values in the '{}' format here are automatically substituted at build time in the Makefile.
-declare -r MAKEDEB_VERSION='{MAKEDEB_VERSION}'
-declare -r MAKEDEB_RELEASE='{MAKEDEB_RELEASE}'
-declare -r MAKEDEB_INSTALLATION_SOURCE='{MAKEDEB_INSTALLATION_SOURCE}'
-declare -r MAKEDEB_DPKG_ARCHITECTURE="${MAKEDEB_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
-declare -r MAKEDEB_DISTRO_CODENAME="${MAKEDEB_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
+declare -r EASYDEB_VERSION='{EASYDEB_VERSION}'
+declare -r EASYDEB_RELEASE='{EASYDEB_RELEASE}'
+declare -r EASYDEB_INSTALLATION_SOURCE='{EASYDEB_INSTALLATION_SOURCE}'
+declare -r EASYDEB_DPKG_ARCHITECTURE="${EASYDEB_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
+declare -r EASYDEB_DISTRO_CODENAME="${EASYDEB_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
 
 LIBRARY="${LIBRARY:-"{FILESYSTEM_PREFIX}/usr/share/easydeb"}"
 MAKEPKG_CONF="${MAKEPKG_CONF:-"{FILESYSTEM_PREFIX}/etc/makepkg.conf"}"
@@ -90,8 +90,8 @@ INSTALL=0
 LOGGING=0
 LINTPKGBUILD=0
 MPR_CHECK=0
-MAKEDEB_MESSAGE=''
-MAKEDEB_MESSAGE_TYPE=''
+EASYDEB_MESSAGE=''
+EASYDEB_MESSAGE_TYPE=''
 NEEDED=0
 NOARCHIVE=0
 NOBUILD=0
@@ -503,7 +503,7 @@ create_package() {
 		msg2 "$(gettext "Running post-packaging hooks...")"
 
 		for extension in "${post_package_extensions[@]}"; do
-			MAKEDEB_POST_PACKAGE=true "${extension}"
+			EASYDEB_POST_PACKAGE=true "${extension}"
 		done
 	fi
 
@@ -866,7 +866,7 @@ check_distro_variables() {
 }
 
 usage() {
-	printf "easydeb (%s)\n" "${MAKEDEB_VERSION}"
+	printf "easydeb (%s)\n" "${EASYDEB_VERSION}"
 	echo
 	printf -- "$(gettext "easydeb takes PKGBUILD files and creates archives installable via APT")\n"
 	echo
@@ -911,9 +911,9 @@ usage() {
 }
 
 version() {
-	printf "easydeb ${MAKEDEB_VERSION}\n"
-	printf "${MAKEDEB_RELEASE^} Release\n"
-	printf "Installed from ${MAKEDEB_INSTALLATION_SOURCE^^}\n"
+	printf "easydeb ${EASYDEB_VERSION}\n"
+	printf "${EASYDEB_RELEASE^} Release\n"
+	printf "Installed from ${EASYDEB_INSTALLATION_SOURCE^^}\n"
 }
 
 mpr_check() {
@@ -998,12 +998,12 @@ while true; do
 		--pass-env)              SUDOARGS+=('-E') ;;
 
 		# Message options.
-		--msg)                   shift; MAKEDEB_MESSAGE="${1}"; MAKEDEB_MESSAGE_TYPE='msg' ;;
-		--msg2)                  shift; MAKEDEB_MESSAGE="${1}"; MAKEDEB_MESSAGE_TYPE='msg2' ;;
-		--warning)               shift; MAKEDEB_MESSAGE="${1}"; MAKEDEB_MESSAGE_TYPE='warning' ;;
-		--warning2)              shift; MAKEDEB_MESSAGE="${1}"; MAKEDEB_MESSAGE_TYPE='warning2' ;;
-		--error)                 shift; MAKEDEB_MESSAGE="${1}"; MAKEDEB_MESSAGE_TYPE='error' ;;
-		--error2)                shift; MAKEDEB_MESSAGE="${1}"; MAKEDEB_MESSAGE_TYPE='error2' ;;
+		--msg)                   shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='msg' ;;
+		--msg2)                  shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='msg2' ;;
+		--warning)               shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='warning' ;;
+		--warning2)              shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='warning2' ;;
+		--error)                 shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='error' ;;
+		--error2)                shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='error2' ;;
 
 		# Internal options.
 		--in-fakeroot)           INFAKEROOT=1 ;;
@@ -1054,8 +1054,8 @@ fi
 
 
 # If we're to print a message, do that and exit.
-if [[ "${MAKEDEB_MESSAGE_TYPE}" != "" ]]; then
-	"${MAKEDEB_MESSAGE_TYPE}" "${MAKEDEB_MESSAGE}"
+if [[ "${EASYDEB_MESSAGE_TYPE}" != "" ]]; then
+	"${EASYDEB_MESSAGE_TYPE}" "${EASYDEB_MESSAGE}"
 	exit 0
 fi
 
@@ -1380,7 +1380,7 @@ else
 	# libgcc-s1 anywhere. On that note, we gotta be a bit more cautious with the results of our
 	# script, and put more checks into place, such as checking if we actually installed any new
 	# packages before running 'apt-mark auto'.
-	if ! mapfile -t missing_deps < <(MAKEDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}" "${makedepends[@]}" "${checkdepends[@]}"); then
+	if ! mapfile -t missing_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}" "${makedepends[@]}" "${checkdepends[@]}"); then
 		error "$(gettext "Failed to check missing dependencies.")"
 		exit "${E_INSTALL_DEPS_FAILED}"
 	fi

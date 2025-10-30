@@ -1,8 +1,8 @@
-= MAKEDEB(8)
+= EASYDEB(8)
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
-:mansource: MAKEDEB $${MAKEDEB_VERSION}
+:mansource: EASYDEB $${EASYDEB_VERSION}
 
 == NAME
 easydeb - the modern packaging tool for Debian archives

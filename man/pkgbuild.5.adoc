@@ -2,7 +2,7 @@
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
-:mansource: MAKEDEB $${MAKEDEB_VERSION}
+:mansource: EASYDEB $${EASYDEB_VERSION}
 
 == NAME
 PKGBUILD - file format used by easydeb(8)
@@ -68,7 +68,7 @@ The description of a package. This can be of any length, but should not be multi
 *arch (mandatory, nofunction, array)*::
 Sets what system architectures a package can be built on. Architectures in this list should be set to those found in the output of *'dpkg --print-architecture'* (*dpkg*(1)).
 +
-The current system's architecture can be accessed during builds via the *${MAKEDEB_DPKG_ARCHITECTURE}* environment variable.
+The current system's architecture can be accessed during builds via the *${EASYDEB_DPKG_ARCHITECTURE}* environment variable.
 
 *url (optional, function, string)*::
 The URL of the software being packaged. When a website doesn't exist for the upstream project, this is commonly set to the URL of a VCS repository.
@@ -209,9 +209,9 @@ At minimum, one of these types **must** be present, though you may have more tha
 *sha256sums=('SKIP')*
 
 === DISTRO AND ARCHITECTURE SPECIFIC VARIABLES
-easydeb sets two notable variables during every run, *MAKEDEB_DISTRO_CODENAME* and *MAKEDEB_DPKG_ARCHITECTURE*.
+easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*.
 
-*MAKEDEB_DISTRO_CODENAME* specifies the current distribution of the OS, as seen by the output of *'lsb_release -cs'* (*lsb_release*(1)). *MAKEDEB_DPKG_ARCHITECTURE* specifies the current system's architecture, as reported by *'dpkg --print-architecture'* (*dpkg*(1)).
+*EASYDEB_DISTRO_CODENAME* specifies the current distribution of the OS, as seen by the output of *'lsb_release -cs'* (*lsb_release*(1)). *EASYDEB_DPKG_ARCHITECTURE* specifies the current system's architecture, as reported by *'dpkg --print-architecture'* (*dpkg*(1)).
 
 Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *makedepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*.
 
@@ -233,9 +233,9 @@ Furthermore, you may also combine these values to create a specificity that requ
 When more than one of these variables are present (say you had all four options), easydeb uses the following lookup order to decide which variable to use (with the first being of highest priority): ::
 +
 // Avoid parsing as an Asciidoctor list, see https://github.com/asciidoctor/asciidoctor/issues/901#issuecomment-56123721.
-`1.` *${MAKEDEB_DISTRO_CODENAME}_depends_${MAKEDEB_DPKG_ARCHITECTURE}*
-`2.` *${MAKEDEB_DISTRO_CODENAME}_depends*
-`3.` *depends_${MAKEDEB_DPKG_ARCHITECTURE}*
+`1.` *${EASYDEB_DISTRO_CODENAME}_depends_${EASYDEB_DPKG_ARCHITECTURE}*
+`2.` *${EASYDEB_DISTRO_CODENAME}_depends*
+`3.` *depends_${EASYDEB_DPKG_ARCHITECTURE}*
 `4.` *depends*
 
 This logic also applies to all other variables supporting prefixes and suffixes.

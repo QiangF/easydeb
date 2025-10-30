@@ -3,7 +3,7 @@
 set -e
 
 # Handy env vars.
-MAKEDEB_RELEASE="${MAKEDEB_RELEASE:-}"
+EASYDEB_RELEASE="${EASYDEB_RELEASE:-}"
 easydeb_url='easydeb.org'
 color_normal="$(tput sgr0)"
 color_bold="$(tput bold)"
@@ -74,19 +74,19 @@ fi
 
 echo
 
-if (( "${noninteractive_mode}" )) && [[ "${MAKEDEB_RELEASE:+x}" == '' ]]; then
+if (( "${noninteractive_mode}" )) && [[ "${EASYDEB_RELEASE:+x}" == '' ]]; then
     error "The script was ran in noninteractive mode, but no easydeb package was specified to install."
-    die_cmd "Please specify a package to install via the 'MAKEDEB_RELEASE' environment variable."
-elif [[ "${MAKEDEB_RELEASE:+x}" == '' ]]; then
+    die_cmd "Please specify a package to install via the 'EASYDEB_RELEASE' environment variable."
+elif [[ "${EASYDEB_RELEASE:+x}" == '' ]]; then
     msg "Multiple releases of easydeb are available for installation."
     msg "Currently, you can install one of 'easydeb', 'easydeb-beta', or"
     msg "'easydeb-alpha'."
     
     while true; do
-        read -p "$(question "Which release would you like? ")" MAKEDEB_RELEASE
+        read -p "$(question "Which release would you like? ")" EASYDEB_RELEASE
 
-        if ! echo "${MAKEDEB_RELEASE}" | grep -qE '^easydeb$|^easydeb-beta$|^easydeb-alpha$'; then
-            error "Invalid response: ${MAKEDEB_RELEASE}"
+        if ! echo "${EASYDEB_RELEASE}" | grep -qE '^easydeb$|^easydeb-beta$|^easydeb-alpha$'; then
+            error "Invalid response: ${EASYDEB_RELEASE}"
             continue
         fi
 
@@ -96,12 +96,12 @@ elif [[ "${MAKEDEB_RELEASE:+x}" == '' ]]; then
     echo
 fi
 
-case "${MAKEDEB_RELEASE}" in
+case "${EASYDEB_RELEASE}" in
     easydeb|easydeb-alpha|easydeb-beta)
         ;;
     *)
         echo
-        error "Invalid \$MAKEDEB_RELEASE: '${MAKEDEB_RELEASE}'"
+        error "Invalid \$EASYDEB_RELEASE: '${EASYDEB_RELEASE}'"
         exit 1 ;;
 esac
 
@@ -117,8 +117,8 @@ if ! sudo apt-get update "${apt_args[@]}"; then
 fi
 
 echo
-msg "Installing '${MAKEDEB_RELEASE}'..."
-if ! sudo apt-get install "${apt_args[@]}" -- "${MAKEDEB_RELEASE}"; then
+msg "Installing '${EASYDEB_RELEASE}'..."
+if ! sudo apt-get install "${apt_args[@]}" -- "${EASYDEB_RELEASE}"; then
     die_cmd "Failed to install package."
 fi
 

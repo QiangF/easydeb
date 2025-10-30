@@ -32,15 +32,15 @@ check_checksums() {
 	local distro
 	local arch_name
 
-	if in_array "${MAKEDEB_DISTRO_CODENAME}_source_${MAKEDEB_DPKG_ARCHITECTURE}" "${env_keys[@]}"; then
-		distro="${MAKEDEB_DISTRO_CODENAME}_"
-		arch_name="_${MAKEDEB_DPKG_ARCH}"
-	elif in_array "${MAKEDEB_DISTRO_CODENAME}_source" "${env_keys[@]}"; then
-		distro="${MAKEDEB_DISTRO_CODENAME}_"
+	if in_array "${EASYDEB_DISTRO_CODENAME}_source_${EASYDEB_DPKG_ARCHITECTURE}" "${env_keys[@]}"; then
+		distro="${EASYDEB_DISTRO_CODENAME}_"
+		arch_name="_${EASYDEB_DPKG_ARCH}"
+	elif in_array "${EASYDEB_DISTRO_CODENAME}_source" "${env_keys[@]}"; then
+		distro="${EASYDEB_DISTRO_CODENAME}_"
 		arch_name=""
-	elif in_array "source_${MAKEDEB_DPKG_ARCHITECTURE}" "${env_keys[@]}"; then
+	elif in_array "source_${EASYDEB_DPKG_ARCHITECTURE}" "${env_keys[@]}"; then
 		distro=""
-		arch_name="_${MAKEDEB_DPKG_ARCHITECTURE}"
+		arch_name="_${EASYDEB_DPKG_ARCHITECTURE}"
 	else
 		distro=""
 		arch_name=""
