@@ -10,6 +10,8 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Added
 ### Changed
+- tests on repo, not installed easydeb
+
 ### Fixed
 - fixed EASYDEB_DISTRO_CODENAME
 - fix tests

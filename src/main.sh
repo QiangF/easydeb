@@ -63,7 +63,7 @@ declare -r MAKEDEB_DISTRO_CODENAME="$EASYDEB_DISTRO_CODENAME"
 
 LIBRARY="${LIBRARY:-"{FILESYSTEM_PREFIX}/usr/share/easydeb"}"
 EASYDEB_CONF="${EASYDEB_CONF:-"{FILESYSTEM_PREFIX}/etc/easydeb.conf"}"
-EXTENSIONS_DIR='{FILESYSTEM_PREFIX}/usr/lib/easydeb'
+EXTENSIONS_DIR="${EXTENSIONS_DIR:-"{FILESYSTEM_PREFIX}/usr/lib/easydeb"}"
 
 # We use backslashes instead of quotes so the Makefile doesn't overwrite the values here. Otherwise these 'if' statements would still be evaluated as true, as '{FILESYSTEM_PREFIX}' would be changed in the Makefile.
 if [[ "${LIBRARY}" == \{FILESYSTEM_PREFIX\}/usr/share/easydeb ]]; then
@@ -75,7 +75,7 @@ if [[ "${EASYDEB_CONF}" == \{FILESYSTEM_PREFIX\}/etc/easydeb.conf ]]; then
 fi
 
 if [[ "${EXTENSIONS_DIR}" == \{FILESYSTEM_PREFIX\}/usr/lib/easydeb ]]; then
-	EXTENSIONS_DIR="${PWD}/extensions"
+	EXTENSIONS_DIR='./extensions'
 fi
 
 # Options
