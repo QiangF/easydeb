@@ -31,6 +31,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - refresh hidden options
 - refresh building
 - refactor building
+- no prelint with --print-srcinfo --print-control
 
 ### Fixed
 - fixed EASYDEB_DISTRO_CODENAME

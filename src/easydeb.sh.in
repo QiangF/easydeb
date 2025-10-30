@@ -1012,9 +1012,9 @@ while true; do
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
 		--no-color)              NOCOLOR=1 ;;
-		--print-control)         BUILDPKG=0 PRINTCONTROL=1 IGNOREARCH=1 ;;
+		--print-control)         PRELINT=0 BUILDPKG=0 PRINTCONTROL=1 IGNOREARCH=1 ;;
 		--print-function-dir)    echo "${LIBRARY}"; exit 0 ;;
-		--print-srcinfo)         BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
+		--print-srcinfo)         PRELINT=0 BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
 		--skip-pgp-check)        SKIPPGPCHECK=1 ;;
 		--)                      shift; break ;;
 
