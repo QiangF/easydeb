@@ -5,7 +5,7 @@
 :mansource: EASYDEB $${EASYDEB_VERSION}
 
 == NAME
-DEBBUILD - file format used by easydeb(8)
+DEBBUILD - file format used by easydeb(8). Name PKGBUILD also recognized as a fallback.
 
 == DESCRIPTION
 DEBBUILD files are simple Bash scripts that tell *easydeb*(8) how to build a package.

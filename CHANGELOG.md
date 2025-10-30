@@ -11,6 +11,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - mass renaming
 - full git clone
 - -r remove only added packages
+- Fallback to PKGBUILD
 
 ### Fixed
 - Fixed bug, only check build and check dependencies, not dependencies

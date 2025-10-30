@@ -1135,9 +1135,15 @@ done
 
 BUILDFILE=${BUILDFILE:-$BUILDSCRIPT}
 if [[ ! -f $BUILDFILE ]]; then
+	# Try PKGBUILD as a fallback if DEBBUILD is missing and no file was specified
+	if [[ "$BUILDFILE" = "DEBBUILD" && -f PKGBUILD ]]; then
+		BUILDFILE="PKGBUILD"
+	fi
+fi
+
+if [[ ! -f $BUILDFILE ]]; then
 	error "$(gettext "%s does not exist.")" "$BUILDFILE"
 	exit $E_DEBBUILD_ERROR
-
 else
 	if [[ $(<"$BUILDFILE") = *$'\r'* ]]; then
 		error "$(gettext "%s contains %s characters and cannot be sourced.")" "$BUILDFILE" "CRLF"
