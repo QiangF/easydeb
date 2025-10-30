@@ -118,18 +118,12 @@ for i in sys.argv[1:]:
             if provided_pkg_object.current_state != apt_pkg.CURSTATE_INSTALLED:
                 continue
 
-            # If this dep specified a version restrictor, but this provided package didn't,
-            # it also can't satisfy this dependency.
-            if pkgver_restrictor != "" and provided_pkgver_restrictor is None:
-                continue
-
-            # If no restrictor was specified on both ends, it'll satisfy the dep.
-            if ("", None) == (pkgver_restrictor, provided_pkgver_restrictor):
+            # If there was no version restrictor, it satisfied the dependency.
+            if pkgver_restrictor == "":
                 good_dep = True
                 break
 
-            # Else if the provided package's version satisfies the requirements of the version
-            # restrictor, it'll satisfy the dep.
+            # Otherwise, compare the versions see if it passes.
             ver_result = version_compare(provided_pkg_object.current_ver.ver_str, pkgver_restrictor)
 
             if ver_comparator(ver_result, 0):
