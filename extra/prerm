@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+# rm python bytecode
+rm -rf "/usr/share/easydeb/dependencies/__pycache__"
+
+# rm link firejail profile
+[ ! -L /etc/firejail/easydeb.profile ] || rm /etc/firejail/easydeb.profile

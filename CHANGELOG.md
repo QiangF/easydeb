@@ -19,6 +19,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - python bytecode management extension
 - pre-deb extension hook
 - rm-local extension, remove local from path
+- firejail profile
 
 ### Removed
 - removed DEBBUILD

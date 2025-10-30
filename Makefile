@@ -36,6 +36,8 @@ package:
 	install -Dm755 src/easydeb-template '$(DESTDIR)/usr/bin/easydeb-template'
 	# bash completions
 	install -Dm644 completions/easydeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/easydeb'
+	# firejail profile
+	install -Dm644 extra/easydeb.profile '$(DESTDIR)/usr/share/easydeb/easydeb.profile'
 	# doc
 	install -Dm644 'README.md' "$(DESTDIR)/usr/share/doc/easydeb/readme"
 	install -Dm644 'CHANGELOG.md' "$(DESTDIR)/usr/share/doc/easydeb/changelog"
