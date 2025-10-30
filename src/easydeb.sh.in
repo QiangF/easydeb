@@ -575,8 +575,7 @@ create_package() {
 	write_control_info > "${pkgdir}/DEBIAN/control"
 
 	if in_array backup "${env_keys[@]}"; then
-		printf '%s\n' "${backup[@]}" > "${pkgdir}/
-DEBIAN/conffiles"
+		printf '%s\n' "${backup[@]}" > "${pkgdir}/DEBIAN/conffiles"
 	fi
 
 	# Maintainer scripts.
