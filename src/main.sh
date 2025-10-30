@@ -484,6 +484,7 @@ write_control_info() {
         write_control_pair "Recommends" "${recommends[@]}"
         write_control_pair "Suggests" "${suggests[@]}"
         write_control_pair "Breaks" "${breaks[@]}"
+        write_control_pair "Enhances" "${enhances[@]}"
 	write_control_pair "Conflicts" "${conflicts[@]}"
         write_control_pair "License" "${license[@]}"
 	write_extra_control_fields
