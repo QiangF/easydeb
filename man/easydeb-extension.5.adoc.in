@@ -11,7 +11,7 @@ easydeb-extension - extension format for DEBBUILD(5) files
 easydeb extensions, as the name implies, extend the functionality of easydeb. Currently, extensions can do the following:
 
 `-` Provide extra helper functions for use in *build()* and *package()*.
-`-` Provide hooks to run after certain functions are completed (currently, this is limited to after *package()* is ran).
+`-` Provide hooks to run after certain functions are completed (currently, this is limited to after *package()* is ran and before building of the deb).
 
 == FILES
 Users declare what extensions they'd like to use with the *extensions* variable in a DEBBUILD. Consider the following:
@@ -25,9 +25,9 @@ All easydeb extensions are stored in a central location on the system, that bein
 
 `NOTE:` easydeb extension names must consist of only alphanumerical characters and hyphens.
 
-Each extension should have a script titled *main.sh* in its directory (i.e. */usr/lib/easydeb/strip/init.sh*), inside of which there must be a function defined titled *main*. easydeb converts this function to be called *easydeb-{extension_name}* (where *{extension_name}* is the name of the extension, i.e. *easydeb-strip*), and the result is the public command, if any, that users can use to call the function inside of their DEBBUILDs. It is also used as the entrypoint for any hooks.
+Each extension should have a script titled *main.sh* in its directory (i.e. */usr/lib/easydeb/strip/main.sh*), inside of which there must be a function defined titled *main*. easydeb converts this function to be called *easydeb-{extension_name}* (where *{extension_name}* is the name of the extension, i.e. *easydeb-strip*), and the result is the public command, if any, that users can use to call the function inside of their DEBBUILDs. It is also used as the entrypoint for any hooks.
 
-To capture the post-packaging build hook described at the top of this page, add the *post_package=1* variable to the top of the init script, above any defined functions. The extension can then tell that easydeb itself called it as a post-packaging hook via the presence of the *EASYDEB_POST_PACKAGING* variable, which will be set to the value of *1*. The extension can also use this to only run itself when ran as a hook, by erroring out when the function is called without it being set.
+To capture the post-packaging build hooks described at the top of this page, add the *post_package=1* or *pre_deb=1* variables to the top of the main script, above any defined functions. The extension can then tell that easydeb itself called it as a post-packaging hook via the presence of the *EASYDEB_POST_PACKAGING* variable, which will be set to the value of *1*. The extension can also use this to only run itself when ran as a hook, by erroring out when the function is called without it being set.
 
 == ENVIRONMENT
 easydeb will expose an extension's *main* function with some extra environment variables:

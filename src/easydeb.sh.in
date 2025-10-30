@@ -504,8 +504,8 @@ create_package() {
 	cd_safe "$pkgdir"
 	(( NOARCHIVE )) || msg "$(gettext "Creating package \"%s\"...")" "$pkgname"
 
-	# Run any requested extensions.
-	# post_package extensions are to be run from '${pkgdir}'.
+	# Run any requested post_package extensions.
+	# extensions are to be run from '${pkgdir}'.
 	local extension
 
 	if [[ "${#post_package_extensions[@]}" -gt 0 ]]; then
@@ -545,6 +545,16 @@ create_package() {
 
 		chmod 755 "${pkgdir}/DEBIAN/${file}"
 	done
+
+        # Run any requested pre_deb extensions.
+        # extensions are to be run from '${pkgdir}'.
+        if [[ "${#pre_deb_extensions[@]}" -gt 0 ]]; then
+                msg2 "$(gettext "Running pre-deb hooks...")"
+
+                for extension in "${pre_deb_extensions[@]}"; do
+                        EASYDEB_PRE_DEB=true "${extension}"
+                done
+        fi
 
 	(( NOARCHIVE )) && return 0
 

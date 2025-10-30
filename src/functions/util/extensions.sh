@@ -5,9 +5,11 @@ load_extensions() {
     local extension
     local extname
     local post_package
+    local pre_deb
     local msg_extname
     local defined_functions=()
     post_package_extensions=()
+    pre_deb_extensions=()
 
     if [[ "${#extensions[@]}" == 0 ]]; then
         return
@@ -49,6 +51,7 @@ load_extensions() {
             fi
 
             echo "${post_package:+post_package=1}"
+            echo "${pre_deb:+pre_deb=1}"
             type main | sed -e 1d -e "2s|^main|${extname}|"
 
             local func
@@ -88,9 +91,15 @@ load_extensions() {
             post_package_extensions+=("${extname}")
             unset post_package
         fi
+        
+        if [[ "${pre_deb:+x}" == 'x' ]]; then
+            pre_deb_extensions+=("${extname}")
+            unset pre_deb
+        fi
     done
 
     declare -r post_package_extensions
+    declare -r pre_deb_extensions
 }
 
 # vim: set sw=4 expandtab:

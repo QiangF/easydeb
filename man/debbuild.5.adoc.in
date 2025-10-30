@@ -183,6 +183,15 @@ A string that specifies the path to a script to execute after a package is remov
 A list of extensions to be called during execution. This defaults to *extensions=('strip' 'zipman')* if not set. See *easydeb-extension*(5) for information on the directory structure and file formats for extensions.
 +
 Note that easydeb reserves all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your DEBBUILD may result in naming conflicts with extensions, and is undefined behavior.
++
+*strip (post-package)*::
+strips executables.
++
+*zipman (post-package)*::
+gzips man pages.
++
+*python-bytecode(pre-deb)*::
+Manages python bytecode. It installs scripts to generate the bytecode on intall.
 
 *OPTIONS (deprecated, nofunction, array)*::
 WARNING: The `OPTIONS` array is deprecated and mostly broken. It is strongly recommended to use `extensions` instead. The `OPTIONS` array may be removed in a future version of easydeb.
