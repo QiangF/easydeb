@@ -53,6 +53,9 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *--lint*::
   Lint the DEBBUILD for conformity requirements. This checks that things like variables are declared when needed, and contain valid values.
 
+*--no-prelint*::
+  Don't check the DEBBUILD for conformity before building.
+
 *--no-build*::
   Skip running of the 'build()' function in the DEBBUILD.
 

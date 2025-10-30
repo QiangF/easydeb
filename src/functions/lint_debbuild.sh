@@ -37,10 +37,12 @@ readonly -a lint_debbuild_functions
 
 lint_debbuild() {
 	local ret=0
-
+	msg "$(gettext "Checking %s")" "DEBBUILD"
+	echo -n "."
 	for func in ${lint_debbuild_functions[@]}; do
 		$func || ret=1
+		echo -n "."
 	done
-
+	echo "."
 	return $ret
 }

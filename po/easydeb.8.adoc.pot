@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-08-13 17:52+0200\n"
+"POT-Creation-Date: 2025-08-14 01:03+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,7 @@ msgid "DESCRIPTION"
 msgstr ""
 
 #. type: Title ==
-#: man/debbuild.5.adoc:345 man/easydeb.8.adoc:137
+#: man/debbuild.5.adoc:345 man/easydeb.8.adoc:140
 #: man/easydeb-extension.5.adoc:45
 #, no-wrap
 msgid "SEE ALSO"
@@ -218,119 +218,130 @@ msgstr ""
 #. type: Labeled list
 #: man/easydeb.8.adoc:56
 #, no-wrap
-msgid "*--no-build*"
+msgid "*--no-prelint*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:58
-msgid "Skip running of the 'build()' function in the DEBBUILD."
+msgid "Don't check the DEBBUILD for conformity before building."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:59
 #, no-wrap
-msgid "*--no-check*"
+msgid "*--no-build*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:61
-msgid "Skip running of the 'check()' function in the DEBBUILD."
+msgid "Skip running of the 'build()' function in the DEBBUILD."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:62
 #, no-wrap
-msgid "*--no-color*"
+msgid "*--no-check*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:64
+msgid "Skip running of the 'check()' function in the DEBBUILD."
+msgstr ""
+
+#. type: Labeled list
+#: man/easydeb.8.adoc:65
+#, no-wrap
+msgid "*--no-color*"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb.8.adoc:67
 msgid ""
 "Disable colored output from easydeb. Programs called in the DEBBUILD may "
 "still display color though."
 msgstr ""
 
 #. type: Labeled list
-#: man/easydeb.8.adoc:65
+#: man/easydeb.8.adoc:68
 #, no-wrap
 msgid "*--print-control*"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:67
-msgid "Prints a generated control file and exits."
-msgstr ""
-
-#. type: Labeled list
-#: man/easydeb.8.adoc:68
-#, no-wrap
-msgid "*--print-srcinfo*"
-msgstr ""
-
-#. type: Plain text
 #: man/easydeb.8.adoc:70
-msgid "Prints a generated SRCINFO file and exits."
+msgid "Prints a generated control file and exits."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:71
 #, no-wrap
-msgid "*--skip-pgp-check*"
+msgid "*--print-srcinfo*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:73
-msgid ""
-"Skips verification of downloaded sources against specified PGP signatures."
+msgid "Prints a generated SRCINFO file and exits."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:74
 #, no-wrap
-msgid "*--as-deps*"
+msgid "*--skip-pgp-check*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:76
+msgid ""
+"Skips verification of downloaded sources against specified PGP signatures."
+msgstr ""
+
+#. type: Labeled list
+#: man/easydeb.8.adoc:77
+#, no-wrap
+msgid "*--as-deps*"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb.8.adoc:79
 msgid ""
 "Marks packages installed via the *-i*/*--install* option as automatically "
 "installed."
 msgstr ""
 
 #. type: Labeled list
-#: man/easydeb.8.adoc:77
+#: man/easydeb.8.adoc:80
 #, no-wrap
 msgid "*--allow-downgrades*"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:79
+#: man/easydeb.8.adoc:82
 msgid ""
 "Passes the *--allow-downgrades* option to *apt-get*(8) when installing build "
 "dependencies and built packages."
 msgstr ""
 
 #. type: Labeled list
-#: man/easydeb.8.adoc:80
+#: man/easydeb.8.adoc:83
 #, no-wrap
 msgid "*--no-confirm*"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:82
+#: man/easydeb.8.adoc:85
 msgid ""
 "Don't prompt before installing build dependencies or built packages. This "
 "passes the *-y* flag to *apt-get*(8) calls."
 msgstr ""
 
 #. type: Labeled list
-#: man/easydeb.8.adoc:83
+#: man/easydeb.8.adoc:86
 #, no-wrap
 msgid "*--pass-env*"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:85
+#: man/easydeb.8.adoc:88
 msgid ""
 "Passes the current user's environment variables to *sudo*(8) calls. This is "
 "needed for things like dependency installation when you want to pass the "
@@ -338,113 +349,113 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: man/easydeb.8.adoc:86
+#: man/easydeb.8.adoc:89
 #, no-wrap
 msgid "*--msg*"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:88
-msgid "Print a message styled in the format of running *msg* from a DEBBUILD."
-msgstr ""
-
-#. type: Labeled list
-#: man/easydeb.8.adoc:89
-#, no-wrap
-msgid "*--msg2*"
-msgstr ""
-
-#. type: Plain text
 #: man/easydeb.8.adoc:91
-msgid "Print a message styled in the format of running *msg2* from a DEBBUILD."
+msgid "Print a message styled in the format of running *msg* from a DEBBUILD."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:92
 #, no-wrap
-msgid "*--warning*"
+msgid "*--msg2*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:94
-msgid ""
-"Print a message styled in the format of running *warning* from a DEBBUILD."
+msgid "Print a message styled in the format of running *msg2* from a DEBBUILD."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:95
 #, no-wrap
-msgid "*--warning2*"
+msgid "*--warning*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:97
 msgid ""
-"Print a message styled in the format of running *warning2* from a DEBBUILD."
+"Print a message styled in the format of running *warning* from a DEBBUILD."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:98
 #, no-wrap
-msgid "*--error*"
+msgid "*--warning2*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:100
 msgid ""
-"Print a message styled in the format of running *error* from a DEBBUILD."
+"Print a message styled in the format of running *warning2* from a DEBBUILD."
 msgstr ""
 
 #. type: Labeled list
 #: man/easydeb.8.adoc:101
 #, no-wrap
-msgid "*--error2*"
+msgid "*--error*"
 msgstr ""
 
 #. type: Plain text
 #: man/easydeb.8.adoc:103
 msgid ""
+"Print a message styled in the format of running *error* from a DEBBUILD."
+msgstr ""
+
+#. type: Labeled list
+#: man/easydeb.8.adoc:104
+#, no-wrap
+msgid "*--error2*"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb.8.adoc:106
+msgid ""
 "Print a message styled in the format of running *error2* from a DEBBUILD."
 msgstr ""
 
 #. type: Title ==
-#: man/easydeb.8.adoc:104
+#: man/easydeb.8.adoc:107
 #, no-wrap
 msgid "CONFIGURATION FILE"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:106
+#: man/easydeb.8.adoc:109
 #, no-wrap
 msgid "*easydeb* reads configuration options from the following locations in order of precedence:\n"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:108
+#: man/easydeb.8.adoc:111
 #, no-wrap
 msgid "*$EASYDEB_CONF* (if the environment variable is set)\n"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:109
+#: man/easydeb.8.adoc:112
 #, no-wrap
 msgid "*~/.config/easydeb/easydeb.conf* (or *$XDG_CONFIG_HOME/easydeb/easydeb.conf* if *$XDG_CONFIG_HOME* is set)\n"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:110
+#: man/easydeb.8.adoc:113
 #, no-wrap
 msgid "*/etc/easydeb.conf*\n"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:112
+#: man/easydeb.8.adoc:115
 #, no-wrap
 msgid "*Note*: This configuration system is mostly left overs from pkgbuild and most aren't functional.\n"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:115
+#: man/easydeb.8.adoc:118
 #, no-wrap
 msgid ""
 "*APT_AUTH* (array):\n"
@@ -452,7 +463,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:118
+#: man/easydeb.8.adoc:121
 #, no-wrap
 msgid ""
 "*APT_AUTH_ENV* (array):\n"
@@ -460,12 +471,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:120
+#: man/easydeb.8.adoc:123
 msgid "Example:"
 msgstr ""
 
 #. type: delimited block -
-#: man/easydeb.8.adoc:124
+#: man/easydeb.8.adoc:127
 #, no-wrap
 msgid ""
 "# Working configuration options\n"
@@ -474,46 +485,46 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: man/easydeb.8.adoc:126
+#: man/easydeb.8.adoc:129
 #, no-wrap
 msgid "EXIT STATUS"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:128
+#: man/easydeb.8.adoc:131
 #, no-wrap
 msgid "*easydeb* exits with an exit code of 0 on success, and 1 in all other events.\n"
 msgstr ""
 
 #. type: Title ==
-#: man/easydeb.8.adoc:129
+#: man/easydeb.8.adoc:132
 #, no-wrap
 msgid "AUTHORS"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:132
+#: man/easydeb.8.adoc:135
 msgid ""
 "easydeb mainly derived from easydeb with main author Hunter Wittenborn "
 "<\\hunter@hunterwittenborn.com>"
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:134
+#: man/easydeb.8.adoc:137
 msgid ""
 "Thank you to the Pacman Development Team for their work in *easydeb*, "
 "without which *easydeb* wouldn't even be possible."
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:136
+#: man/easydeb.8.adoc:139
 msgid ""
 "A full list of contributors can be found by running *git shortlog -esn* in "
 "easydeb's Git repository (linked under *BUGS*)."
 msgstr ""
 
 #. type: Plain text
-#: man/easydeb.8.adoc:138
+#: man/easydeb.8.adoc:141
 #, no-wrap
 msgid "*DEBBUILD*(5), *dpkg*(1), *APT*(8)\n"
 msgstr ""

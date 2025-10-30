@@ -54,7 +54,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] 'pkgname' contains capital letters" ]]
+    [[ "${output}" == *"[!] 'pkgname' contains capital letters"* ]]
 }
 
 @test "incorrect pkgname - disallowed character" {
@@ -68,5 +68,5 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] pkgname contains invalid characters: '#'" ]]
+    [[ "${output}" == *"[!] pkgname contains invalid characters: '#'"* ]]
 }

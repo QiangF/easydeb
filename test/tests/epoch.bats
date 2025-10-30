@@ -36,7 +36,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == '[!] epoch must be an integer, not -50.' ]]
+    [[ "${output}" == *'[!] epoch must be an integer, not -50.'* ]]
 }
 
 @test "incorrect epoch - decimal" {
@@ -50,7 +50,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == '[!] epoch must be an integer, not 20.1.' ]]
+    [[ "${output}" == *'[!] epoch must be an integer, not 20.1.'* ]]
 }
 
 @test "incorrect epoch - letter" {

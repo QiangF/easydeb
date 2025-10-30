@@ -21,7 +21,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] pkgver doesn't start with a digit." ]]
+    [[ "${output}" == *"[!] pkgver doesn't start with a digit."* ]]
 }
 
 @test "incorrect pkgver - invalid character" {
@@ -34,5 +34,5 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == '12' ]]
-    [[ "${output}" == "[!] pkgver contains invalid characters." ]]
+    [[ "${output}" == *"[!] pkgver contains invalid characters."* ]]
 }

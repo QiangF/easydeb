@@ -59,7 +59,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] 'pkgbase' contains capital letters" ]]
+    [[ "${output}" == *"[!] 'pkgbase' contains capital letters"* ]]
 }
 
 @test "incorrect pkgbase - invalid character" {
@@ -73,7 +73,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] pkgbase contains invalid characters: '#'" ]]
+    [[ "${output}" == *"[!] pkgbase contains invalid characters: '#'"* ]]
 }
     
 @test "incorrect pkgbase - array" {
@@ -87,5 +87,5 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == '[!] pkgbase should not be an array' ]]
+    [[ "${output}" == *'[!] pkgbase should not be an array'* ]]
 }

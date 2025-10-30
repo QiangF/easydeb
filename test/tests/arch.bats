@@ -21,7 +21,7 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] Can not use 'any' architecture with other architectures" ]]
+    [[ "${output}" == *"[!] Can not use 'any' architecture with other architectures"* ]]
 }
 
 @test "incorrect arch - unknown architecture" {
@@ -34,5 +34,5 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] testpkg is not available for the 'amd64' architecture." ]]
+    [[ "${output}" == *"[!] testpkg is not available for the 'amd64' architecture."* ]]
 }

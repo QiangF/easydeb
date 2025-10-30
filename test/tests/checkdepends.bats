@@ -36,5 +36,5 @@ load ../util/util
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
-    [[ "${output}" == "[!] Dependency 'z!bats' under 'checkdepends' contains an invalid prefix: 'z'" ]]
+    [[ "${output}" == *"[!] Dependency 'z!bats' under 'checkdepends' contains an invalid prefix: 'z'"* ]]
 }

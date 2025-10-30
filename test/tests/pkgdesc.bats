@@ -20,7 +20,7 @@ load ../util/util
     debbuild array arch all
     debbuild clean
     run easydeb --lint
-    [[ "${output}" == "[!] pkgdesc must contain characters other than spaces." ]]
+    [[ "${output}" == *"[!] pkgdesc must contain characters other than spaces."* ]]
 }
 
 @test "incorrect pkgdesc - empty pkgdesc" {
@@ -32,7 +32,7 @@ load ../util/util
     debbuild array arch all
     debbuild clean
     run easydeb --lint
-    [[ "${output}" == "[!] pkgdesc cannot be empty." ]]
+    [[ "${output}" == *"[!] pkgdesc cannot be empty."* ]]
 }
 
 @test "incorrect pkgdesc - no pkgdesc" {
@@ -43,5 +43,5 @@ load ../util/util
     debbuild array arch all
     debbuild clean
     run easydeb --lint
-    [[ "${output}" == "[!] pkgdesc must be set." ]]
+    [[ "${output}" == *"[!] pkgdesc must be set."* ]]
 }

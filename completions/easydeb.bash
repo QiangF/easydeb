@@ -23,6 +23,7 @@ _easydeb() {
         '--ignore-arch'
         '--install'
         '--lint'
+        '--no-prelint'
         '--no-build'
         '--no-check'
         '--no-color'

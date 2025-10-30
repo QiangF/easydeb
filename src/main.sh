@@ -107,6 +107,7 @@ NODEPS=0
 NOEXTRACT=0
 PKGFUNC=0
 PKGVERFUNC=0
+PRELINT=1
 PREPAREFUNC=0
 PRINTCONTROL=0
 PRINTSRCINFO=0
@@ -892,6 +893,7 @@ usage() {
 	printf -- "$(gettext "  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build")\n"
 	printf -- "$(gettext "  -s, --sync-deps       Install missing dependencies")\n"
 	printf -- "$(gettext "  --lint                Link the DEBBUILD for conformity requirements")\n"
+        printf -- "$(gettext "  --no-prelint          Don't check the DEBBUILD for conformity before building")\n"
 	printf -- "$(gettext "  --no-build            Skip running of the 'build()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-check            Skip running of the 'check()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-color            Disable colored output")\n"
@@ -958,7 +960,8 @@ OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'printsrcinfo'
 	  'skip-pgp-check' 'as-deps' 'no-confirm' 'no-build' 'no-check'
-	  'in-fakeroot' 'lint' 'mpr-check' 'dur-check' 'pass-env' 'allow-downgrades'
+	  'in-fakeroot' 'lint' 'no-prelint' 'mpr-check' 'dur-check' 'pass-env'
+	  'allow-downgrades'
 	  'msg:' 'msg2:' 'warning:' 'warning2:' 'error:' 'error2:' 'print-function-dir'
 	  'no-color'
 	  # Sorry not sorry.
@@ -987,6 +990,7 @@ while true; do
 		-s|--sync-deps)          SYNCDEPS=1 ;;
 		--lint)                  LINTDEBBUILD=1 ;;
 		--mpr-check|--dur-check) mpr_check; exit $E_OK ;;
+                --no-prelint)            PRELINT=0 ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
 		--no-color)              NO_COLOR=1 ;;
@@ -1176,8 +1180,16 @@ read_env
 # We don't set to 'pkgbase' yet so that we don't lint that variable when the user didn't set it.
 _pkgbase="${pkgbase:-${pkgname[0]}}"
 
-# check the DEBBUILD for some basic requirements
-lint_debbuild || exit $E_DEBBUILD_ERROR
+if [ "${INFAKEROOT}" == 1 ]; then
+	get_maintainers || exit $E_DEBBUILD_ERROR
+else
+	if [ "${PRELINT}" == 1 ]; then
+	# check the DEBBUILD for some basic requirements
+	lint_debbuild || exit $E_DEBBUILD_ERROR
+	else
+	get_maintainers || exit $E_DEBBUILD_ERROR
+	fi
+fi
 
 # Now we can set 'pkgbase'.
 pkgbase="${_pkgbase}"

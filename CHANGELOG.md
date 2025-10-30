@@ -12,9 +12,11 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - enhances control field
 - messages translation placeholder
 - man translation placeholder
+- `--no-prelint` no lint before building, other minor lint usability improvements
 
 ### Removed
 - removed DEBBUILD
+- no lint checks in fakeroot (bad idea?)
 
 ### Changed
 - tests on repo, not installed easydeb
