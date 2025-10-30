@@ -391,7 +391,7 @@ write_kv_pair() {
 }
 
 write_pkginfo() {
-	local size=$(dirsize)
+	local size=$(get_dirsize)
 
 	merge_arch_attrs
 
@@ -475,7 +475,7 @@ write_control_info() {
 
 	write_control_pair "Package" "${pkgname}"
 	write_control_pair "Version" "${fullver}"
-        write_control_pair "Installed-Size" "$(dirsize)"
+        write_control_pair "Installed-Size" "${dirsize}"
         write_control_pair "Maintainer" "${maintainer}"
         write_control_pair "Architecture" "${pkgarch}"
         write_control_pair "Replaces" "${replaces[@]}"
@@ -517,7 +517,8 @@ create_package() {
 	fi
 
 	# Generate package metadata.
-	pkgarch=$(get_pkg_arch)
+	pkgarch="$(get_pkg_arch)"
+	dirsize="$(get_dirsize)"
 	msg2 "$(gettext "Setting up package metadata...")"
 	mkdir "${pkgdir}/DEBIAN/"
 	echo "2.0" > "${pkgdir}/debian-binary"
@@ -1320,7 +1321,7 @@ if (( PRINTCONTROL )); then
 	output=""
 
 	for pkg in "${pkgname[@]}"; do
-		output+="$(pkgname="${pkg}" write_control_info)"
+		output+="$(dirsize="0" pkgname="${pkg}" write_control_info)"
 		output+=$'\n\n'
 	done
 

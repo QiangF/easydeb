@@ -29,6 +29,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - fix version in man
 - fix srcinfo missing fields
 - updated bash completions
+- 0 installed size for print-control
 
 ## 0.0.1 - 2025-08-05
 ### Added

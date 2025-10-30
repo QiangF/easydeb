@@ -24,7 +24,7 @@ LIBEASYDEB_UTIL_DIRSIZE_SH=1
 
 # find the total filesize of all files in the current directory while only
 # counting multiply hardlinked files once
-dirsize() {
+get_dirsize() {
 	local file inode
 	declare -A files
 
