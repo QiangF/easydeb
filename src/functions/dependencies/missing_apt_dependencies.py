@@ -1,6 +1,24 @@
 #!/usr/bin/env python3
 import apt_pkg
+import gettext
+import os
 import sys
+
+# Set up gettext
+try:
+    t = gettext.translation('easydeb', fallback=True)
+    _ = t.gettext
+except Exception as e:
+    _ = gettext.gettext  # Fallback to default gettext if translation fails
+
+def error_exit(message):
+    # Check if stderr is a terminal and supports color
+    if hasattr(sys.stderr, 'isatty') and sys.stderr.isatty():
+        error_prefix = '\033[91m[!]\033[0m '  # Red [!] with color reset
+    else:
+        error_prefix = '[!] '  # Fallback without color
+    print(error_prefix + message, file=sys.stderr)
+    sys.exit(1)
 
 from apt_pkg import CURSTATE_INSTALLED, version_compare
 from operator import lt, le, eq, ge, gt
@@ -9,8 +27,11 @@ from operator import lt, le, eq, ge, gt
 relation_operators = {"<": lt, "<=": le, "=": eq, ">=": ge, ">": gt}
 
 # Set up APT cache.
-apt_pkg.init()
-cache = apt_pkg.Cache(None)
+try:
+    apt_pkg.init()
+    cache = apt_pkg.Cache(None)
+except Exception as e:
+    error_exit(_("Failed to initialize APT cache: {}").format(str(e)))
 
 # bad_dep keeps track of if any dependency in sys.argv is unable
 # to be satisfied. good_dep (seen later in this script) checks
@@ -22,7 +43,10 @@ for i in sys.argv[1:]:
     # so we can safely only get the first item in the returned list.
     # See https://apt-team.pages.debian.net/python-apt/library/apt_pkg.html#apt_pkg.parse_depends
     # for how this is layed out.
-    deps = apt_pkg.parse_depends(i)[0]
+    try:
+        deps = apt_pkg.parse_depends(i)[0]
+    except Exception as e:
+        error_exit(_("Failed to parse dependencies for '{}': {}").format(i, str(e)))
     
     # See if one of the provided deps were found.
     good_dep = False

@@ -1409,15 +1409,19 @@ else
 	# packages before running 'apt-mark auto'.
 	if (( NOCHECK == 0 )); then
 		# Check both makedepends and checkdepends when --no-check is not used
-		if ! mapfile -t missing_build_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}"); then
+		if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
+		else
+			mapfile -t missing_dependencies <<< "$tmpdepends"
 		fi
 	else
 		# Check only makedepends when --no-check is used
-		if ! mapfile -t missing_build_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}"); then
+		if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
+		else
+			mapfile -t missing_dependencies <<< "$tmpdepends"
 		fi
 	fi
 	

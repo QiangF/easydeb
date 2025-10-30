@@ -1,3 +1,4 @@
+# FIXME dead code
 check_missing_dependencies() {
     declare -g missing_dependencies=() \
                missing_build_dependencies=() \
@@ -5,12 +6,17 @@ check_missing_dependencies() {
                missing_build_dependencies_no_relations=()
 
     # Get list of missing dependencies.
-    if ! mapfile -t missing_dependencies < <("${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}"); then
-        error "There was an error checking build dependencies."
-        exit 1
-    elif ! mapfile -t missing_build_dependencies < <("${LIBRARY}/dependencies/missing_apt_dependencies.py"  "${makedepends[@]}" "${checkdepends[@]}"); then
-        error "There was an error checking build dependencies."
-        exit 1
+    if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}")" ; then
+        error "$(gettext "Failed to check missing build dependencies.")"
+        exit "${E_INSTALL_DEPS_FAILED}"
+    else
+        mapfile -t missing_dependencies <<< "$tmpdepends"
+    fi
+    if ! tmpdepends="$(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
+        error "$(gettext "Failed to check missing build dependencies.")"
+        exit "${E_INSTALL_DEPS_FAILED}"
+    else
+        mapfile -t missing_dependencies <<< "$tmpdepends"
     fi
 
     # Create dependency arrays without relationships attached (for when removing

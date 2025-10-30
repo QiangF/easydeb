@@ -1,0 +1,979 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: easydeb git\n"
+"Report-Msgid-Bugs-To: https://github.com/easydeb/issues\n"
+"POT-Creation-Date: 2025-08-15 17:38+0200\n"
+"PO-Revision-Date: 2025-08-12 12:10+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ge\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/easydeb-template:182
+#, perl-format
+msgid "                        (default: %s)\n"
+msgstr ""
+
+#: src/easydeb-template:180
+msgid ""
+"                        (default: use version specified in the template "
+"markers)\n"
+msgstr ""
+
+#: src/main.sh:907
+msgid "  --allow-downgrades    Allow packages to be downgraded"
+msgstr "-Abschlüsse ermöglichen es, Pakete herunterzubauen"
+
+#: src/main.sh:906
+msgid "  --as-deps             Mark built packages as automatically installed"
+msgstr "-AS-Deps markieren erstellte Pakete wie automatisch installiert"
+
+#: src/main.sh:918
+msgid "  --error               Print an error message to stderr"
+msgstr "–Error drucken Sie eine Fehlermeldung an stderr drucken"
+
+#: src/main.sh:919
+msgid "  --error2              Print an error2 message to stderr"
+msgstr "-ERROR2 Drucken Sie eine Fehler2-Nachricht an STDERR"
+
+#: src/easydeb-template:183
+#, fuzzy
+msgid "  --help, -h            This help message\n"
+msgstr "-h, -HELP Zeigen Sie dieses Hilfemenü an und beenden Sie"
+
+#: src/easydeb-template:177
+#, perl-format
+msgid "  --input, -p <file>    Build script to read (default: %s)\n"
+msgstr ""
+
+#: src/main.sh:896
+msgid "  --lint                Link the DEBBUILD for conformity requirements"
+msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
+
+#: src/main.sh:914
+msgid "  --msg                 Print a msg message to stdout"
+msgstr "-MSG Drucken Sie eine MSG-Nachricht auf stdout"
+
+#: src/main.sh:915
+msgid "  --msg2                Print a msg2 message to stdout"
+msgstr "-MSG2 Drucken Sie eine MSG2-Nachricht auf stdout"
+
+#: src/easydeb-template:179
+msgid "  --newest, -n          update templates to newest version\n"
+msgstr ""
+
+#: src/main.sh:898
+msgid ""
+"  --no-build            Skip running of the 'build()' function in the "
+"DEBBUILD"
+msgstr "-No-Build Skip Running Running der 'Build ()' im Debbuild"
+
+#: src/main.sh:899
+msgid ""
+"  --no-check            Skip running of the 'check()' function in the "
+"DEBBUILD"
+msgstr ""
+"-No-Check-Überspringen Sie das Ausführen der Funktion 'check ()' im Debbuild"
+
+#: src/main.sh:900
+msgid "  --no-color            Disable colored output"
+msgstr "-No-Color Deaktivieren Sie die farbige Ausgabe"
+
+#: src/main.sh:908
+msgid "  --no-confirm          Don't ask before installing packages"
+msgstr "-No-Confirm-Fragen Sie nicht vor der Installation von Paketen fragen"
+
+#: src/main.sh:897
+#, fuzzy
+msgid ""
+"  --no-prelint          Don't check the DEBBUILD for conformity before "
+"building"
+msgstr "-Lint Link Link Das Debbuild für Konformitätsanforderungen"
+
+#: src/easydeb-template:178
+msgid "  --output, -o <file>   file to output to (default: input file)\n"
+msgstr ""
+
+#: src/main.sh:911
+msgid "  --pass-env            Pass the current user's environment variables"
+msgstr "-Pass-Env übergeben Sie die Umgebungsvariablen des aktuellen Benutzers"
+
+#: src/main.sh:901
+msgid "  --print-control       Print a generated control file and exit"
+msgstr "-Druck-Kontroll-Drucken Sie eine generierte Steuerdatei und beenden"
+
+#: src/main.sh:902
+msgid "  --print-srcinfo       Print a generated .SRCINFO file and exit"
+msgstr ""
+"-Print-srcinfo drucken Sie eine generierte .srcinfo-Datei und beenden Sie"
+
+#: src/main.sh:903
+msgid ""
+"  --skip-pgp-check      Do not verify source files against PGP signatures"
+msgstr "-SKIP-PGP-Check überprüfen keine Quelldateien mit PGP-Signaturen"
+
+#: src/easydeb-template:181
+msgid "  --template-dir <dir>  directory to search for templates\n"
+msgstr ""
+
+#: src/easydeb-template:184
+#, fuzzy
+msgid "  --version             Version information\n"
+msgstr "-V, --version Versionsinformationen und Beenden"
+
+#: src/main.sh:916
+msgid "  --warning             Print a warning message to stderr"
+msgstr "-WARNING eine Warnmeldung an stderr ausdrucken"
+
+#: src/main.sh:917
+msgid "  --warning2            Print a warning2 message to stderr"
+msgstr "-WARNING2 Drucken Sie eine Warnung2-Nachricht an Stderr"
+
+#: src/main.sh:894
+msgid ""
+"  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build"
+msgstr "-R,--RM-Deps laufen nach einem Erfolg"
+
+#: src/main.sh:895
+msgid "  -s, --sync-deps       Install missing dependencies"
+msgstr "-S, -sync Deps installieren fehlende Abhängigkeiten"
+
+#: src/main.sh:933
+msgid ""
+" .-.  .-.  .-.   Copyright (C) 2006-2021 Pacman Development Team\n"
+"\\  "
+msgstr ""
+
+#: src/easydeb-template:193
+msgid ""
+"Copyright (c) 2013-2021 Pacman Development Team <pacman-dev@archlinux.org>.\n"
+"This is free software; see the source for copying conditions.\n"
+"There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr ""
+
+#: src/easydeb-template:113
+#, perl-format
+msgid "Couldn't detect version for template '%s'\n"
+msgstr ""
+
+#: src/functions/lint_debbuild/depends.sh:69
+#, fuzzy, perl-format
+msgid "Dependency '%s' under '%s' contains more than one '!'."
+msgstr ""
+"Abhängigkeit '___Format_0___' unter '___Format_0___' enthält mehr als eins "
+"'!'."
+
+#: src/functions/integrity/verify_signature.sh:84
+msgid "FAILED"
+msgstr "FEHLGESCHLAGEN"
+
+#: src/functions/dependencies/check_missing_dependencies.sh:10
+#: src/functions/dependencies/check_missing_dependencies.sh:16 src/main.sh:1413
+#: src/main.sh:1421
+msgid "Failed to check missing build dependencies."
+msgstr "Überprüfung fehlgeschlagene Build -Abhängigkeiten nicht."
+
+#: src/easydeb-template:124
+#, fuzzy, perl-format
+msgid "Failed to find template file matching '%s'\n"
+msgstr "Die Paketdatei fehlgeschlagen ___Format_0___."
+
+#: src/easydeb-template:176
+msgid "Options:\n"
+msgstr ""
+
+#: src/functions/lint_debbuild/depends.sh:100
+#, fuzzy, perl-format
+msgid "Package dependency '%s' contains more than one ':'."
+msgstr "Paketabhängigkeit '___Format_0___' enthält mehr als eins ':'."
+
+#: src/main.sh:921
+msgid ""
+"See easydeb(8) for information on all available options and links for "
+"obtaining support."
+msgstr ""
+"Informationen zu allen verfügbaren Optionen und Links finden Sie in Easydeb "
+"(8), um Unterstützung zu erhalten."
+
+#: src/main.sh:913
+msgid "The following can be used to print easydeb-styled messages:"
+msgstr ""
+"Das Folgende kann verwendet werden, um Nachrichten im EasyDeb-Stil zu "
+"drucken:"
+
+#: src/main.sh:905
+msgid ""
+"The following options can modify the behavior of APT during package and "
+"dependency installation:"
+msgstr ""
+"Die folgenden Optionen können das Verhalten von APT während der Paket- und "
+"Abhängigkeitsinstallation ändern:"
+
+#: src/main.sh:910
+msgid ""
+"The following options can modify the behavior of privilege escalation when "
+"it is called:"
+msgstr ""
+"Die folgenden Optionen können das Verhalten der Berechtigungskalation "
+"ändern, wenn es aufgerufen wird:"
+
+#: src/easydeb-template:152
+#, perl-format
+msgid "Unknown template marker '%s'\n"
+msgstr ""
+
+#: src/easydeb-template:54
+#, perl-format
+msgid "can't create '%s': %s"
+msgstr ""
+
+#: src/easydeb-template:174
+msgid "easydeb-template [options]\n"
+msgstr ""
+
+#: src/easydeb-template:135
+#, fuzzy, perl-format
+msgid "failed to open '%s': %s\n"
+msgstr "Fehlgeschlagene Quelle ___Format_0___"
+
+#: src/easydeb-template:86
+#, perl-format
+msgid "invalid chars used in name '%s'. allowed: [:alnum:]+_.@-\n"
+msgstr ""
+
+#: src/easydeb-template:72
+msgid "invalid key/value pair\n"
+msgstr ""
+
+#: src/easydeb-template:81
+msgid "invalid template line: can't find template name\n"
+msgstr ""
+
+#, fuzzy
+#~ msgid "Failed to parse dependencies for '{}': {}"
+#~ msgstr "Es wurden keine Build -Abhängigkeiten entfernen."
+
+#~ msgid ""
+#~ "  -A, --ignore-arch     Ignore errors about mismatching architectures"
+#~ msgstr ""
+#~ "-A,-IGNORE-ARCH Ignorieren Fehler über nicht übereinstimmende "
+#~ "Architekturen"
+
+#~ msgid ""
+#~ "  -F, --file, -p        Specify a location to the build file (defaults to "
+#~ "'DEBBUILD')"
+#~ msgstr ""
+#~ "-F, - -file, -p Geben Sie einen Speicherort zur Build -Datei an "
+#~ "(Standardeinstellung zu 'Debbuild'))"
+
+#~ msgid ""
+#~ "  -H, --field           Append the packaged control file with custom "
+#~ "control fields"
+#~ msgstr ""
+#~ "-H, -Feld anhängen die verpackte Steuerdatei mit benutzerdefinierten "
+#~ "Steuerfeldern"
+
+#~ msgid "  -d, --no-deps         Skip all dependency checks"
+#~ msgstr "-D,-No-Deps überspringen alle Abhängigkeitsüberprüfungen"
+
+#~ msgid "  -g, --gen-integ       Generate hashes for source files"
+#~ msgstr "-G, --gen-Integ generieren Hashes für Quelldateien"
+
+#~ msgid ""
+#~ "  -i, --install         Automatically install the built package(s) after "
+#~ "building"
+#~ msgstr "-i, -installieren"
+
+#~ msgid "%s can not be architecture specific: %s"
+#~ msgstr ""
+#~ "___Format_0___ kann nicht architekturspezifisch sein: ___Format_0___"
+
+#~ msgid "%s can not be set inside a package function"
+#~ msgstr "___Format_0___ kann nicht in einer Paketfunktion festgelegt werden"
+
+#~ msgid "%s contains %s characters and cannot be sourced."
+#~ msgstr ""
+#~ "___Format_0___ enthält ___Format_0___ Zeichen und kann nicht bezogen "
+#~ "werden."
+
+#~ msgid "%s contains an invalid prefix: '%s'"
+#~ msgstr "___Format_0___ enthält ein ungültiges Präfix: '___Format_0___'"
+
+#~ msgid "%s contains invalid characters."
+#~ msgstr "___Format_0___ enthält ungültige Zeichen."
+
+#~ msgid "%s contains invalid characters: %s"
+#~ msgstr "___Format_0___ enthält ungültige Zeichen: ___Format_0___"
+
+#~ msgid "%s contains invalid characters: '%s'"
+#~ msgstr "___Format_0___ enthält ungültige Zeichen: '___Format_0___'"
+
+#~ msgid "%s does not contain a valid package suffix (needs '%s', got '%s')"
+#~ msgstr ""
+#~ "___Format_0___ enthält kein gültiges Paket -Suffix (erfordert "
+#~ "'___Format_0___', Got '___Format_0___')."
+
+#~ msgid "%s does not exist."
+#~ msgstr "___Format_0___ existiert nicht."
+
+#~ msgid "%s doesn't start with a digit."
+#~ msgstr "___Format_0___ beginnt nicht mit einer Ziffer."
+
+#~ msgid "%s entry file not in package : %s"
+#~ msgstr "___Format_0___ Eintragsdatei nicht in Paket: ___Format_0___"
+
+#~ msgid "%s entry should start with a foward slash : %s"
+#~ msgstr ""
+#~ "___Format_0___ Eintrag sollte mit einem Foward Slash beginnen: "
+#~ "___Format_0___"
+
+#~ msgid "%s file (%s) does not exist or is not a regular file."
+#~ msgstr ""
+#~ "___Format_0___ Datei (___Format_0___) existiert nicht oder ist keine "
+#~ "reguläre Datei."
+
+#~ msgid "%s is not a clone of %s"
+#~ msgstr "___Format_0___ ist kein Klon von ___Format_0___"
+
+#~ msgid "%s is not allowed to be empty."
+#~ msgstr "___Format_0___ darf nicht leer sein."
+
+#~ msgid "%s is not allowed to start with a dot."
+#~ msgstr "___Format_0___ darf nicht mit einem Punkt beginnen."
+
+#~ msgid "%s is not allowed to start with a hyphen."
+#~ msgstr "___Format_0___ darf nicht mit einem Bindestrich beginnen."
+
+#~ msgid "%s is not available for the '%s' architecture."
+#~ msgstr ""
+#~ "___Format_0___ ist für die Architektur '___Format_0___' nicht verfügbar."
+
+#~ msgid "%s is not writeable -- pkgver will not be updated"
+#~ msgstr ""
+#~ "___Format_0___ ist nicht schriftlich - PKGver wird nicht aktualisiert"
+
+#~ msgid "%s may only contain ascii characters."
+#~ msgstr "___Format_0___ kann nur ASCII -Zeichen enthalten."
+
+#~ msgid "%s must be an integer, not %s."
+#~ msgstr "___Format_0___ muss eine Ganzzahl sein, nicht ___Format_0___."
+
+#~ msgid "%s must be in the current working directory."
+#~ msgstr "___Format_0___ muss im aktuellen Arbeitsverzeichnis sein."
+
+#~ msgid "%s not found."
+#~ msgstr "___Format_0___ nicht gefunden."
+
+#~ msgid "%s should be an array"
+#~ msgstr "___Format_0___ sollte ein Array sein"
+
+#~ msgid "%s should not be an array"
+#~ msgstr "___Format_0___ sollte kein Array sein"
+
+#~ msgid "%s signal caught. Exiting..."
+#~ msgstr "___Format_0___ Signal gefangen. Austreten ..."
+
+#~ msgid "%s was not found in the build directory and is not a URL."
+#~ msgstr ""
+#~ "___Format_0___ wurde im Build -Verzeichnis nicht gefunden und ist keine "
+#~ "URL."
+
+#~ msgid ""
+#~ "'%s' has been deprecated, and will no longer function. Please use the "
+#~ "'%s' variable (DEBBUILD(5)) instead."
+#~ msgstr ""
+#~ "'___Format_0___' wurde veraltet und funktioniert nicht mehr. Bitte "
+#~ "verwenden Sie stattdessen die Variable '___Format_0___' (Debbuild (5))."
+
+#~ msgid "'%s' is not a valid archive extension."
+#~ msgstr "'___Format_0___' ist keine gültige Archivverwaltung."
+
+#~ msgid "'%s' under '%s' contains invalid characters: '%s'."
+#~ msgstr ""
+#~ "'___Format_0___' unter '___Format_0___' enthält ungültige Zeichen: "
+#~ "'___Format_0___'."
+
+#~ msgid "A failure occurred in %s()."
+#~ msgstr "Ein Fehler trat in ___ format_0 ___ () auf."
+
+#~ msgid ""
+#~ "A maintainer must be specified. This will be an error in a future release."
+#~ msgstr ""
+#~ "Ein Betreuer muss angegeben werden. Dies wird ein Fehler in einer "
+#~ "zukünftigen Veröffentlichung sein."
+
+#~ msgid "A package has already been built, installing existing package..."
+#~ msgstr ""
+#~ "Es wurde bereits ein Paket erstellt, das vorhandenes Paket installiert "
+#~ "wird ..."
+
+#~ msgid "A package has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Ein Paket wurde bereits gebaut. (Verwenden Sie ___Format_0___, um zu "
+#~ "überschreiben)"
+
+#~ msgid "A source package has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Es wurde bereits ein Quellpaket erstellt. (Verwenden Sie ___Format_0___, "
+#~ "um zu überschreiben)"
+
+#~ msgid "Aborting..."
+#~ msgstr "Abbruch ..."
+
+#~ msgid "Adding %s file (%s)..."
+#~ msgstr "Hinzufügen von ___Format_0___ Datei (___ format_0 ___) ..."
+
+#~ msgid "Adding %s file to package..."
+#~ msgstr "Hinzufügen von ___Format_0___ Datei zum Paket ..."
+
+#~ msgid "Adding %s..."
+#~ msgstr "Hinzufügen von ___ format_0 ___..."
+
+#~ msgid "Architecture '%s' cannot contain DEBBUILD variable reference '%s'."
+#~ msgstr ""
+#~ "Architektur '___Format_0___' kann keine Debbuild -Variablenreferenz "
+#~ "enthalten '___Format_0___'."
+
+#~ msgid "Built package %s exists. Removing..."
+#~ msgstr "Erstellte Paket ___Format_0___ existiert. Entfernen ..."
+
+#~ msgid ""
+#~ "Can not provide architecture specific variables for the '%s' "
+#~ "architecture: %s"
+#~ msgstr ""
+#~ "Kann Architekturspezifische Variablen für die Architektur "
+#~ "'___Format_0___' nicht liefern: ___Format_0___"
+
+#~ msgid "Can not use '%s' architecture with other architectures"
+#~ msgstr ""
+#~ "Kann '___Format_0___' Architektur mit anderen Architekturen nicht "
+#~ "verwenden"
+
+#~ msgid "Cannot find the %s binary required for compiler cache usage."
+#~ msgstr ""
+#~ "Ich kann den für den Compiler -Cache -Gebrauch erforderlichen "
+#~ "___Format_0___ Binary nicht finden."
+
+#~ msgid ""
+#~ "Cannot find the %s binary required for compressing man and info pages."
+#~ msgstr ""
+#~ "Ich kann nicht die ___Format_0___ Binary finden, die für die "
+#~ "Komprimierung von Menschen- und Info -Seiten erforderlich ist."
+
+#~ msgid "Cannot find the %s binary required for distributed compilation."
+#~ msgstr ""
+#~ "Ich kann den für die verteilten Zusammenstellung erforderlichen "
+#~ "___Format_0___ Binary nicht finden."
+
+#~ msgid "Cannot find the %s binary required for object file stripping."
+#~ msgstr "Ich kann das für Objektdatei stridelende Binärdatei nicht finden."
+
+#~ msgid "Cannot find the %s binary required for signing packages."
+#~ msgstr ""
+#~ "Ich kann den für die Signaturpakete erforderlichen ___Format_0___ Binary "
+#~ "nicht finden."
+
+#~ msgid ""
+#~ "Cannot find the %s binary required for source file checksums operations."
+#~ msgstr ""
+#~ "Die für Quelldateiprüfungen erforderliche ___Format_0___ Binary finden "
+#~ "Sie nicht."
+
+#~ msgid "Cannot find the %s binary required for verifying source files."
+#~ msgstr ""
+#~ "Kann nicht die ___Format_0___ binäre finden, die für die Überprüfung von "
+#~ "Quelldateien erforderlich ist."
+
+#~ msgid "Cannot find the %s binary."
+#~ msgstr "Kann die ___Format_0___ binäre nicht finden."
+
+#~ msgid "Checking for missing build dependencies..."
+#~ msgstr "Überprüfen Sie nach fehlenden Build -Abhängigkeiten ..."
+
+#~ msgid "Checking for packaging issues..."
+#~ msgstr "Überprüfung auf Verpackungsprobleme ..."
+
+#~ msgid "Cleaning up..."
+#~ msgstr "Aufräumen ..."
+
+#~ msgid "Cloning %s %s repo..."
+#~ msgstr "Klonen ___Format_0___ ___Format_0___ repo ..."
+
+#~ msgid "Common options:"
+#~ msgstr "Häufige Optionen:"
+
+#~ msgid "Compressing package..."
+#~ msgstr "Komprimierungspaket ..."
+
+#~ msgid "Compressing source package..."
+#~ msgstr "Komprimierungsquellpaket ..."
+
+#~ msgid "Conflicting %s and %s functions in %s"
+#~ msgstr ""
+#~ "Konflikt ___Format_0___ und ___Format_0___ Funktionen in ___Format_0___"
+
+#~ msgid "Control field '%s' was found more than once."
+#~ msgstr "Das Steuerfeld '___Format_0___' wurde mehr als einmal gefunden."
+
+#~ msgid "Couldn't find enough hashsums for '%s' under '%s'."
+#~ msgstr ""
+#~ "Konnte nicht genug Hashsums für '___Format_0___' unter '___Format_0___' "
+#~ "finden."
+
+#~ msgid "Created signature file %s."
+#~ msgstr "Erstellte Signaturdatei ___Format_0___."
+
+#~ msgid "Creating package \"%s\"..."
+#~ msgstr "Erstellen von Paket \"___ format_0 ___\" ..."
+
+#~ msgid "Creating source package..."
+#~ msgstr "Quellpaket erstellen ..."
+
+#~ msgid "Creating working copy of %s %s repo..."
+#~ msgstr ""
+#~ "Erstellen von Arbeitskopie von ___Format_0___ ___Format_0___ Repo ..."
+
+#~ msgid "Dependency '%s' under '%s' contains an invalid prefix: '%s'"
+#~ msgstr ""
+#~ "Abhängigkeit '___Format_0___' unter '___Format_0___' enthält ein "
+#~ "ungültiges Präfix: '___Format_0___'"
+
+#~ msgid "Detected invalid architecture '%s'. Please use '%s' instead."
+#~ msgstr ""
+#~ "Erkannte ungültige Architektur '___Format_0___'. Bitte verwenden Sie "
+#~ "stattdessen '___Format_0___'."
+
+#~ msgid ""
+#~ "Do not use the %s option. This option is only for internal use by %s."
+#~ msgstr ""
+#~ "Verwenden Sie nicht die Option ___Format_0___. Diese Option dient nur für "
+#~ "die interne Verwendung durch ___Format_0___."
+
+#~ msgid "Dotfile found in package root '%s'"
+#~ msgstr "DOTFILE in Paket root '___Format_0___' gefunden"
+
+#~ msgid "Downloading %s..."
+#~ msgstr "Herunterladen ___ format_0 ___..."
+
+#~ msgid "Entering %s environment..."
+#~ msgstr "Eingabe ___Format_0___ Umgebung ..."
+
+#~ msgid "Extension '%s' is missing a 'main' function"
+#~ msgstr "Erweiterung '___Format_0___' fehlt eine \"Haupt\" -Funktion"
+
+#~ msgid "Extension '%s' is missing the 'main.sh' file."
+#~ msgstr "Die Erweiterung '___Format_0___' fehlt die Datei 'main.sh'."
+
+#~ msgid "Extension '%s' isn't a directory."
+#~ msgstr "Die Erweiterung '___Format_0___' ist kein Verzeichnis."
+
+#~ msgid "Extension '%s' was unable to be found."
+#~ msgstr "Die Erweiterung '___Format_0___' konnte nicht gefunden werden."
+
+#~ msgid "Extra %s function for split package '%s'"
+#~ msgstr ""
+#~ "Zusätzliche ___Format_0___ Funktion für Split -Paket '___Format_0___'"
+
+#~ msgid "Extracting %s with %s"
+#~ msgstr "Extrahieren ___Format_0___ mit ___Format_0___"
+
+#~ msgid "Extracting sources..."
+#~ msgstr "Quellen extrahieren ..."
+
+#~ msgid "Failed to add %s file to package."
+#~ msgstr "Nicht ___Format_0___ Datei zum Paket hinzufügen."
+
+#~ msgid "Failed to change to directory %s"
+#~ msgstr "Es wurde nicht in das Verzeichnis ___Format_0___ geändert"
+
+#~ msgid "Failed to create source package file."
+#~ msgstr "Es wurde keine Quellpaketdatei erstellt."
+
+#~ msgid "Failed to create the directory $%s (%s)."
+#~ msgstr "Das Verzeichnis $ ___ format_0___ (___Format_0___) nicht erstellt."
+
+#~ msgid "Failed to extract %s"
+#~ msgstr "Es wurde nicht extrahiert ___Format_0___"
+
+#~ msgid "Failed to install built package(s)."
+#~ msgstr "Es wurde nicht zu erstellte Pakete (en) installiert."
+
+#~ msgid "Failed to install missing build dependencies."
+#~ msgstr "Fehlgeschlagen fehlende Build -Abhängigkeiten."
+
+#~ msgid "Failed to load extension '%s'."
+#~ msgstr "Die Erweiterung nicht geladen '___Format_0___'."
+
+#~ msgid "Failed to mark built package(s) as automatically installed."
+#~ msgstr ""
+#~ "Fehlgeschlagene markierte erstellte Pakete (en) als automatisch "
+#~ "installiert."
+
+#~ msgid ""
+#~ "Failed to mark installed build dependencies as automatically installed."
+#~ msgstr ""
+#~ "Markierte nicht installierte Build -Abhängigkeiten als automatisch "
+#~ "installiert."
+
+#~ msgid "Failed to update %s from %s to %s"
+#~ msgstr ""
+#~ "Nicht aktualisiert ___Format_0___ von ___Format_0___ nach ___Format_0___"
+
+#~ msgid "Failure while creating working copy of %s %s repo"
+#~ msgstr ""
+#~ "Fehler beim Erstellen von Arbeitskopie von ___Format_0___ ___Format_0___ "
+#~ "Repo"
+
+#~ msgid "Failure while downloading %s"
+#~ msgstr "Fehler beim Herunterladen ___Format_0___"
+
+#~ msgid "Failure while downloading %s %s repo"
+#~ msgstr "Fehler beim Herunterladen ___Format_0___ ___Format_0___ Repo"
+
+#~ msgid "Failure while updating %s %s repo"
+#~ msgstr "Fehler beim Aktualisieren ___Format_0___ ___Format_0___ Repo"
+
+#~ msgid "Failure while updating working copy of %s %s repo"
+#~ msgstr ""
+#~ "Fehler beim Aktualisieren der Arbeitskopie von ___Format_0___ "
+#~ "___Format_0___ Repo"
+
+#~ msgid "Finished making: %s"
+#~ msgstr "Fertigerstellung: ___Format_0___"
+
+#~ msgid "Found %s"
+#~ msgstr "Gefunden ___Format_0___"
+
+#~ msgid "Found too many hashsums for '%s' under '%s'."
+#~ msgstr ""
+#~ "Fanden zu viele Hashsums für '___Format_0___' unter '___Format_0___'."
+
+#~ msgid "Found unused hash variable '%s'. Maybe add '%s'?"
+#~ msgstr ""
+#~ "Gefunden ungenutzte Hash -Variable '___Format_0___'. Vielleicht "
+#~ "'___Format_0___' hinzufügen?"
+
+#~ msgid "Generating %s file..."
+#~ msgstr "Generieren ___Format_0___ Datei ..."
+
+#~ msgid "Generating checksums for source files..."
+#~ msgstr "Generieren von Prüfsummen für Quelldateien ..."
+
+#~ msgid ""
+#~ "How dare you! The enemy, the forefront of our demise, the bitter trash "
+#~ "that one calls 'Pacstall'."
+#~ msgstr ""
+#~ "Wie kannst du es wagen! Der Feind, der Vordergrund unseres Todes, der "
+#~ "bittere Müll, den man \"Pacstall\" nennt."
+
+#~ msgid "Installing %s package group..."
+#~ msgstr "Installieren ___Format_0___ Paketgruppe ..."
+
+#~ msgid "Installing missing build dependencies..."
+#~ msgstr "Installieren fehlender Build -Abhängigkeiten ..."
+
+#~ msgid "Installing package %s..."
+#~ msgstr "Installieren von Paket ___ format_0 ___..."
+
+#~ msgid "Invalid characters in %s."
+#~ msgstr "Ungültige Zeichen in ___Format_0___."
+
+#~ msgid "Invalid integrity algorithm '%s' specified."
+#~ msgstr "Ungültiger Integritätsalgorithmus '___Format_0___' angegeben."
+
+#~ msgid "Invalid value for %s: %s"
+#~ msgstr "Ungültiger Wert für ___Format_0___: ___Format_0___"
+
+#~ msgid ""
+#~ "It's sad to see that you've resorted to this, best of wishes as you reach "
+#~ "your ultimatum of doom."
+#~ msgstr ""
+#~ "Es ist traurig zu sehen, dass Sie darauf zurückgegriffen haben, die "
+#~ "besten Wünsche, wenn Sie Ihr Ultimatum of Doom erreichen."
+
+#~ msgid "Leaving %s environment."
+#~ msgstr "Verlassen ___Format_0___ Umgebung."
+
+#~ msgid "Loading extensions..."
+#~ msgstr "Verlängerungen laden ..."
+
+#~ msgid "Making package: %s"
+#~ msgstr "Paket machen: ___Format_0___"
+
+#~ msgid "Marking built package(s) as automatically installed..."
+#~ msgstr "Markierende Pakete (en) als automatisch installiert ..."
+
+#~ msgid ""
+#~ "Marking newly installed build dependencies as automatically installed..."
+#~ msgstr ""
+#~ "Markieren neu installierter Build -Abhängigkeiten als automatisch "
+#~ "installiert ..."
+
+#~ msgid "Missing %s directory."
+#~ msgstr "Fehlende ___Format_0___ Verzeichnis."
+
+#~ msgid "Missing %s function for split package '%s'"
+#~ msgstr "Fehlende ___Format_0___ Funktion für Split -Paket '___Format_0___'"
+
+#~ msgid "Missing %s function in %s"
+#~ msgstr "Fehlen ___Format_0___ Funktion in ___Format_0___"
+
+#~ msgid ""
+#~ "More than one maintainer was specified. This will be an error in a future "
+#~ "release."
+#~ msgstr ""
+#~ "Es wurde mehr als ein Betreuer angegeben. Dies wird ein Fehler in einer "
+#~ "zukünftigen Veröffentlichung sein."
+
+#~ msgid "More than one version restrictor was specified for %s: %s"
+#~ msgstr ""
+#~ "Mehr als eine Versionsrestriktor wurde für ___Format_0___: ___Format_0___ "
+#~ "angegeben"
+
+#~ msgid "NOT FOUND"
+#~ msgstr "Nicht gefunden"
+
+#~ msgid "One or more PGP signatures could not be verified!"
+#~ msgstr "Ein oder mehrere PGP -Signaturen konnten nicht verifiziert werden!"
+
+#~ msgid "One or more files did not pass the validity check!"
+#~ msgstr ""
+#~ "Eine oder mehrere Dateien haben die Gültigkeitsprüfung nicht bestanden!"
+
+#~ msgid "Package contains paths with newlines"
+#~ msgstr "Das Paket enthält Pfade mit Newlines"
+
+#~ msgid "Package contains reference to %s"
+#~ msgstr "Paket enthält Referenz auf ___Format_0___"
+
+#~ msgid "Package directory is ready."
+#~ msgstr "Paketverzeichnis ist fertig."
+
+#~ msgid ""
+#~ "Part of the package group has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Ein Teil der Paketgruppe wurde bereits gebaut. (Verwenden Sie "
+#~ "___Format_0___, um zu überschreiben)"
+
+#~ msgid "Passed"
+#~ msgstr "Bestanden"
+
+#~ msgid "Please make sure you really trust them."
+#~ msgstr "Bitte stellen Sie sicher, dass Sie ihnen wirklich vertrauen."
+
+#~ msgid "Removing build dependencies installed for this build..."
+#~ msgstr ""
+#~ "Entfernen von Build -Abhängigkeiten, die für diesen Build installiert "
+#~ "sind ..."
+
+#~ msgid "Removing existing %s directory..."
+#~ msgstr "Entfernen von vorhandenem ___Format_0___ Verzeichnis ..."
+
+#~ msgid "Requested package %s is not provided in %s"
+#~ msgstr ""
+#~ "Angefordertes Paket ___Format_0___ ist in ___Format_0___ nicht "
+#~ "bereitgestellt"
+
+#~ msgid "Retrieving sources..."
+#~ msgstr "Quellen abrufen ..."
+
+#~ msgid ""
+#~ "Running %s as root is not allowed as it can cause permanent,"
+#~ "\\ncatastrophic damage to your system."
+#~ msgstr ""
+#~ "Ausführen von ___Format_0___ als Stammfleisch ist nicht zulässig, da es "
+#~ "dauerhafte, \\ ncatastrophe Schäden an Ihrem System verursachen kann."
+
+#~ msgid "Running post-packaging hooks..."
+#~ msgstr "Ausführen von Haken nach dem Packen ..."
+
+#~ msgid "SIGNATURE NOT FOUND"
+#~ msgstr "Signatur nicht gefunden"
+
+#~ msgid "SOURCE FILE NOT FOUND"
+#~ msgstr "Quelldatei nicht gefunden"
+
+#~ msgid "Setting up package metadata..."
+#~ msgstr "Einrichten von Paketmetadaten ..."
+
+#~ msgid "Signing package(s)..."
+#~ msgstr "Unterzeichnungspaket (en) ..."
+
+#~ msgid "Signing package..."
+#~ msgstr "Unterzeichnungspaket ..."
+
+#~ msgid ""
+#~ "Since you apparently want to go and use Pacstall, go ahead and pass the "
+#~ "following to confirm your actions:"
+#~ msgstr ""
+#~ "Da Sie anscheinend Pacstall verwenden möchten, geben Sie Folgendes "
+#~ "weiter, um Ihre Aktionen zu bestätigen:"
+
+#~ msgid "Skipped"
+#~ msgstr "Übersprungen"
+
+#~ msgid "Skipping all source file integrity checks."
+#~ msgstr "Überspringen Sie alle Quelldatei -Integritätsprüfungen."
+
+#~ msgid "Skipping dependency checks."
+#~ msgstr "Abhängigkeitsprüfungen überspringen."
+
+#~ msgid "Skipping verification of source file PGP signatures."
+#~ msgstr "Überspringen der Überprüfung der Quelldatei PGP -Signaturen."
+
+#~ msgid "Skipping verification of source file checksums."
+#~ msgstr "Überspringen der Überprüfung der Quelldateiprüfungen."
+
+#~ msgid "Source package created: %s"
+#~ msgstr "Quellpaket erstellt: ___Format_0___"
+
+#~ msgid "Sources were listed but no hashes could be found."
+#~ msgstr ""
+#~ "Quellen wurden aufgeführt, aber es konnten kein Hashes gefunden werden."
+
+#~ msgid "Sparse arrays are not allowed for source"
+#~ msgstr "Spärliche Arrays sind für die Quelle nicht zulässig"
+
+#~ msgid "Starting %s()..."
+#~ msgstr "Start ___ format_0 ___ () ..."
+
+#~ msgid "The download program %s is not installed."
+#~ msgstr "Das Download -Programm ___Format_0___ ist nicht installiert."
+
+#~ msgid "The following build dependencies are missing:"
+#~ msgstr "Die folgenden Build -Abhängigkeiten fehlen:"
+
+#~ msgid "The key %s does not exist in your keyring."
+#~ msgstr ""
+#~ "Der Schlüssel ___Format_0___ existiert nicht in Ihrem Schlüsselring."
+
+#~ msgid ""
+#~ "The package group has already been built, installing existing packages..."
+#~ msgstr ""
+#~ "Die Paketgruppe wurde bereits erstellt und installiert vorhandene "
+#~ "Pakete ..."
+
+#~ msgid "The package group has already been built. (use %s to overwrite)"
+#~ msgstr ""
+#~ "Die Paketgruppe wurde bereits gebaut. (Verwenden Sie ___Format_0___, um "
+#~ "zu überschreiben)"
+
+#~ msgid "There is no key in your keyring."
+#~ msgstr "Es gibt keinen Schlüssel in Ihrem Schlüsselring."
+
+#~ msgid "Try running '%s'."
+#~ msgstr "Versuchen Sie, '___Format_0___' auszuführen."
+
+#~ msgid "Unable to find source file %s."
+#~ msgstr "Quelldatei nicht finden ___Format_0___."
+
+#~ msgid "Unknown download protocol: %s"
+#~ msgstr "Unbekannter Download -Protokoll: ___Format_0___"
+
+#~ msgid "Unrecognized reference: %s"
+#~ msgstr "Nicht erkannte Referenz: ___Format_0___"
+
+#~ msgid "Updated version: %s"
+#~ msgstr "Aktualisierte Version: ___Format_0___"
+
+#~ msgid "Updating %s %s repo..."
+#~ msgstr "Aktualisieren ___Format_0___ ___Format_0___ Repo ..."
+
+#~ msgid "Usage: %s [options]"
+#~ msgstr "Verwendung: ___Format_0___ [Optionen]"
+
+#~ msgid "Using existing %s tree"
+#~ msgstr "Verwenden Sie den vorhandenen ___Format_0___ Baum"
+
+#~ msgid "Validating %s files with %s..."
+#~ msgstr "Validierung ___Format_0___ Dateien mit ___ format_0 ___..."
+
+#~ msgid "Variable '%s' is not allowed to appear in DEBBUILDs."
+#~ msgstr "Variable '___Format_0___' darf in Debbuilds nicht erscheinen."
+
+#~ msgid "Verifying source file signatures with %s..."
+#~ msgstr "Überprüfung der Quelldatei -Signaturen mit ___ format_0 ___..."
+
+#~ msgid "Version restrictor %s in %s isn't allowed on %s."
+#~ msgstr ""
+#~ "Version Restrictor ___Format_0___ in ___Format_0___ ist auf "
+#~ "___Format_0___ nicht zulässig."
+
+#~ msgid "WARNING:"
+#~ msgstr "WARNUNG:"
+
+#~ msgid "Warnings have occurred while verifying the signatures."
+#~ msgstr "Bei der Überprüfung der Unterschriften sind Warnungen aufgetreten."
+
+#~ msgid "You do not have write permission for the directory $%s (%s)."
+#~ msgstr ""
+#~ "Sie haben keine Schreibberechtigung für das Verzeichnis $ ___ format_0___ "
+#~ "(___Format_0___)."
+
+#~ msgid "You may need to run 'apt-mark auto' with the following packages:"
+#~ msgstr ""
+#~ "Möglicherweise müssen Sie mit den folgenden Paketen \"APT-Mark Auto\" "
+#~ "ausführen:"
+
+#~ msgid "_"
+#~ msgstr "_"
+
+#~ msgid "bad signature from public key"
+#~ msgstr "Schlechte Signatur aus dem öffentlichen Schlüssel"
+
+#~ msgid ""
+#~ "easydeb takes DEBBUILD files and creates archives installable via APT"
+#~ msgstr ""
+#~ "Easydeb nimmt Debbuild -Dateien auf und erstellt Archive über APT "
+#~ "installierbar"
+
+#~ msgid "error during signature verification"
+#~ msgstr "Fehler während der Signaturüberprüfung"
+
+#~ msgid "invalid option"
+#~ msgstr "Ungültige Option"
+
+#~ msgid "invalid public key"
+#~ msgstr "Ungültiger öffentlicher Schlüssel"
+
+#~ msgid "option '%s' does not allow an argument"
+#~ msgstr "Die Option '___Format_0___' erlaubt kein Argument"
+
+#~ msgid "option '%s' is ambiguous; possibilities:"
+#~ msgstr "Option '___Format_0___' ist mehrdeutig; Möglichkeiten:"
+
+#~ msgid "option '%s' requires an argument"
+#~ msgstr "Option '___Format_0___' erfordert ein Argument"
+
+#~ msgid "option requires an argument"
+#~ msgstr "Option erfordert ein Argument"
+
+#~ msgid "pkgdesc cannot be empty."
+#~ msgstr "PKGDESC kann nicht leer sein."
+
+#~ msgid "pkgdesc must be set."
+#~ msgstr "PKGDESC muss festgelegt werden."
+
+#~ msgid "pkgdesc must contain characters other than spaces."
+#~ msgstr "PKGDESC muss andere Zeichen als Leerzeichen enthalten."
+
+#~ msgid "pkgver() generated an invalid version: %s"
+#~ msgstr "pkgver () generierte eine ungültige Version: ___Format_0___"
+
+#~ msgid "public key %s has been revoked"
+#~ msgstr "Der öffentliche Schlüssel ___Format_0___ wurde widerrufen"
+
+#~ msgid "the key has expired."
+#~ msgstr "Der Schlüssel ist abgelaufen."
+
+#~ msgid "the public key %s is not trusted"
+#~ msgstr "Der öffentliche Schlüssel ___Format_0___ ist nicht vertrauenswürdig"
+
+#~ msgid "the signature has expired."
+#~ msgstr "Die Signatur ist abgelaufen."
+
+#~ msgid "unknown public key"
+#~ msgstr "Unbekannter öffentlicher Schlüssel"
