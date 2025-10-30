@@ -5,17 +5,17 @@
 :mansource: EASYDEB $${EASYDEB_VERSION}
 
 == NAME
-DEBBUILD - file format used by easydeb(8). Name PKGBUILD also recognized as a fallback.
+DEBBUILD - file format used by easydeb(8). The name PKGBUILD is also recognized as a fallback.
 
 == DESCRIPTION
 DEBBUILD files are simple Bash scripts that tell *easydeb*(8) how to build a package.
 
-Users just provide the needed variables and functions, then easydeb creates a package than can be installed directly via *APT*(8).
+Users just provide the needed variables and functions, then easydeb creates a package that can be installed directly via *APT*(8).
 
 == VARIABLES
 A completely basic DEBBUILD would contain the *pkgname*, *pkgver*, *pkgrel*, and *arch* variables, which *easydeb*(8) requires in order to build a package.
 
-If you need to set custom variables for your own use in a build script, it is recommended to prefix the variable name with an underscore (*_*) to prevent any possible naming collisions with internal variables used by *easydeb*(8) (i.e. instead of using *varname* as a variable name, use *_varname* instead).
+If you need to set custom variables for your own use in a build script, it is recommended to prefix the variable name with an underscore (*_*) to prevent possible naming collisions with internal variables used by *easydeb*(8) (i.e. instead of using *varname* as a variable name, use *_varname* instead).
 
 === KEY
 *required*: Needed in order to build a package.
@@ -58,7 +58,7 @@ This variable is unique in that it's given in the form of a comment (see below).
 +
 To list a maintainer, use the following format, preferrably at the top of the DEBBUILD:
 +
-*# Maintainer: Foo Bar <\foobar@example.com>*
+*# Maintainer: Foo Bar <foobar@example.com>*
 +
 `NOTE:` Only one maintainer may be listed. If more than one is listed, easydeb will fall back to the first one listed. Specifying multiple maintainers will be an error in a future release.
 
@@ -83,22 +83,35 @@ Sets the license(s) under which a program is distributed. This should be set to 
 When using *custom*, it is also recommended to install the license under **/usr/share/doc/pkgname/copyright/**, replacing *pkgname* with the name of the package.
 
 *backup (optional, function, array)*::
-A list of files to be treates as conffiles(*deb-conffiles*(5)). Entries should start with a forward slash (i.e. */etc/pkgname.conf*).
+A list of files to be treated as conffiles(*deb-conffiles*(5)). Entries should start with a forward slash (i.e. */etc/pkgname.conf*).
 
 *DLAGENTS (optional, nofunction, array)*::
 An array of download agents used to fetch source files. Each entry is in the format `protocol::command`. The command should contain `%o` for output file and `%u` for URL. This can be overridden in DEBBUILD files to use custom download commands. This overrides all default commands.
 +
+----
 *DLAGENTS=('http::/usr/bin/wget -O %o %u'
           'https::/usr/bin/wget -O %o %u')*
+----
 
 === DEPENDENCIES
-*depends (optional, function, array)*::
-A list of packages needed to execute a program. When listed as a variable from the root of a DEBBUILD, the dependencies get installed before a build takes place. If placed inside of a function such as *package()*, the dependencies get marked as needed by the built package, but won't be checked for while building.
-+
+
 Version restrictions can be specified via comparison operators (*>*, *>=*, *=*, *<=*, *<*) to require a certain version of a package.
 +
 If you need more specificity than the above allows (i.e. greater than one version, while also less than another), you can repeat the package name multiple times with each operator, i.e.::
 *depends=('foo>=1.0.0' 'foo<2.0.0')*
++
+If you need to define alternative dependencies, you can do it like so, with no spaces.
+*('foo>=8.0|bar>=8.0' 'zoo')
++
+Optional packages in optdepends, recommends and suggests can be sufixed with a description of what functionality the dependency adds like so:
+*recommends=('cups: printing support')*
++
+Tip: a package of architecture 'all' can depend on packages of multiple architectures, for example: wine.
+
+*depends (optional, function, array)*::
+A list of packages needed to execute a program. When listed as a variable from the root of a DEBBUILD, the dependencies get installed before a build takes place. If placed inside of a function such as *package()*, the dependencies get marked as needed by the built package, but won't be checked for while building.
+
+Note: Packages listed here may optionally be prefixed with *d!*, marking the package as pre-depends (*deb-control*(5)). This is for backward compatibility, don't use.
 
 *predepends (optional, function, array)*::
 A list of packages that must be installed before the package can be installed. These dependencies are installed and configured before the package's pre-installation script is run. This is typically used for packages that are needed very early in the installation process, such as packages that provide essential system services or tools.
@@ -112,17 +125,13 @@ An array of packages needed to run the *check()* function in a DEBBUILD. This va
 *BUG:* Packages in this list should only be checked for when the *check()* function is present and command-line arguments aren't stopping the function from running (likewise though, they aren't). Currently that means this variable is quite interchangeable with *makedepends*, though you shouldn't rely on that behavior.
 
 *optdepends (optional, function, array)*::
-An array of packages that aren't required for a program to run, but add additional features. Packages in this list won't be checked as build dependencies, regardless of where placed. If you need said behavior, add said packages to *makedepends* or *checkdepends*.
+An array of packages that aren't required for a program to run, but add additional features. By default they are added to recommends.  
 +
 *Note:* This is the legacy way to specify optional dependencies. For new packages, it's recommended to use *recommends* and *suggests* instead.
 +
-This variable takes the same syntax as *depends* with a few additions: ::
+This variable takes the same syntax with a few additions: ::
 +
-`1.` Packages listed here may optionally be prefixed with *r!* or *s!*. Adding the *r!* prefix will mark said dependency as recommended in the built package, while adding *s!* or simply omitting any prefix will mark the package as suggested (*deb-control*(5)).
-+
-`2.` Packages listed here can be prefixed with a description of what functionality the dependency adds like so:
-
-*optdepends=('cups: printing support')*
+Packages listed here may optionally be prefixed with *r!* or *s!*. Adding the *r!* prefix or simply omitting any prefix will mark said dependency as recommended in the built package, while adding *s!* will mark the package as suggested (*deb-control*(5)).
 
 *recommends (optional, function, array)*::
 An array of packages that are recommended but not strictly required. These packages will be installed by default when installing this package, but can be excluded with the *--no-install-recommends* flag in apt. This is the preferred way to specify recommended dependencies in new packages.
@@ -138,7 +147,7 @@ A list of packages that the built package provides the dependency for. For examp
 +
 *provides=('foo')*
 +
-// Avoid parsing as an Asciidoctor note, see https://github.com/asciidoctor/asciidoctor/issues/901#issuecomment-56123721.
+// Avoid parsing as an Asciidoctor note (see: https://github.com/asciidoctor/asciidoctor/issues/901#issuecomment-56123721)
 `NOTE:` Only the equality operator (i.e. *foo=1.0*) may be used here, as per the Debian control file specification.
 +
 Specifying comparison operators here will cause the provided package to only be provided for when other packages request a version that fits the specified operator. This variable also takes the same syntax as *depends*.
@@ -175,7 +184,10 @@ A string that specifies the path to a script to execute after a package is remov
 *extensions (optional, nofunction, array)*::
 A list of extensions to be called during execution. This defaults to *extensions=('strip' 'zipman')* if not set. See *easydeb-extension*(5) for information on the directory structure and file formats for extensions.
 +
-Note that easydeb reserves the extension all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your DEBBUILD may result in naming conflicts with extensions, and is undefined behavior.
+Note that easydeb reserves all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your DEBBUILD may result in naming conflicts with extensions, and is undefined behavior.
+
+*OPTIONS (deprecated, nofunction, array)*::
+WARNING: The `OPTIONS` array is deprecated and mostly broken. It is strongly recommended to use `extensions` instead. The `OPTIONS` array may be removed in a future version of easydeb.
 
 === SOURCES
 *source (optional, nofunction, array)*::
@@ -193,7 +205,7 @@ You can also prefix the source with *name::*, which allows you to specify where 
 A list of archive files from *source* which should not be automatically extracted by easydeb. This can be useful when you can't/don't want to use easydeb's automatic extraction features or you need to install an archive as-is onto a system. The items in this list should point to the **filename** of downloaded files, not the full URL (i.e. that being *${pkgname}-${pkgver}.tar.gz* in our previous example).
 
 === USING VCS SOURCES
-easydeb currently has native support for building from Git and SVN sources. While you could pull such sources manually in a function such as *prepare()*, easydeb provides utilities to do such automatically.
+easydeb currently has native support for building from Git, SVN and hg sources. While you could pull such sources manually in a function such as *prepare()*, easydeb provides utilities to do such automatically.
 
 To use these kind of sources, add your source URLs in the *source* array, and prepend the source name with either *git+* or *svn+*, for Git and SVN respectively. If using a *name::* prefix, place the VCS prefix after it. For example: ::
 +
@@ -263,7 +275,7 @@ When more than one of these variables are present (say you had all four options)
 
 This logic also applies to all other variables supporting prefixes and suffixes.
 
-Note that when using this functionality under the *source* variable, one or more matching hashsum variables must also be present containing the same distro codename and system architecture (i.e. if *focal_source_amd64* is present, a hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* must also be present).
+Note that when using this functionality under the *source* variable, one or more matching hash sum variables must also be present containing the same distro codename and system architecture (i.e. if *focal_source_amd64* is present, a hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* must also be present).
 
 == FUNCTIONS
 When building a package, *easydeb*(8) will call the following five functions if they have been defined in the DEBBUILD. The *package()* function must always be present; omitting any of the rest will simply cause easydeb to skip running it.
@@ -341,7 +353,7 @@ This will add the following to the control file:
 
 *Notes*:
 - Field names should follow Debian control file naming conventions (alphanumeric and hyphens only)
-- Custom field names should be prefixed with `X` or `XS-` to avoid conflicts with official fields
+- Custom field names should be prefixed with `X-` or `XS-` to avoid conflicts with official fields
 - Multiple fields can be added by appending to the `control_fields` array
 - Fields are added in the order they appear in the array
 - These fields will be included in the final control file after all standard fields
