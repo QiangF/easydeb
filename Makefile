@@ -18,8 +18,8 @@ prepare:
 	cd ../
 	
 	# man pages.
-	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/easydeb.8.adoc
-	sed -i 's|$$$${pkgver}|$(CURRENT_VERSION)|' man/debbuild.5.adoc
+	sed -i 's|$$$${EASYDEB_VERSION}|$(CURRENT_VERSION)|' man/easydeb.8.adoc
+	sed -i 's|$$$${EASYDEB_VERSION}|$(CURRENT_VERSION)|' man/debbuild.5.adoc
 
 package:
 	# easydeb.
