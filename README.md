@@ -4,10 +4,14 @@ easydeb is a packaging tool for Debian and Ubuntu based systems that aims to be 
 
 It's a fork of makedeb, that in turn is a fork of makepkg from Arch. The tool, is very similar to makepkg.
 
+It's early days, expect issues.
+
 ## Installing
 The recommended way to install easydeb is through the release.
 
-Once you have it, you can also use the [DEBBUILD](./DEBBUILD) for easydeb to package its self. Move the DEBBUILD to a dedicated folder, and run ´easydeb´ inside the folder. 
+Once you have it, you can also use the DEBBUILD for easydeb to package its self.:
+
+`git clone https://github.com/exponentialmatrix/easydeb-git`
 
 ## Building
 See [BUILDING.md](./BUILDING.md).
