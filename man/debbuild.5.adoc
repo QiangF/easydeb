@@ -2,7 +2,7 @@
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
-:mansource: EASYDEB $${EASYDEB_VERSION}
+:mansource: EASYDEB @EASYDEB_VERSION@
 
 == NAME
 DEBBUILD - file format used by easydeb(8). The name PKGBUILD is also recognized as a fallback.

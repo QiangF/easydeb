@@ -2,7 +2,7 @@
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
-:mansource: EASYDEB $${EASYDEB_VERSION}
+:mansource: EASYDEB @EASYDEB_VERSION@
 
 == NAME
 easydeb - the modern packaging tool for Debian archives

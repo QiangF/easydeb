@@ -2,7 +2,7 @@
 :doctype: manpage
 :hardbreaks:
 :manmanual: easydeb manual pages
-:mansource: EASYDEB $${EASYDEB_VERSION}
+:mansource: EASYDEB @EASYDEB_VERSION@
 
 == NAME
 easydeb-extension - extension format for DEBBUILD(5) files

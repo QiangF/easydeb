@@ -35,6 +35,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - 0 installed size for print-control
 - error handling of build dependencies
 - fix sudo tests
+- various version fixes
 
 ## 0.0.1 - 2025-08-05
 ### Added

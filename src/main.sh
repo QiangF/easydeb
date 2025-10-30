@@ -49,9 +49,9 @@ declare -r BUILDSCRIPT='DEBBUILD'
 declare -r startdir="$(pwd -P)"
 
 # Values in the '{}' format here are automatically substituted at build time in the Makefile.
-declare -r EASYDEB_VERSION='{EASYDEB_VERSION}'
-declare -r EASYDEB_RELEASE='{EASYDEB_RELEASE}'
-declare -r EASYDEB_INSTALLATION_SOURCE='{EASYDEB_INSTALLATION_SOURCE}'
+declare -r EASYDEB_VERSION='@EASYDEB_VERSION@'
+declare -r EASYDEB_RELEASE='@EASYDEB_RELEASE@'
+declare -r EASYDEB_INSTALLATION_SOURCE='@EASYDEB_INSTALLATION_SOURCE@'
 #declare -r EASYDEB_DPKG_ARCHITECTURE="${EASYDEB_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
 DEBBUILD_DPKG_ARCHITECTURE="${EASYDEB_DPKG_ARCHITECTURE:-"$MAKEDEB_DPKG_ARCHITECTURE"}"
 declare -r EASYDEB_DPKG_ARCHITECTURE="${DEBBUILD_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
@@ -61,20 +61,20 @@ DEBBUILD_DISTRO_CODENAME="${EASYDEB_DISTRO_CODENAME:-"$MAKEDEB_DISTRO_CODENAME"}
 declare -r EASYDEB_DISTRO_CODENAME="${DEBBUILD_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
 declare -r MAKEDEB_DISTRO_CODENAME="$EASYDEB_DISTRO_CODENAME"
 
-LIBRARY="${LIBRARY:-"{FILESYSTEM_PREFIX}/usr/share/easydeb"}"
-EASYDEB_CONF="${EASYDEB_CONF:-"{FILESYSTEM_PREFIX}/etc/easydeb.conf"}"
-EXTENSIONS_DIR="${EXTENSIONS_DIR:-"{FILESYSTEM_PREFIX}/usr/lib/easydeb"}"
+LIBRARY="${LIBRARY:-"@FILESYSTEM_PREFIX@/usr/share/easydeb"}"
+EASYDEB_CONF="${EASYDEB_CONF:-"@FILESYSTEM_PREFIX@/etc/easydeb.conf"}"
+EXTENSIONS_DIR="${EXTENSIONS_DIR:-"@FILESYSTEM_PREFIX@/usr/lib/easydeb"}"
 
-# We use backslashes instead of quotes so the Makefile doesn't overwrite the values here. Otherwise these 'if' statements would still be evaluated as true, as '{FILESYSTEM_PREFIX}' would be changed in the Makefile.
-if [[ "${LIBRARY}" == \{FILESYSTEM_PREFIX\}/usr/share/easydeb ]]; then
+# We use backslashes instead of quotes so the Makefile doesn't overwrite the values here. Otherwise these 'if' statements would still be evaluated as true, as '\@FILESYSTEM_PREFIX\@' would be changed in the Makefile.
+if [[ "${LIBRARY}" == \@FILESYSTEM_PREFIX\@/usr/share/easydeb ]]; then
 	LIBRARY='./functions'
 fi
 
-if [[ "${EASYDEB_CONF}" == \{FILESYSTEM_PREFIX\}/etc/easydeb.conf ]]; then
+if [[ "${EASYDEB_CONF}" == \@FILESYSTEM_PREFIX\@/etc/easydeb.conf ]]; then
 	EASYDEB_CONF='./easydeb.conf'
 fi
 
-if [[ "${EXTENSIONS_DIR}" == \{FILESYSTEM_PREFIX\}/usr/lib/easydeb ]]; then
+if [[ "${EXTENSIONS_DIR}" == \@FILESYSTEM_PREFIX\@/usr/lib/easydeb ]]; then
 	EXTENSIONS_DIR='./extensions'
 fi
 
@@ -963,7 +963,7 @@ fi
 ARGLIST=("$@")
 
 # Parse Command Line Options.
-OPT_SHORT='AdF:p:ghH:ivrs'
+OPT_SHORT='AdF:p:ghH:irsV'
 OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'printsrcinfo'

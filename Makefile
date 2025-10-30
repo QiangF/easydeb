@@ -10,16 +10,14 @@ all:
 prepare:
 	# easydeb.
 	cd src/
-	sed -i 's|{EASYDEB_VERSION}|$(CURRENT_VERSION)|' main.sh
-	sed -i 's|{EASYDEB_RELEASE}|$(RELEASE)|' main.sh
-	sed -i 's|{EASYDEB_INSTALLATION_SOURCE}|$(TARGET)|' main.sh
-	sed -i 's|{FILESYSTEM_PREFIX}|$(FILESYSTEM_PREFIX)|' main.sh
+	sed -i 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' main.sh
+	sed -i 's|@EASYDEB_RELEASE@|$(RELEASE)|' main.sh
+	sed -i 's|@EASYDEB_INSTALLATION_SOURCE@|$(TARGET)|' main.sh
+	sed -i 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|' main.sh
 	find ./main.sh functions/ -type f -exec sed -i 's|^.*# COMP_RM$$||' '{}' \;
 	cd ../
-	
 	# man pages.
-	sed -i 's|$$$${EASYDEB_VERSION}|$(CURRENT_VERSION)|' man/easydeb.8.adoc
-	sed -i 's|$$$${EASYDEB_VERSION}|$(CURRENT_VERSION)|' man/debbuild.5.adoc
+	sed -i 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' man/*.adoc
 
 # Compile and install .mo files
 install-messages-translations:
