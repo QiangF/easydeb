@@ -20,6 +20,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - fix tests
 - man corrections/formating
 - fix version in man
+- fix srcinfo missing fields
 
 ## 0.0.1 - 2025-08-05
 ### Added
