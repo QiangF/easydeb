@@ -68,6 +68,12 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *--print-control*::
   Prints a generated control file and exits. Broken with split packages.
 
+*--source-package*::
+  Build source package.
+
+*--light-source*::
+  Build source package without bundled sources.
+
 *--print-srcinfo*::
   Prints a generated SRCINFO file and exits. Broken with split packages.
 

@@ -119,6 +119,7 @@ SKIPPGPCHECK=0
 SIGNPKG=''
 SPLITPKG=0
 SOURCEONLY=0
+SOURCEPKG=0
 SYNCDEPS=0
 VERIFYSOURCE=0
 CONTROL_FIELDS=()
@@ -470,11 +471,8 @@ write_extra_control_fields() {
 }
 
 write_control_info() {
-	local fullver=$(get_full_version)
-
-
 	write_control_pair "Package" "${pkgname}"
-	write_control_pair "Version" "${fullver}"
+	write_control_pair "Version" "${basever}"
         write_control_pair "Installed-Size" "${dirsize}"
         write_control_pair "Maintainer" "${maintainer}"
         write_control_pair "Architecture" "${pkgarch}"
@@ -910,6 +908,8 @@ usage() {
 	printf -- "$(gettext "  --no-color            Disable colored output")\n"
 	printf -- "$(gettext "  --print-control       Print a generated control file and exit")\n"
 	printf -- "$(gettext "  --print-srcinfo       Print a generated .SRCINFO file and exit")\n"
+	printf -- "$(gettext "  --source-package      Build source package")\n"
+	printf -- "$(gettext "  --light-source        Build source package without bundled sources")\n"
 	printf -- "$(gettext "  --skip-pgp-check      Do not verify source files against PGP signatures")\n"
         printf -- "$(gettext "  --aur-check           Needed for registering an account in the AUR")\n"
 	echo
@@ -976,7 +976,7 @@ ARGLIST=("$@")
 OPT_SHORT='AdF:p:ghH:irsV'
 OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
-	  'sync-deps' 'print-control' 'print-srcinfo' 'printsrcinfo'
+	  'sync-deps' 'print-control' 'print-srcinfo' 'source-package' 'light-source'
 	  'skip-pgp-check' 'as-deps' 'no-confirm' 'no-build' 'no-check'
 	  'in-fakeroot' 'lint' 'no-prelint' 'aur-check' 'pass-env'
 	  'allow-downgrades'
@@ -1016,6 +1016,8 @@ while true; do
 		--print-function-dir)    echo "${LIBRARY}"; exit 0 ;;
 		--print-srcinfo)         PRELINT=0 BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
 		--skip-pgp-check)        SKIPPGPCHECK=1 ;;
+		--source-package)        SOURCEPKG=1 BUILDPKG=0 IGNOREARCH=1;;
+		--light-source)          SOURCEPKG=2 BUILDPKG=0 IGNOREARCH=1;;
 		--)                      shift; break ;;
 
 		# APT options.
@@ -1113,10 +1115,6 @@ if (( SOURCEONLY )); then
 		plainerr "$(gettext "Aborting...")"
 		exit $E_FS_PERMISSIONS
 	fi
-
-	# If we're only making a source tarball, then we need to ignore architecture-
-	# dependent behavior.
-	IGNOREARCH=1
 fi
 
 if (( LOGGING )) && ! ensure_writable_dir "LOGDEST" "$LOGDEST"; then
@@ -1370,6 +1368,31 @@ if (( INFAKEROOT )); then
 	create_debug_package
 
 	msg "$(gettext "Leaving %s environment.")" "fakeroot"
+	exit $E_OK
+fi
+
+# if we are creating a source package
+if (( SOURCEPKG )); then
+	warning "$(gettext "Experimental!!! press enter to continue or Ctr+C to abort")"
+	read ignore
+
+	msg "$(gettext "Making source package: %s")" "$pkgbase $basever ($(date +%c))"
+	#enter_fakeroot
+
+	# sources
+	[ "$SOURCEPKG" == 1 ] && download_sources novcs allarch
+	[ "$SOURCEPKG" == 1 ] && check_source_integrity all
+
+	# debian archive
+	get_all_sources 'all_sources'
+	debian_archive="${pkgbase}_${basever}.debian.tar.xz"
+	source_debian_archive
+
+	# dsc
+	msg "$(gettext "Making dsc file: %s")" "${pkgbase}_${basever}.dsc"
+	[ "$SOURCEPKG" == 2 ] && unset all_sources
+	write_dsc > "${pkgbase}_${basever}.dsc"
+
 	exit $E_OK
 fi
 

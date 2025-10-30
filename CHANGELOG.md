@@ -20,9 +20,10 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - pre-deb extension hook
 - rm-local extension, remove local from path
 - firejail profile
+- build source package
 
 ### Removed
-- removed DEBBUILD
+- removed DEBBUILD from repo
 - no lint checks in fakeroot (bad idea?)
 - rm deprecated --printsrcinfo
 

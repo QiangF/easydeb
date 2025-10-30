@@ -35,6 +35,8 @@ _easydeb() {
         '--print-srcinfo'
         '--rm-deps'
         '--sync-deps'
+        '--source-package'
+        '--light-source'
         '--version'
         '--msg'
         '--msg2'
