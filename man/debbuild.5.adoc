@@ -274,5 +274,24 @@ This final step is used to actually put the files previously created into a dire
 *NOTE*
 You should not create files under *${pkgdir}/DEBIAN/*, as *easydeb*(8) uses that folder to create metadata for the built package.
 
+== CUSTOM CONTROL FIELDS
+Custom fields can be added to the control file by defining them in the DEBBUILD file. This is useful for adding package metadata that isn't covered by the standard fields.
+
+*Syntax*::
+  `control_fields+=('Field-Name: field value')`
+
+*Example*::
+  `control_fields+=('XB-My-Custom-Field: Custom Value')`
+
+This will add the following to the control file:
+  `XB-My-Custom-Field: Custom Value`
+
+*Notes*:
+- Field names should follow Debian control file naming conventions (alphanumeric and hyphens only)
+- Custom field names should be prefixed with `X` or `XS-` to avoid conflicts with official fields
+- Multiple fields can be added by appending to the `control_fields` array
+- Fields are added in the order they appear in the array
+- These fields will be included in the final control file after all standard fields
+
 == SEE ALSO
 *easydeb*(8)

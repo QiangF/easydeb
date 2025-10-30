@@ -20,6 +20,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Fixed bug, only check build and check dependencies, not dependencies
 - Fixed bug, installed size
 - Fixed bug, duplicates in SRCINFO
+- Documenting control_fields
 
 ## [16.0.0] - 2022-10-10
 ### Added
