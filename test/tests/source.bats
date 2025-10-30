@@ -99,3 +99,34 @@ load ../util/util
     mapfile -t tags < <(cd src/easydeb; git tag)
     [[ "${#tags[@]}" -gt 0 ]]
 }
+
+@test "correct source - additive behavior for arch and distro specific sources" {
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc 'package description'
+    debbuild array arch all
+    
+    # Base source
+    debbuild array source 'base-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array sha256sums 'SKIP'
+    
+    # Distro-specific source (using jammy since lsb_release is mocked)
+    debbuild array "jammy_source" 'jammy-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array "jammy_sha256sums" 'SKIP'
+    
+    # Architecture-specific source (using amd64 which is the actual arch)
+    debbuild array "source_amd64" 'amd64-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array "sha256sums_amd64" 'SKIP'
+    
+    # Distro+architecture-specific source
+    debbuild array "jammy_source_amd64" 'jammy-amd64-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array "jammy_sha256sums_amd64" 'SKIP'
+    
+    debbuild clean
+    easydeb -d
+    
+    # Verify that all sources were downloaded (should have 4 sources + 1 extracted dir)
+    [[ "$(find src/ -maxdepth 1 -type l | wc -l)" == "4" ]]  # 4 source symlinks
+}

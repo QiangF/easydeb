@@ -300,6 +300,56 @@ merge_arch_attrs() {
 	unset -v "${supported_attrs[@]/%/_$CARCH}"
 }
 
+merge_arch_sources() {
+	# Add distro-specific sources
+	local distro_source_data="$(eval echo "\${${distro_release_name}_source[@]}")"
+	if [[ "${distro_source_data}" != "" ]]; then
+		source+=(${distro_source_data})
+	fi
+
+	# Add architecture-specific sources
+	local arch_source_data="$(eval echo "\${source_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+	if [[ "${arch_source_data}" != "" ]]; then
+		source+=(${arch_source_data})
+	fi
+
+	# Add distro+architecture-specific sources
+	local distro_arch_source_data="$(eval echo "\${${distro_release_name}_source_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+	if [[ "${distro_arch_source_data}" != "" ]]; then
+		source+=(${distro_arch_source_data})
+	fi
+
+	# Merge checksums additively for each hash algorithm
+	for integ in "${known_hash_algos[@]}"; do
+		local sumname="${integ}sums"
+		
+		# Add distro-specific checksums
+		local distro_sum_data="$(eval echo "\${${distro_release_name}_${sumname}[@]}")"
+		if [[ "${distro_sum_data}" != "" ]]; then
+			eval "${sumname}+=(${distro_sum_data})"
+		fi
+
+		# Add architecture-specific checksums
+		local arch_sum_data="$(eval echo "\${${sumname}_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+		if [[ "${arch_sum_data}" != "" ]]; then
+			eval "${sumname}+=(${arch_sum_data})"
+		fi
+
+		# Add distro+architecture-specific checksums
+		local distro_arch_sum_data="$(eval echo "\${${distro_release_name}_${sumname}_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+		if [[ "${distro_arch_sum_data}" != "" ]]; then
+			eval "${sumname}+=(${distro_arch_sum_data})"
+		fi
+	done
+
+	# ensure that calling this function is idempotent.
+	unset -v "${distro_release_name}_source" "source_${EASYDEB_DPKG_ARCHITECTURE}" "${distro_release_name}_source_${EASYDEB_DPKG_ARCHITECTURE}"
+	for integ in "${known_hash_algos[@]}"; do
+		local sumname="${integ}sums"
+		unset -v "${distro_release_name}_${sumname}" "${sumname}_${EASYDEB_DPKG_ARCHITECTURE}" "${distro_release_name}_${sumname}_${EASYDEB_DPKG_ARCHITECTURE}"
+	done
+}
+
 source_buildfile() {
 	source_safe "$@"
 }
@@ -1232,6 +1282,7 @@ fi
 
 if (( !SOURCEONLY && !PRINTSRCINFO )); then
 	merge_arch_attrs
+	merge_arch_sources
 fi
 
 basever=$(get_full_version)

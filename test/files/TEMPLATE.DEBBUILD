@@ -37,6 +37,11 @@ jammy_replaces=$${jammy_replaces}
 jammy_source=$${jammy_source}
 jammy_sha256sums=$${jammy_sha256sums}
 
+source_amd64=$${source_amd64}
+sha256sums_amd64=$${sha256sums_amd64}
+jammy_source_amd64=$${jammy_source_amd64}
+jammy_sha256sums_amd64=$${jammy_sha256sums_amd64}
+
 var_makedepends=$${var_makedepends}
 makedepends_x86_64=$${makedepends_x86_64}
 bullseye_makedepends=$${bullseye_makedepends}

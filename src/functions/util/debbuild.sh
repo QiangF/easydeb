@@ -242,10 +242,27 @@ get_all_sources() {
 
 get_all_sources_for_arch() {
 	local aggregate l
-	array_build l 'source' && aggregate=("${l[@]}")
-	array_build l "${EASYDEB_DISTRO_CODENAME}_source" && aggregate=("${l[@]}")
-	array_build l "source_${EASYDEB_DPKG_ARCHITECTURE}" && aggregate=("${l[@]}")
-	array_build l "${EASYDEB_DISTRO_CODENAME}_source_${EASYDEB_DPKG_ARCHITECTURE}" && aggregate=("${l[@]}")
+	
+	# Start with base sources
+	if array_build l 'source'; then
+		aggregate+=("${l[@]}")
+	fi
+	
+	# Add distro-specific sources
+	if array_build l "${EASYDEB_DISTRO_CODENAME}_source"; then
+		aggregate+=("${l[@]}")
+	fi
+	
+	# Add architecture-specific sources
+	if array_build l "source_${EASYDEB_DPKG_ARCHITECTURE}"; then
+		aggregate+=("${l[@]}")
+	fi
+	
+	# Add distro+architecture-specific sources
+	if array_build l "${EASYDEB_DISTRO_CODENAME}_source_${EASYDEB_DPKG_ARCHITECTURE}"; then
+		aggregate+=("${l[@]}")
+	fi
+	
 	array_build "${1}" "aggregate"
 }
 

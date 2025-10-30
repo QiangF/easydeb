@@ -9,6 +9,15 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ## [Unreleased]
 
 ### Added
+### Removed
+### Changed
+- arch/distro sources are additive
+
+### Fixed
+
+## 0.5 - 2025-10-01
+
+### Added
 - enhances control field
 - messages translation placeholder
 - man translation placeholder
@@ -32,6 +41,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - refresh hidden options
 - refresh building
 - refactor building
+- distro/arch dependencies are additive
 - no prelint with --print-srcinfo --print-control
 
 ### Fixed
