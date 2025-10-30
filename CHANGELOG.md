@@ -9,6 +9,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ## [Unreleased]
 
 ### Added
+- Readded, lint in fakeroot, for pkgver
 ### Removed
 
 ### Changed

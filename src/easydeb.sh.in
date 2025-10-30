@@ -1245,15 +1245,11 @@ read_env
 # We don't set to 'pkgbase' yet so that we don't lint that variable when the user didn't set it.
 _pkgbase="${pkgbase:-${pkgname[0]}}"
 
-if [ "${INFAKEROOT}" == 1 ]; then
-	get_maintainers || exit $E_DEBBUILD_ERROR
-else
-	if [ "${PRELINT}" == 1 ]; then
+if [ "${PRELINT}" == 1 ]; then
 	# check the DEBBUILD for some basic requirements
 	lint_debbuild || exit $E_DEBBUILD_ERROR
-	else
+else
 	get_maintainers || exit $E_DEBBUILD_ERROR
-	fi
 fi
 
 # Now we can set 'pkgbase'.
