@@ -79,4 +79,8 @@ sudo_check() {
     fi
 }
 
+experimental_check() {
+    skip "skipping, experimental feature"
+}
+
 # vim: set ts=4 sw=4 expandtab:

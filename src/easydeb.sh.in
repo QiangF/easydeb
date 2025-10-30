@@ -282,7 +282,7 @@ error_function() {
 merge_arch_attrs() {
 	local attr current_env_vars supported_attrs=(
 		provides conflicts depends replaces optdepends
-		makedepends checkdepends)
+		builddepends checkdepends)
 
 	for attr in "${supported_attrs[@]}"; do
 		local distro_attr_data="$(eval echo "\${${distro_release_name}_${attr}_$CARCH[@]}")"
@@ -478,7 +478,7 @@ write_pkginfo() {
 	write_kv_pair "backup"      "${backup[@]}"
 	write_kv_pair "depend"      "${depends[@]}"
 	write_kv_pair "optdepend"   "${optdepends[@]//+([[:space:]])/ }"
-	write_kv_pair "makedepend"  "${makedepends[@]}"
+	write_kv_pair "makedepend"  "${builddepends[@]}"
 	write_kv_pair "checkdepend" "${checkdepends[@]}"
 }
 
@@ -575,7 +575,8 @@ create_package() {
 	write_control_info > "${pkgdir}/DEBIAN/control"
 
 	if in_array backup "${env_keys[@]}"; then
-		printf '%s\n' "${backup[@]}" > "${pkgdir}/DEBIAN/conffiles"
+		printf '%s\n' "${backup[@]}" > "${pkgdir}/
+DEBIAN/conffiles"
 	fi
 
 	# Maintainer scripts.
@@ -895,7 +896,7 @@ run_single_packaging() {
 
 	convert_relationships predepends "${predepends[@]}"
 	convert_relationships depends "${depends[@]}"
-	convert_relationships makedepends "${makedepends[@]}"
+	convert_relationships builddepends "${builddepends[@]}"
 	convert_relationships checkdepends "${checkdepends[@]}"
 	convert_relationships recommends "${recommends[@]}"
 	convert_relationships suggests "${suggests[@]}"
@@ -916,7 +917,7 @@ run_split_packaging() {
 }
 
 check_distro_variables() {
-	for i in depends optdepends conflicts provides replaces makedepends optdepends; do
+	for i in depends optdepends conflicts provides replaces builddepends optdepends; do
 
 		local variable_data="$(eval echo "\${${distro_release_name}_${i}[@]@Q}")"
 
@@ -1188,7 +1189,7 @@ fi
 unset pkgname "${debbuild_schema_strings[@]}" "${debbuild_schema_arrays[@]}"
 unset "${known_hash_algos[@]/%/sums}"
 unset -f pkgver prepare build check package "${!package_@}"
-unset "${!makedepends_@}" "${!depends_@}" "${!source_@}" "${!checkdepends_@}"
+unset "${!builddepends_@}" "${!depends_@}" "${!source_@}" "${!checkdepends_@}"
 unset "${!optdepends_@}" "${!conflicts_@}" "${!provides_@}" "${!replaces_@}"
 unset "${!cksums_@}" "${!md5sums_@}" "${!sha1sums_@}" "${!sha224sums_@}"
 unset "${!sha256sums_@}" "${!sha384sums_@}" "${!sha512sums_@}" "${!b2sums_@}"
@@ -1373,7 +1374,7 @@ remove_optdepends_description suggests "${suggests[@]}"
 
 convert_relationships predepends "${predepends[@]}"
 convert_relationships depends "${depends[@]}"
-convert_relationships makedepends "${makedepends[@]}"
+convert_relationships builddepends "${builddepends[@]}"
 convert_relationships checkdepends "${checkdepends[@]}"
 convert_relationships recommends "${recommends[@]}"
 convert_relationships suggests "${suggests[@]}"
@@ -1496,16 +1497,16 @@ else
 	# script, and put more checks into place, such as checking if we actually installed any new
 	# packages before running 'apt-mark auto'.
 	if (( NOCHECK == 0 )); then
-		# Check both makedepends and checkdepends when --no-check is not used
-		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
+		# Check both builddepends and checkdepends when --no-check is not used
+		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
 			mapfile -t missing_build_deps <<< "$tmpdepends"
 		fi
 	else
-		# Check only makedepends when --no-check is used
-		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}")" ; then
+		# Check only builddepends when --no-check is used
+		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
@@ -1521,14 +1522,14 @@ else
 			# Install the missing build deps.
 			msg "$(gettext "Installing missing build dependencies...")"
 			if (( NOCHECK == 0 )); then
-				# Install both makedepends and checkdepends
-				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
+				# Install both builddepends and checkdepends
+				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}" "${checkdepends[@]}"; then
 					error "$(gettext "Failed to install missing build dependencies.")"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi
 			else
-				# Install only makedepends when --no-check is used
-				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}"; then
+				# Install only builddepends when --no-check is used
+				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}"; then
 					error "$(gettext "Failed to install missing build dependencies.")"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi

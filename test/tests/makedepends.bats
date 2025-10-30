@@ -55,3 +55,50 @@ load ../util/util
     [[ "${status}" == "12" ]]
     [[ "${output}" == *"[!] Dependency 'z!bats' under 'makedepends' contains an invalid prefix: 'z'"* ]]
 }
+
+@test "makedepends fallback - makedepends should be used when builddepends is not set" {
+    experimental_check
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch all
+    debbuild array makedepends 'bats' 'bash'
+    debbuild clean
+    easydeb --light-source
+    # Check that makedepends was converted to builddepends in the .dsc file
+    [[ "$(grep '^Build-Depends:' *.dsc)" == "Build-Depends: bats, bash" ]]
+}
+
+@test "makedepends fallback - makedepends should be used when builddepends is empty" {
+    experimental_check
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch all
+    debbuild array builddepends
+    debbuild array makedepends 'bats' 'bash'
+    debbuild clean
+    easydeb --light-source
+    # Check that makedepends was converted to builddepends in the .dsc file
+    [[ "$(grep '^Build-Depends:' *.dsc)" == "Build-Depends: bats, bash" ]]
+}
+
+@test "makedepends fallback - builddepends and makedepends should be merged when both have content" {
+    experimental_check
+    debbuild string maintainer1 'Foo Bar <foo@bar.com>'
+    debbuild string pkgname testpkg
+    debbuild string pkgver 1.0.0
+    debbuild string pkgrel 1
+    debbuild string pkgdesc "package description"
+    debbuild array arch all
+    debbuild array builddepends 'zsh' 'fish'
+    debbuild array makedepends 'bats' 'bash'
+    debbuild clean
+    easydeb --light-source
+    # Check that builddepends and makedepends were merged in the .dsc file
+    [[ "$(grep '^Build-Depends:' *.dsc)" == "Build-Depends: zsh, fish, bats, bash" ]]
+}

@@ -9,6 +9,7 @@ pkgdesc=$${pkgdesc}
 arch=$${arch}
 depends=$${depends}
 optdepends=$${optdepends}
+builddepends=$${builddepends}
 makedepends=$${makedepends}
 checkdepends=$${checkdepends}
 conflicts=$${conflicts}

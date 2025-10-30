@@ -13,6 +13,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Changed
 - arch/distro sources are additive
+- makedepends renamed to builddepends, legacy fallback
 
 ### Fixed
 - missing skip-pgp-check in completions

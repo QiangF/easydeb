@@ -58,8 +58,8 @@ executable_vcs() {
 		return $ret
 	fi
 
-	# we currently only use global depends/makedepends arrays for --syncdeps
-	for attr in depends makedepends; do
+	# we currently only use global depends/builddepends arrays for --syncdeps
+	for attr in depends builddepends; do
 		get_debbuild_attribute "$pkg" "$attr" 1 'deps'
 		all_deps+=("${deps[@]}")
 

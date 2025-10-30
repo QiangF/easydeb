@@ -5,7 +5,7 @@
 :mansource: EASYDEB @EASYDEB_VERSION@
 
 == NAME
-DEBBUILD - file format used by easydeb(8). The name PKGBUILD is also recognized as a fallback.
+DEBBUILD - file format used by easydeb(8). The legacy name PKGBUILD is also recognized as a fallback (don't use).
 
 == DESCRIPTION
 DEBBUILD files are simple Bash scripts that tell *easydeb*(8) how to build a package.
@@ -103,7 +103,7 @@ If you need more specificity than the above allows (i.e. greater than one versio
 If you need to define alternative dependencies, you can do it like so, with no spaces.
 *('foo>=8.0|bar>=8.0' 'zoo')*
 
-Optional packages in optmakedepends, optdepends, recommends and suggests can be sufixed with a description of what functionality the dependency adds like so:
+Optional packages in optdepends, recommends and suggests can be sufixed with a description of what functionality the dependency adds like so:
 *recommends=('cups: printing support' 'foo>=8.0|bar>=8.0: zoo')*
 
 Tip: a package of architecture 'all' can depend on packages of multiple architectures, for example: wine.
@@ -116,16 +116,19 @@ Note: Packages listed here may optionally be prefixed with *d!*, marking the pac
 *predepends (optional, function, array)*::
 A list of packages that must be installed before the package can be installed. These dependencies are installed and configured before the package's pre-installation script is run. This is typically used for packages that are needed very early in the installation process, such as packages that provide essential system services or tools.
 
-*makedepends (optional, nofunction, array)*::
+*builddepends (optional, nofunction, array)*::
 An array of packages that are only required to build a program. This variable takes the same syntax as *depends*. Packages put here will be removed when using easydeb's *-r* option. Any packages listed under *depends* should not be duplicated here.
 
+*makedepends (optional, nofunction, array)*::
+This is the legacy fallback name for builddepends. Don't use. 
+
 *checkdepends (optional, nofunction, array)*::
-An array of packages needed to run the *check()* function in a DEBBUILD. This variable behaves the same way as *makedepends*.
+An array of packages needed to run the *check()* function in a DEBBUILD. This variable behaves the same way as *builddepends*.
 
 *optdepends (optional, function, array)*::
 An array of packages that aren't required for a program to run, but add additional features. By default they are added to recommends.  
 +
-*Note:* This is the legacy way to specify optional dependencies. For new packages, it's recommended to use *recommends* and *suggests* instead.
+*Note:* This is the legacy fallback way to specify optional dependencies. For new packages, it's recommended to use *recommends* and *suggests* instead.
 +
 This variable takes the same syntax with a few additions: ::
 +
@@ -255,7 +258,7 @@ easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* a
   `export EASYDEB_DISTRO_CODENAME="focal"`
   `export EASYDEB_DPKG_ARCHITECTURE="amd64"`
 
-Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *makedepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*. All the allowed dependencies are added together.
+Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *builddepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*. All the allowed dependencies are added together.
 
 When using this functionality under the *source* variable, one or more matching hash sum variables must also be present containing the same distro codename and system architecture (i.e. if *focal_source_amd64* is present, a hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* must also be present).
 

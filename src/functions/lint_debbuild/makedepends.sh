@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   makedepends.sh - Check the 'makedepends' array conforms to requirements.
+#   builddepends.sh - Check the 'builddepends' array conforms to requirements.
 #
 #   Copyright (c) 2014-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -29,9 +29,10 @@ source "$LIBRARY/util/message.sh"
 source "$LIBRARY/util/debbuild.sh"
 
 
-lint_debbuild_functions+=('lint_makedepends')
+lint_debbuild_functions+=('lint_builddepends')
 
 
-lint_makedepends() {
+lint_builddepends() {
 	lint_deps 'makedepends' '' || return 1
+	lint_deps 'builddepends' '' || return 1
 }

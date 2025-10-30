@@ -12,7 +12,7 @@ check_missing_dependencies() {
     else
         mapfile -t missing_dependencies <<< "$tmpdepends"
     fi
-    if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}")" ; then
+    if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
         error "$(gettext "Failed to check missing build dependencies.")"
         exit "${E_INSTALL_DEPS_FAILED}"
     else

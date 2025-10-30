@@ -75,7 +75,7 @@ write_dsc() {
     write_control_pair "Standards-Version"
     write_control_pair "Vcs-Browser"
     write_control_pair "Vcs-Git"
-    write_control_pair "Build-Depends" "${makedepends[@]}"
+    write_control_pair "Build-Depends" "${builddepends[@]}"
     write_control_pair "Build-Depends-Indep"
     write_control_pair "Package-List"
     write_control_pair "Checksums-Sha1" "$(source_checksums sha1sum)"

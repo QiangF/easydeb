@@ -14,7 +14,7 @@ check_distro_dependencies() {
     for dep_type in \
         depends \
         predepends \
-        makedepends \
+        builddepends \
         checkdepends \
         optdepends \
         recommends \

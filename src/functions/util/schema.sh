@@ -29,7 +29,7 @@ source "$LIBRARY/util/util.sh"
 known_hash_algos=({ck,md5,sha{1,224,256,384,512},b2})
 
 debbuild_schema_arrays=(arch backup checkdepends conflicts depends groups
-                        license makedepends noextract optdepends optmakedepends
+                        license builddepends noextract optdepends
                         options provides replaces suggests recommends predepends
                         breaks enhances source validpgpkeys control_fields
                         "${known_hash_algos[@]/%/sums}")
@@ -38,8 +38,8 @@ debbuild_schema_strings=(changelog epoch install preinst postinst prerm postrm
                          pkgbase pkgdesc pkgrel pkgver url)
 
 # This actually works for both architecture and dependency variable extensions now - we just haven't renamed it so we can still be compatible with previous code.
-debbuild_schema_arch_arrays=(checkdepends conflicts depends makedepends
-                             optdepends optmakedepends provides replaces
+debbuild_schema_arch_arrays=(checkdepends conflicts depends builddepends
+                             optdepends provides replaces
                              suggests recommends predepends breaks enhances
                              source control_fields "${known_hash_algos[@]/%/sums}")
 
