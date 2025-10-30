@@ -71,4 +71,7 @@ load_easydeb_config() {
 	source_easydeb_config "$EASYDEB_CONF"
 
 	eval "$restore_envvars"
+	
+	# Make APT_AUTH read-only to prevent overrides
+	[[ -v APT_AUTH ]] && readonly APT_AUTH
 }
