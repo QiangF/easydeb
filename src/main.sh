@@ -1393,9 +1393,18 @@ else
 	# libgcc-s1 anywhere. On that note, we gotta be a bit more cautious with the results of our
 	# script, and put more checks into place, such as checking if we actually installed any new
 	# packages before running 'apt-mark auto'.
-	if ! mapfile -t missing_build_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}"); then
-		error "$(gettext "Failed to check missing build dependencies.")"
-		exit "${E_INSTALL_DEPS_FAILED}"
+	if (( NOCHECK == 0 )); then
+		# Check both makedepends and checkdepends when --no-check is not used
+		if ! mapfile -t missing_build_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}"); then
+			error "$(gettext "Failed to check missing build dependencies.")"
+			exit "${E_INSTALL_DEPS_FAILED}"
+		fi
+	else
+		# Check only makedepends when --no-check is used
+		if ! mapfile -t missing_build_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}"); then
+			error "$(gettext "Failed to check missing build dependencies.")"
+			exit "${E_INSTALL_DEPS_FAILED}"
+		fi
 	fi
 	
 	if [[ "${#missing_build_deps[@]}" != 0 ]]; then
@@ -1405,9 +1414,18 @@ else
 			
 			# Install the missing build deps.
 			msg "$(gettext "Installing missing build dependencies...")"
-			if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
-				error "$(gettext "Failed to install missing build dependencies.")"
-				exit "${E_INSTALL_DEPS_FAILED}"
+			if (( NOCHECK == 0 )); then
+				# Install both makedepends and checkdepends
+				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
+					error "$(gettext "Failed to install missing build dependencies.")"
+					exit "${E_INSTALL_DEPS_FAILED}"
+				fi
+			else
+				# Install only makedepends when --no-check is used
+				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}"; then
+					error "$(gettext "Failed to install missing build dependencies.")"
+					exit "${E_INSTALL_DEPS_FAILED}"
+				fi
 			fi
 
 			# Get the list of packages that were just installed.

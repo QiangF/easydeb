@@ -28,6 +28,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Documenting control_fields
 - Fixed zipman
 - partial fixes for easydeb.conf
+- --no-check ignore checkdepends
 
 ## [16.0.0] - 2022-10-10
 ### Added

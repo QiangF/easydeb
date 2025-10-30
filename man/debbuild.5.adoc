@@ -121,8 +121,6 @@ An array of packages that are only required to build a program. This variable ta
 
 *checkdepends (optional, nofunction, array)*::
 An array of packages needed to run the *check()* function in a DEBBUILD. This variable behaves the same way as *makedepends*.
-+
-*BUG:* Packages in this list should only be checked for when the *check()* function is present and command-line arguments aren't stopping the function from running (likewise though, they aren't). Currently that means this variable is quite interchangeable with *makedepends*, though you shouldn't rely on that behavior.
 
 *optdepends (optional, function, array)*::
 An array of packages that aren't required for a program to run, but add additional features. By default they are added to recommends.  
