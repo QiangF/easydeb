@@ -3,7 +3,7 @@ convert_dependencies() {
     local old_depends=("${depends[@]}")
     local depname
     declare -g depends=()
-    declare -g predepends=()
+    [[ -z "${predepends+set}" ]] && declare -g predepends=() || declare -g predepends=("${predepends[@]}")
 
     for dep in "${old_depends[@]}"; do
 	if echo "${dep}" | grep -q '^p!'; then
@@ -17,8 +17,8 @@ convert_dependencies() {
     # Convert 'optdepends'.
     local old_optdepends=("${optdepends[@]}")
     unset optdepends
-    declare -g recommends=()
-    declare -g suggests=()
+    [[ -z "${recommends+set}" ]] && declare -g recommends=() || declare -g recommends=("${recommends[@]}")
+    [[ -z "${suggests+set}" ]] && declare -g suggests=() ||  declare -g suggests=("${suggests[@]}")
 
     for dep in "${old_optdepends[@]}"; do
         if echo "${dep}" | grep -Eq '^r!|^s!'; then

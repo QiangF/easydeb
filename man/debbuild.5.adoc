@@ -94,6 +94,9 @@ Version restrictions can be specified via comparison operators (*>*, *>=*, *=*, 
 If you need more specificity than the above allows (i.e. greater than one version, while also less than another), you can repeat the package name multiple times with each operator, i.e.::
 *depends=('foo>=1.0.0' 'foo<2.0.0')*
 
+*predepends (optional, function, array)*::
+A list of packages that must be installed before the package can be installed. These dependencies are installed and configured before the package's pre-installation script is run. This is typically used for packages that are needed very early in the installation process, such as packages that provide essential system services or tools.
+
 *makedepends (optional, nofunction, array)*::
 An array of packages that are only required to build a program. This variable takes the same syntax as *depends*. Packages put here will be removed when using easydeb's *-r* option. Any packages listed under *depends* should not be duplicated here.
 
@@ -105,14 +108,22 @@ An array of packages needed to run the *check()* function in a DEBBUILD. This va
 *optdepends (optional, function, array)*::
 An array of packages that aren't required for a program to run, but add additional features. Packages in this list won't be checked as build dependencies, regardless of where placed. If you need said behavior, add said packages to *makedepends* or *checkdepends*.
 +
+*Note:* This is the legacy way to specify optional dependencies. For new packages, it's recommended to use *recommends* and *suggests* instead.
++
 This variable takes the same syntax as *depends* with a few additions: ::
 +
 `1.` Packages listed here may optionally be prefixed with *r!* or *s!*. Adding the *r!* prefix will mark said dependency as recommended in the built package, while adding *s!* or simply omitting any prefix will mark the package as suggested (*deb-control*(5)).
 +
 `2.` Packages listed here can be prefixed with a description of what functionality the dependency adds like so:
-+
+
 *optdepends=('cups: printing support')*
 
+*recommends (optional, function, array)*::
+An array of packages that are recommended but not strictly required. These packages will be installed by default when installing this package, but can be excluded with the *--no-install-recommends* flag in apt. This is the preferred way to specify recommended dependencies in new packages.
++
+*suggests (optional, function, array)*::
+An array of packages that are suggested but not required. These packages won't be installed by default but may be suggested by the package manager. This is the preferred way to specify suggested dependencies in new packages.
++
 *conflicts (optional, function, array)*::
 A list of packages that the built package can't be installed at the same time with. This variable takes the same syntax as *depends*. Any packages listed here will be required to be uninstalled before the built package can be installed. Specifying comparison operators will cause the package to only conflict with package versions that the operator covers.
 
