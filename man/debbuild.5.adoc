@@ -220,9 +220,15 @@ At minimum, one of these types **must** be present, though you may have more tha
 *sha256sums=('SKIP')*
 
 === DISTRO AND ARCHITECTURE SPECIFIC VARIABLES
-easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*.
+easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*. These variables can be overridden by the user by setting *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE* respectively in the DEBBUILD file.
 
 *EASYDEB_DISTRO_CODENAME* specifies the current distribution of the OS, as seen by the output of *'lsb_release -cs'* (*lsb_release*(1)). *EASYDEB_DPKG_ARCHITECTURE* specifies the current system's architecture, as reported by *'dpkg --print-architecture'* (*dpkg*(1)).
+
+*Example*::
+  `EASYDEB_DISTRO_CODENAME="focal"`
+  `EASYDEB_DPKG_ARCHITECTURE="amd64"`
+
+*Note*: These variables should be set at the top of the DEBBUILD file, before any distro/architecture-specific variables are used.
 
 Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *makedepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*.
 
@@ -273,6 +279,47 @@ This final step is used to actually put the files previously created into a dire
 
 *NOTE*
 You should not create files under *${pkgdir}/DEBIAN/*, as *easydeb*(8) uses that folder to create metadata for the built package.
+
+
+== MESSAGE FUNCTIONS
+The following functions are available for displaying messages in DEBBUILD files and extensions:
+
+*msg("message")*::
+  Displays a success/status message in green.
+  +
+  Example: `msg "Package built successfully"`
+
+*msg2("message")*::
+  Displays an indented secondary message in blue.
+  +
+  Example: `msg2 "Installing to /usr/bin"`
+
+*warning("message")*::
+  Displays a warning message in yellow (to stderr).
+  +
+  Example: `warning "File already exists, skipping"`
+
+*warning2("message")*::
+  Displays an indented secondary warning in yellow.
+  +
+  Example: `warning2 "Using default configuration"`
+
+*error("message")*::
+  Displays an error message in red (to stderr).
+  Typically followed by `exit 1`.
+  +
+  Example: `error "Missing required file" && exit 1`
+
+*error2("message")*::
+  Displays an indented secondary error message in red.
+  +
+  Example: `error2 "File not found: $file"`
+
+*Notes*:
+- All functions support printf-style formatting
+- Messages respect the `QUIET` flag (except error functions)
+- Use `MSG_PREFIX` to add a custom prefix to messages
+- Error and warning messages are sent to stderr
 
 == CUSTOM CONTROL FIELDS
 Custom fields can be added to the control file by defining them in the DEBBUILD file. This is useful for adding package metadata that isn't covered by the standard fields.
