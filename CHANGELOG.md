@@ -24,6 +24,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Removed
 - removed DEBBUILD
 - no lint checks in fakeroot (bad idea?)
+- rm deprecated --printsrcinfo
 
 ### Changed
 - tests on repo, not installed easydeb
