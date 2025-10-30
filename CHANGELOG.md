@@ -16,8 +16,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - toggle color in python module
 - AUR check, for registering in the AUR
 - translation of python and perl scripts
-- python bytecode management
+- python bytecode management extension
 - pre-deb extension hook
+- rm-local extension, remove local from path
 
 ### Removed
 - removed DEBBUILD

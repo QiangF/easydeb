@@ -192,6 +192,8 @@ gzips man pages.
 +
 *python-bytecode(pre-deb)*::
 Manages python bytecode. It installs scripts to generate the bytecode on intall.
+*rm-local (post-package)*::
+Removes local folder from installation path (/usr/local/foo > /usr/foo). It will not work if executables are hardcoded to local.
 
 *OPTIONS (deprecated, nofunction, array)*::
 WARNING: The `OPTIONS` array is deprecated and mostly broken. It is strongly recommended to use `extensions` instead. The `OPTIONS` array may be removed in a future version of easydeb.
