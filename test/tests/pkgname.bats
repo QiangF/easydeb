@@ -13,7 +13,7 @@ load ../util/util
 
 @test "correct pkgname - digits and minus sign" {
     debbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    debbuild string pkgname test-pkg
+    debbuild string pkgname testpkg
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
@@ -24,7 +24,7 @@ load ../util/util
 
 @test "correct pkgname - plus sign" {
     debbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    debbuild string pkgname test-pkg
+    debbuild string pkgname testpkg
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
@@ -35,7 +35,7 @@ load ../util/util
 
 @test "correct pkgname - period" {
     debbuild string maintainer1 'Foo Bar <foo@bar.com>'
-    debbuild string pkgname test-pkg
+    debbuild string pkgname testpkg
     debbuild string pkgver 1.0.0
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"

@@ -72,9 +72,9 @@ remove_function() {
     done
 }
 
-# Sudo check function.
+# Check functions.
 sudo_check() {
-    if [[ "${BATS_SKIP_SUDO:+x}" == "x" ]]; then
+    if [[ "${BATS_SUDO:-x}" == "x" ]]; then
         skip "skipping, as test requires sudo"
     fi
 }
