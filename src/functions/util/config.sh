@@ -45,12 +45,10 @@ source_easydeb_config() {
 
 	# Source user-specific easydeb.conf overrides, but only if no override config
 	# file was specified
-	XDG_PACMAN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/pacman"
+	XDG_EASYDEB_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/easydeb"
 	if [[ $EASYDEB_CONF = "/etc/easydeb.conf" ]]; then
-		if [[ -r $XDG_PACMAN_DIR/easydeb.conf ]]; then
-			source_safe "$XDG_PACMAN_DIR/easydeb.conf"
-		elif [[ -r $HOME/.easydeb.conf ]]; then
-			source_safe "$HOME/.easydeb.conf"
+		if [[ -r $XDG_EASYDEB_DIR/easydeb.conf ]]; then
+			source_safe "$XDG_EASYDEB_DIR/easydeb.conf"
 		fi
 	fi
 }

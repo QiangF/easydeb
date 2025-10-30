@@ -102,7 +102,11 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
   Print a message styled in the format of running *error2* from a DEBBUILD.
 
 == CONFIGURATION FILE
-*easydeb* reads configuration options from */etc/easydeb.conf* if it exists.
+*easydeb* reads configuration options from the following locations in order of precedence:
+
+1. *$EASYDEB_CONF* (if the environment variable is set)
+2. *~/.config/easydeb/easydeb.conf* (or *$XDG_CONFIG_HOME/easydeb/easydeb.conf* if *$XDG_CONFIG_HOME* is set)
+3. */etc/easydeb.conf*
 
 *Note*: This configuration system is mostly left overs from pkgbuild and most aren't functional.
 
