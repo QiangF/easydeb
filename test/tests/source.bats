@@ -7,7 +7,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
     debbuild array arch all
-    debbuild array source 'https://github.com/exponentialmatrix/easydeb'
+    debbuild array source 'https://codeberg.org/easydeb/easydeb'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     easydeb -d
@@ -34,7 +34,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
     debbuild array arch all
-    debbuild array source 'easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array source 'easydeb.tar.gz::https://codeberg.org/easydeb/easydeb/archive/refs/tags/0.0.1.tar.gz'
     debbuild array sha256sums 'SKIP'
     debbuild array noextract 'easydeb.tar.gz'
     debbuild clean
@@ -49,7 +49,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
     debbuild array arch all
-    debbuild array source 'https://incorrectgithub.com/exponentialmatrix/easydeb'
+    debbuild array source 'https://incorrectcodeberg.org/easydeb/easydeb'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     run easydeb -d
@@ -63,7 +63,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
     debbuild array arch all
-    debbuild array source 'https://github.com/exponentialmatrix/easydeb'
+    debbuild array source 'https://codeberg.org/easydeb/easydeb'
     debbuild clean
     run easydeb -d
     [[ "${status}" == "12" ]]
@@ -91,7 +91,7 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string pkgdesc 'package description'
     debbuild array arch all
-    debbuild array source 'git+https://github.com/exponentialmatrix/easydeb'
+    debbuild array source 'git+https://codeberg.org/easydeb/easydeb'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     easydeb -d
@@ -109,19 +109,19 @@ load ../util/util
     debbuild array arch all
     
     # Base source
-    debbuild array source 'base-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array source 'base-easydeb.tar.gz::https://codeberg.org/easydeb/easydeb/archive/refs/tags/0.0.1.tar.gz'
     debbuild array sha256sums 'SKIP'
     
     # Distro-specific source (using jammy since lsb_release is mocked)
-    debbuild array "jammy_source" 'jammy-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array "jammy_source" 'jammy-easydeb.tar.gz::https://codeberg.org/easydeb/easydeb/archive/refs/tags/0.0.1.tar.gz'
     debbuild array "jammy_sha256sums" 'SKIP'
     
     # Architecture-specific source (using amd64 which is the actual arch)
-    debbuild array "source_amd64" 'amd64-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array "source_amd64" 'amd64-easydeb.tar.gz::https://codeberg.org/easydeb/easydeb/archive/refs/tags/0.0.1.tar.gz'
     debbuild array "sha256sums_amd64" 'SKIP'
     
     # Distro+architecture-specific source
-    debbuild array "jammy_source_amd64" 'jammy-amd64-easydeb.tar.gz::https://github.com/exponentialmatrix/easydeb/archive/refs/tags/0.0.1.tar.gz'
+    debbuild array "jammy_source_amd64" 'jammy-amd64-easydeb.tar.gz::https://codeberg.org/easydeb/easydeb/archive/refs/tags/0.0.1.tar.gz'
     debbuild array "jammy_sha256sums_amd64" 'SKIP'
     
     debbuild clean

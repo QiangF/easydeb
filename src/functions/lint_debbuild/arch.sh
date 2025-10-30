@@ -71,7 +71,7 @@ lint_arch() {
 		fi
 	done
 
-	# Make sure the user didn't provide an architecture-overridable item as an item in 'arch=()' (see https://github.com/easydeb/easydeb/issues/92).
+	# Make sure the user didn't provide an architecture-overridable item as an item in 'arch=()' (see https://github.com/makedeb/makedeb/issues/92).
 	for debbuild_variable in "${debbuild_schema_arch_arrays[@]}"; do
 		for a in "${arch[@]}"; do
 			if echo "${a}" | grep -q "${debbuild_variable}"; then

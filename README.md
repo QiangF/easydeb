@@ -11,7 +11,7 @@ The recommended way to install easydeb is through the release.
 
 Once you have it, you can also use the DEBBUILD for easydeb to package its self.:
 
-`git clone https://github.com/exponentialmatrix/easydeb-git`
+`git clone https://codeberg.org/easydeb/easydeb-git`
 `cd easydeb-git`
 `easydeb`
 
@@ -29,6 +29,7 @@ See
 
 ## DEBBUILDs
 
-[DEBBUILDs](https://github.com/exponentialmatrix/DEBBUILDs), a collection of building profiles.
+[DEBBUILDs](
+https://codeberg.org/easydeb/DEBBUILDs), a collection of building profiles.
 
 ## Support
