@@ -101,17 +101,26 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *--error2*::
   Print a message styled in the format of running *error2* from a DEBBUILD.
 
+== CONFIGURATION FILE
+*easydeb* reads configuration options from */etc/easydeb.conf* if it exists.
+
+*Note*: This configuration system is mostly left overs from pkgbuild and most aren't functional.
+
+*APT_AUTH* (array):
+  Command and arguments used for privilege escalation when running APT commands. Defaults to *(sudo)*.
+
+*APT_AUTH_ENV* (array):
+  Additional arguments to pass to the privilege escalation command when environment variables need to be preserved. Used with the *--pass-env* flag. Defaults to *(-E)*.
+
+Example:
+----
+# Working configuration options
+APT_AUTH=(sudo)
+APT_AUTH_ENV=(-E)
+----
+
 == EXIT STATUS
 *easydeb* exits with an exit code of 0 on success, and 1 in all other events.
-
-== BUGS
-Issues, as well as feature requests, should be reported on the project's GitHub page:
-
-https://github.com/easydeb/easydeb/issues
-
-Matrix is also used as our primary method of real-time communication, being where most discussions (outside of the issue tracker) take place. All rooms are joined via a Matrix space, which can be accessed via the following:
-
-#easydeb:hunterwittenborn.com
 
 == AUTHORS
 

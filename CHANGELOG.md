@@ -15,6 +15,8 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Backward compatibility with `optdepends` and `PKGBUILD`
 - reorder control
 - pkgrel is optional
+- Refactor priviledge escalation
+- Configuration for alternate priviledge escalation methods
 
 ### Fixed
 - Fixed bug, only check build and check dependencies, not dependencies

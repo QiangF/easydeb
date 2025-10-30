@@ -112,7 +112,6 @@ SKIPPGPCHECK=0
 SIGNPKG=''
 SPLITPKG=0
 SOURCEONLY=0
-SUDOARGS=()
 SYNCDEPS=0
 VERIFYSOURCE=0
 CONTROL_FIELDS=()
@@ -696,7 +695,7 @@ install_package() {
 		pkglist+=("${PKGDEST}/${pkg}_${fullver}_${pkgarch}.deb")
 	done
 
-	if ! sudo "${SUDOARGS[@]}" -- apt-get install --reinstall "${APTARGS[@]}" -- "${pkglist[@]}"; then
+	if ! run_privileged apt-get install --reinstall "${APTARGS[@]}" -- "${pkglist[@]}"; then
 		warning "$(gettext "Failed to install built package(s).")"
 		return $E_INSTALL_FAILED
 	fi
@@ -704,7 +703,7 @@ install_package() {
 	if (( "${ASDEPS}" )); then
 		msg "$(gettext "Marking built package(s) as automatically installed...")" "${pkgbase}"
 
-		if ! sudo "${SUDOARGS[@]}" -- apt-mark auto "${pkgname[@]}"; then
+		if ! run_privileged apt-mark auto "${pkgname[@]}"; then
 			warning "$(gettext "Failed to mark built package(s) as automatically installed.")"
 		fi
 	fi
@@ -898,7 +897,7 @@ usage() {
 	printf -- "$(gettext "  --allow-downgrades    Allow packages to be downgraded")\n"
 	printf -- "$(gettext "  --no-confirm          Don't ask before installing packages")\n"
 	echo
-	printf -- "$(gettext "The following options can modify the behavior of 'sudo' when it is called:")\n"
+	printf -- "$(gettext "The following options can modify the behavior of privilege escalation when it is called:")\n"
 	printf -- "$(gettext "  --pass-env            Pass the current user's environment variables")\n"
 	echo
 	printf -- "$(gettext "The following can be used to print easydeb-styled messages:")\n"
@@ -996,8 +995,8 @@ while true; do
 		--allow-downgrades)      APTARGS+=('--allow-downgrades') ;;
 		--no-confirm)            APTARGS+=('-y') ;;
 
-		# Sudo options.
-		--pass-env)              SUDOARGS+=('-E') ;;
+		# Privilege escalation options.
+		--pass-env)              handle_pass_env ;;
 
 		# Message options.
 		--msg)                   shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='msg' ;;
@@ -1400,7 +1399,7 @@ else
 			
 			# Install the missing build deps.
 			msg "$(gettext "Installing missing build dependencies...")"
-			if ! sudo "${SUDOARGS[@]}" -- apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
+			if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
 				error "$(gettext "Failed to install missing build dependencies.")"
 				exit "${E_INSTALL_DEPS_FAILED}"
 			fi
@@ -1413,7 +1412,7 @@ else
 			# We have to make sure 'newly_installed_packages' isn't empty due to the aformentioned bug above the Python script call.
 			msg "$(gettext "Marking newly installed build dependencies as automatically installed...")"
 			if [[ "${#newly_installed_packages[@]}" != 0 ]]; then
-				if ! sudo apt-mark auto "${newly_installed_packages[@]}" 1> /dev/null; then
+				if ! run_privileged apt-mark auto "${newly_installed_packages[@]}" 1> /dev/null; then
 					error "$(gettext "Failed to mark installed build dependencies as automatically installed.")"
 					error "$(gettext "You may need to run 'apt-mark auto' with the following packages:")"
 
@@ -1516,7 +1515,7 @@ msg "$(gettext "Finished making: %s")" "$pkgbase $basever ($(date +%c))"
 if (( "${RMDEPS}" )); then
 	if [[ "${#BUILDTIME_INSTALLED_BUILD_DEPS[@]}" -gt 0 ]]; then
 		msg "$(gettext "Removing build dependencies installed for this build...")"
-		if ! sudo "${SUDOARGS[@]}" -- apt-get remove "${APTARGS[@]}" -- "${BUILDTIME_INSTALLED_BUILD_DEPS[@]}"; then
+		if ! run_privileged apt-get remove "${APTARGS[@]}" -- "${BUILDTIME_INSTALLED_BUILD_DEPS[@]}"; then
 			error "$(gettext "Failed to remove build dependencies.")"
 			exit "${E_REMOVE_DEPS_FAILED}"
 		fi
