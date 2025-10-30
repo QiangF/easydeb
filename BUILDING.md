@@ -5,7 +5,7 @@ The following partially outdated instructions are for people who want to create 
 First, you need to clone the easydeb repository:
 
 ```sh
-git clone 'https://github.com/easydeb/easydeb'
+git clone 'https://gitea.com/easydeb/easydeb'
 ```
 
 Note that the `alpha` branch is the default branch that is cloned. If you are packaging easydeb for a production environment, you should checkout and use the `stable` branch:

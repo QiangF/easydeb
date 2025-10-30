@@ -10,7 +10,7 @@ PO_DIR="$ROOT_DIR/po"
 # Default values
 PACKAGE_NAME="${PACKAGE_NAME:-easydeb}"
 PACKAGE_VERSION="${PACKAGE_VERSION:-git}"
-BUGS_ADDRESS="${BUGS_ADDRESS:-https://codeberg.org/easydeb/easydeb/issues}"
+BUGS_ADDRESS="${BUGS_ADDRESS:-https://gitea.com/easydeb/easydeb/easydeb/issues}"
 COPYRIGHT_HOLDER="${COPYRIGHT_HOLDER:-easydeb authors}"
 
 # Create output directory

@@ -221,8 +221,8 @@ easydeb currently has native support for building from Git, SVN and hg sources. 
 
 To use these kind of sources, add your source URLs in the *source* array, and prepend the source name with either *git+* or *svn+*, for Git and SVN respectively. If using a *name::* prefix, place the VCS prefix after it. For example: ::
 +
-*source=('git+https://codeberg.org/easydeb/easydeb')*
-*source=('easydeb-src::git+https://codeberg.org/easydeb/easydeb')*
+*source=('git+https://gitea.com/easydeb/easydeb/easydeb')*
+*source=('easydeb-src::git+https://gitea.com/easydeb/easydeb/easydeb')*
 
 When using the Git VCS, you can also specify a *#key=value* parameter, where *key* is one of the following: ::
 *branch*: A Git branch to checkout to.
@@ -231,7 +231,7 @@ When using the Git VCS, you can also specify a *#key=value* parameter, where *ke
 
 For example: ::
 +
-*source=('git+https://codeberg.org/easydeb/easydeb#tag=v15.0.2-stable')*
+*source=('git+https://gitea.com/easydeb/easydeb/easydeb#tag=v15.0.2-stable')*
 
 === INTEGRITY
 An array of checksums for files in the *source* array. The number of items in this array **must** match that in *source*, with each item corresponding to that in *source* in the order they appear. The checksums in this array should always be those provided by the upstream program/distributor.
