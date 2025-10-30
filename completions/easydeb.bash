@@ -34,6 +34,7 @@ _easydeb() {
         '--print-control'
         '--print-srcinfo'
         '--rm-deps'
+        '--skip-pgp-check'
         '--sync-deps'
         '--source-package'
         '--light-source'

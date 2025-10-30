@@ -10,10 +10,12 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Added
 ### Removed
+
 ### Changed
 - arch/distro sources are additive
 
 ### Fixed
+- missing skip-pgp-check in completions
 
 ## 0.5 - 2025-10-01
 
