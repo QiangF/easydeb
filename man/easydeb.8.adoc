@@ -86,6 +86,9 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *--pass-env*::
   Passes the current user's environment variables to *sudo*(8) calls. This is needed for things like dependency installation when you want to pass the *DEBIAN_FRONTEND* environment variable to *apt-get*(8) calls.
 
+*--aur-check*::
+  Needed for registering an account in the AUR.
+
 *--msg*::
   Print a message styled in the format of running *msg* from a DEBBUILD.
 

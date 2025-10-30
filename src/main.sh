@@ -95,7 +95,6 @@ INFAKEROOT=0
 INSTALL=0
 LOGGING=0
 LINTDEBBUILD=0
-MPR_CHECK=0
 EASYDEB_MESSAGE=''
 EASYDEB_MESSAGE_TYPE=''
 NEEDED=0
@@ -902,6 +901,7 @@ usage() {
 	printf -- "$(gettext "  --print-control       Print a generated control file and exit")\n"
 	printf -- "$(gettext "  --print-srcinfo       Print a generated .SRCINFO file and exit")\n"
 	printf -- "$(gettext "  --skip-pgp-check      Do not verify source files against PGP signatures")\n"
+        printf -- "$(gettext "  --aur-check           Needed for registering an account in the AUR")\n"
 	echo
 	printf -- "$(gettext "The following options can modify the behavior of APT during package and dependency installation:")\n"
 	printf -- "$(gettext "  --as-deps             Mark built packages as automatically installed")\n"
@@ -928,16 +928,22 @@ version() {
 	printf "Installed from ${EASYDEB_INSTALLATION_SOURCE^^}\n"
 }
 
-mpr_check() {
+aur_check() {
+	# getting versions and year
+	local year="$(curl -sL --retry 3 --retry-delay 3 https://archlinux.org/packages/core/x86_64/pacman/ | grep "dateCreated" | sed 's/.*content="//;s/-.*//')"
+	local meson="$(curl -sL --retry 3 --retry-delay 3 https://gitlab.archlinux.org/pacman/pacman/-/raw/master/meson.build)"
+	local pacman_version="$(echo "${meson}" | grep -m 1 "version :" | cut -d \' -f 2)"
+	local alpm_version="$(echo "${meson}" | grep -m 1 libalpm_version | cut -d \' -f 2)"
+
 	printf "
- .--.                  Pacman v6.0.0 - libalpm v13.0.0
-/ _.-' .-.  .-.  .-.   Copyright (C) 2006-2021 Pacman Development Team
+ .--.                  Pacman v%s - libalpm v%s
+/ _.-' .-.  .-.  .-.   Copyright (C) 2006-%s Pacman Development Team
 \  '-. '-'  '-'  '-'   Copyright (C) 2002-2006 Judd Vinet
  '--'
                        This program may be freely redistributed under
                        the terms of the GNU General Public License.
 
-"
+", "${pacman_version}", "${alpm_version}", "${year}"
 }
 
 ###################
@@ -962,7 +968,7 @@ OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'printsrcinfo'
 	  'skip-pgp-check' 'as-deps' 'no-confirm' 'no-build' 'no-check'
-	  'in-fakeroot' 'lint' 'no-prelint' 'mpr-check' 'pass-env'
+	  'in-fakeroot' 'lint' 'no-prelint' 'aur-check' 'pass-env'
 	  'allow-downgrades'
 	  'msg:' 'msg2:' 'warning:' 'warning2:' 'error:' 'error2:' 'print-function-dir'
 	  'no-color'
@@ -991,7 +997,7 @@ while true; do
 		-r|--rm-deps)            RMDEPS=1 ;;
 		-s|--sync-deps)          SYNCDEPS=1 ;;
 		--lint)                  LINTDEBBUILD=1 ;;
-		--mpr-check)             mpr_check; exit $E_OK ;;
+		--aur-check)             aur_check; exit $E_OK ;;
                 --no-prelint)            PRELINT=0 ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;

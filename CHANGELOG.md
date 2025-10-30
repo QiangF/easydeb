@@ -14,6 +14,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - man translation placeholder
 - `--no-prelint` no lint before building, other minor lint usability improvements
 - toggle color in python module
+- AUR check, for registering in the AUR
 
 ### Removed
 - removed DEBBUILD

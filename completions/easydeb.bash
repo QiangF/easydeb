@@ -16,6 +16,7 @@ _easydeb() {
     longopts=(
         '--allow-downgrades'
         '--as-deps'
+        '--aur-check'
         '--field'
         '--file'
         '--gen-integ'
