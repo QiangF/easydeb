@@ -18,7 +18,7 @@ mkdir -p "$PO_DIR"
 
 # Find all shell scripts in src/
 shopt -s globstar nullglob
-sh_files=("$SRC_DIR/"*.sh "$SRC_DIR/"**/*.sh)
+sh_files=("$SRC_DIR/"*.sh.in "$SRC_DIR/"*.sh "$SRC_DIR/"**/*.sh)
 
 # Also find executable files with shell shebang
 while IFS= read -r f; do

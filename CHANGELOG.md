@@ -24,6 +24,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - tests on repo, not installed easydeb
 - refresh hidden options
 - refresh building
+- refactor building
 
 ### Fixed
 - fixed EASYDEB_DISTRO_CODENAME

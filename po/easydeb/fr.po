@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: easydeb git\n"
 "Report-Msgid-Bugs-To: https://github.com/easydeb/issues\n"
-"POT-Creation-Date: 2025-08-12 12:10+0200\n"
+"POT-Creation-Date: 2025-08-17 15:56+0200\n"
 "PO-Revision-Date: 2025-08-12 12:10+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -13,89 +13,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/main.sh:903
+#: src/easydeb.sh.in:908
 msgid "  --allow-downgrades    Allow packages to be downgraded"
 msgstr "- Les lieux de renom"
 
-#: src/main.sh:902
+#: src/easydeb.sh.in:907
 msgid "  --as-deps             Mark built packages as automatically installed"
 msgstr ""
 "- en mesure de marquer des packages construits comme automatiquement installé"
 
-#: src/main.sh:914
+#: src/easydeb.sh.in:904
+msgid "  --aur-check           Needed for registering an account in the AUR"
+msgstr ""
+
+#: src/easydeb.sh.in:919
 msgid "  --error               Print an error message to stderr"
 msgstr "- Error Imprimez un message d'erreur à Stderr"
 
-#: src/main.sh:915
+#: src/easydeb.sh.in:920
 msgid "  --error2              Print an error2 message to stderr"
 msgstr "--Error2 Imprimez un message d'erreur2 à stderr"
 
-#: src/main.sh:893
+#: src/easydeb.sh.in:896
 msgid "  --lint                Link the DEBBUILD for conformity requirements"
 msgstr "- Linter Link the Debbuild pour les exigences de conformité"
 
-#: src/main.sh:910
+#: src/easydeb.sh.in:915
 msgid "  --msg                 Print a msg message to stdout"
 msgstr "--MSG Imprimez un message MSG à STDOUT"
 
-#: src/main.sh:911
+#: src/easydeb.sh.in:916
 msgid "  --msg2                Print a msg2 message to stdout"
 msgstr "--MSG2 Imprimez un message msg2 à STDOUT"
 
-#: src/main.sh:894
+#: src/easydeb.sh.in:898
 msgid ""
 "  --no-build            Skip running of the 'build()' function in the "
 "DEBBUILD"
 msgstr "- NO-BUILD SAUT LE RUNAGE DE LA FONCTION 'BUILT ()' dans la Debbuild"
 
-#: src/main.sh:895
+#: src/easydeb.sh.in:899
 msgid ""
 "  --no-check            Skip running of the 'check()' function in the "
 "DEBBUILD"
 msgstr ""
 "--No-vérifiez le fonctionnement de la fonction 'check ()' dans la debbuild"
 
-#: src/main.sh:896
+#: src/easydeb.sh.in:900
 msgid "  --no-color            Disable colored output"
 msgstr "- non-couleur désactiver la sortie colorée"
 
-#: src/main.sh:904
+#: src/easydeb.sh.in:909
 msgid "  --no-confirm          Don't ask before installing packages"
 msgstr "- Pas de confirmation ne demandez pas avant d'installer des packages"
 
-#: src/main.sh:907
+#: src/easydeb.sh.in:897
+#, fuzzy
+msgid ""
+"  --no-prelint          Don't check the DEBBUILD for conformity before "
+"building"
+msgstr "- Linter Link the Debbuild pour les exigences de conformité"
+
+#: src/easydeb.sh.in:912
 msgid "  --pass-env            Pass the current user's environment variables"
 msgstr ""
 "- pass-env passer les variables d'environnement de l'utilisateur actuel"
 
-#: src/main.sh:897
+#: src/easydeb.sh.in:901
 msgid "  --print-control       Print a generated control file and exit"
 msgstr "- print-control Imprimez un fichier de contrôle généré et sortie"
 
-#: src/main.sh:898
+#: src/easydeb.sh.in:902
 msgid "  --print-srcinfo       Print a generated .SRCINFO file and exit"
 msgstr "--print-srcinfo imprime un fichier .srcinfo généré et quitter"
 
-#: src/main.sh:899
+#: src/easydeb.sh.in:903
 msgid ""
 "  --skip-pgp-check      Do not verify source files against PGP signatures"
 msgstr ""
 "--Skip-PGP-Check ne vérifie pas les fichiers source par rapport aux "
 "signatures PGP"
 
-#: src/main.sh:912
+#: src/easydeb.sh.in:917
 msgid "  --warning             Print a warning message to stderr"
 msgstr "- Warning Imprimez un message d'avertissement à Stderr"
 
-#: src/main.sh:913
+#: src/easydeb.sh.in:918
 msgid "  --warning2            Print a warning2 message to stderr"
 msgstr "--Warning2 Imprimez un message d'avertissement2 à stderr"
 
-#: src/main.sh:883
+#: src/easydeb.sh.in:886
 msgid "  -A, --ignore-arch     Ignore errors about mismatching architectures"
 msgstr "-A, --ignore-arar ignore les erreurs sur les architectures de décalage"
 
-#: src/main.sh:885
+#: src/easydeb.sh.in:888
 msgid ""
 "  -F, --file, -p        Specify a location to the build file (defaults to "
 "'DEBBUILD')"
@@ -103,7 +114,7 @@ msgstr ""
 "-F, --file, -p Spécifiez un emplacement dans le fichier de construction (par "
 "défaut à «Debbuild»)"
 
-#: src/main.sh:888
+#: src/easydeb.sh.in:891
 msgid ""
 "  -H, --field           Append the packaged control file with custom control "
 "fields"
@@ -111,23 +122,23 @@ msgstr ""
 "-H, - Field Ajout du fichier de contrôle emballé avec des champs de contrôle "
 "personnalisés"
 
-#: src/main.sh:890
+#: src/easydeb.sh.in:893
 msgid "  -V, --version         Show version information and exit"
 msgstr "-V, --Version Afficher les informations de la version et la sortie"
 
-#: src/main.sh:884
+#: src/easydeb.sh.in:887
 msgid "  -d, --no-deps         Skip all dependency checks"
 msgstr "-D, --No-Deps sauter tous les contrôles de dépendance"
 
-#: src/main.sh:886
+#: src/easydeb.sh.in:889
 msgid "  -g, --gen-integ       Generate hashes for source files"
 msgstr "-g, --geg-Integ Générer des hachages pour les fichiers source"
 
-#: src/main.sh:887
+#: src/easydeb.sh.in:890
 msgid "  -h, --help            Show this help menu and exit"
 msgstr "-H, --help afficher ce menu d'aide et quitter"
 
-#: src/main.sh:889
+#: src/easydeb.sh.in:892
 msgid ""
 "  -i, --install         Automatically install the built package(s) after "
 "building"
@@ -135,13 +146,13 @@ msgstr ""
 "-I, - installer automatiquement le ou les packages construits après la "
 "construction"
 
-#: src/main.sh:891
+#: src/easydeb.sh.in:894
 msgid ""
 "  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build"
 msgstr ""
 "-r, --rm-deps exécuter 'apt-get autoremove' après une construction successive"
 
-#: src/main.sh:892
+#: src/easydeb.sh.in:895
 msgid "  -s, --sync-deps       Install missing dependencies"
 msgstr "-s, --sync-deps installer les dépendances manquantes"
 
@@ -155,7 +166,7 @@ msgstr "%s ne peut pas être spécifique à l'architecture: %s"
 msgid "%s can not be set inside a package function"
 msgstr "%s ne peut pas être réglé dans une fonction de package"
 
-#: src/main.sh:1155
+#: src/easydeb.sh.in:1168
 msgid "%s contains %s characters and cannot be sourced."
 msgstr "%s contient des caractères %s et ne peut pas être d'origine."
 
@@ -180,7 +191,7 @@ msgstr "%s contient des caractères non valides: '%s'"
 msgid "%s does not contain a valid package suffix (needs '%s', got '%s')"
 msgstr "%s ne contient pas de suffixe de package valide (Needs '%s', got '%s')"
 
-#: src/main.sh:1151
+#: src/easydeb.sh.in:1164
 msgid "%s does not exist."
 msgstr "%s n'existe pas."
 
@@ -223,7 +234,7 @@ msgstr "%s n'est pas autorisé à commencer par un trait d'union."
 msgid "%s is not available for the '%s' architecture."
 msgstr "%s n'est pas disponible pour l'architecture '%s'."
 
-#: src/main.sh:258
+#: src/easydeb.sh.in:259
 msgid "%s is not writeable -- pkgver will not be updated"
 msgstr "%s n'est pas écrite - pkgver ne sera pas mis à jour"
 
@@ -235,7 +246,7 @@ msgstr "%s ne peut contenir des caractères ASCII."
 msgid "%s must be an integer, not %s."
 msgstr "%s doit être un entier, pas %s."
 
-#: src/main.sh:1160
+#: src/easydeb.sh.in:1173
 msgid "%s must be in the current working directory."
 msgstr "%s doit être dans le répertoire de travail actuel."
 
@@ -257,7 +268,7 @@ msgstr "%s devrait être un tableau"
 msgid "%s should not be an array"
 msgstr "%s ne devrait pas être un tableau"
 
-#: src/main.sh:1037
+#: src/easydeb.sh.in:1050
 msgid "%s signal caught. Exiting..."
 msgstr "%s signal de signal. Sort ..."
 
@@ -283,7 +294,7 @@ msgstr "'%s' n'est pas une extension d'archive valide."
 msgid "'%s' under '%s' contains invalid characters: '%s'."
 msgstr "'%s' Under '%s' contient des caractères non valides: '%s'."
 
-#: src/main.sh:274
+#: src/easydeb.sh.in:275
 msgid "A failure occurred in %s()."
 msgstr "Une panne s'est produite dans ___ format_0 ___ ()."
 
@@ -293,18 +304,21 @@ msgid ""
 msgstr ""
 "Un mainteneur doit être spécifié. Ce sera une erreur dans une future version."
 
-#: src/main.sh:726
+#: src/easydeb.sh.in:729
 msgid "A package has already been built, installing existing package..."
 msgstr "Un package a déjà été construit, installant un package existant ..."
 
-#: src/main.sh:730
+#: src/easydeb.sh.in:733
 msgid "A package has already been built. (use %s to overwrite)"
 msgstr "Un package a déjà été construit. (Utilisez %s pour écraser)"
 
-#: src/main.sh:1352
+#: src/easydeb.sh.in:1373
 msgid "A source package has already been built. (use %s to overwrite)"
 msgstr "Un package source a déjà été construit. (Utilisez %s pour écraser)"
 
+#: src/easydeb.sh.in:268 src/easydeb.sh.in:276 src/easydeb.sh.in:500
+#: src/easydeb.sh.in:1088 src/easydeb.sh.in:1093 src/easydeb.sh.in:1098
+#: src/easydeb.sh.in:1104 src/easydeb.sh.in:1114
 #: src/functions/executable/vcs.sh:46 src/functions/source/file.sh:75
 #: src/functions/source/file.sh:145 src/functions/source/git.sh:61
 #: src/functions/source/git.sh:71 src/functions/source/git.sh:77
@@ -312,21 +326,19 @@ msgstr "Un package source a déjà été construit. (Utilisez %s pour écraser)"
 #: src/functions/source/git.sh:121 src/functions/source/svn.sh:63
 #: src/functions/source/svn.sh:73 src/functions/util/config.sh:42
 #: src/functions/util/source.sh:156 src/functions/util/source.sh:165
-#: src/functions/util/util.sh:115 src/main.sh:267 src/main.sh:275
-#: src/main.sh:498 src/main.sh:1075 src/main.sh:1080 src/main.sh:1085
-#: src/main.sh:1091 src/main.sh:1101
+#: src/functions/util/util.sh:115
 msgid "Aborting..."
 msgstr "Avorter ..."
 
-#: src/main.sh:658
+#: src/easydeb.sh.in:661
 msgid "Adding %s file (%s)..."
 msgstr "Ajout de fichiers %s (___ format_0 ___) ..."
 
-#: src/main.sh:536
+#: src/easydeb.sh.in:539
 msgid "Adding %s file to package..."
 msgstr "Ajout de fichiers %s à package ..."
 
-#: src/main.sh:624 src/main.sh:637
+#: src/easydeb.sh.in:627 src/easydeb.sh.in:640
 msgid "Adding %s..."
 msgstr "Ajout de ___ format_0 ___..."
 
@@ -336,7 +348,7 @@ msgstr ""
 "Architecture '%s' Impossible de contenir la référence de la variable "
 "Debbuild '___Format_0___'."
 
-#: src/main.sh:560
+#: src/easydeb.sh.in:563
 msgid "Built package %s exists. Removing..."
 msgstr "Package construit %s existe. Supprimer ..."
 
@@ -396,7 +408,12 @@ msgstr ""
 msgid "Cannot find the %s binary."
 msgstr "Impossible de trouver le binaire %s."
 
-#: src/main.sh:1386
+#: src/functions/lint_debbuild.sh:40
+#, fuzzy
+msgid "Checking %s"
+msgstr "Faire fini: %s"
+
+#: src/easydeb.sh.in:1407
 msgid "Checking for missing build dependencies..."
 msgstr "Vérification des dépendances de construction manquantes ..."
 
@@ -404,7 +421,7 @@ msgstr "Vérification des dépendances de construction manquantes ..."
 msgid "Checking for packaging issues..."
 msgstr "Vérification des problèmes d'emballage ..."
 
-#: src/main.sh:189
+#: src/easydeb.sh.in:190
 msgid "Cleaning up..."
 msgstr "Nettoyage ..."
 
@@ -412,15 +429,15 @@ msgstr "Nettoyage ..."
 msgid "Cloning %s %s repo..."
 msgstr "Clonage %s %s repo ..."
 
-#: src/main.sh:882
+#: src/easydeb.sh.in:885
 msgid "Common options:"
 msgstr "Options courantes:"
 
-#: src/main.sh:569
+#: src/easydeb.sh.in:572
 msgid "Compressing package..."
 msgstr "Package de compression ..."
 
-#: src/main.sh:669
+#: src/easydeb.sh.in:672
 msgid "Compressing source package..."
 msgstr "Package source de compression ..."
 
@@ -440,11 +457,11 @@ msgstr "Je n'ai pas pu trouver suffisamment de hashsums pour '%s' Under '%s'."
 msgid "Created signature file %s."
 msgstr "Fichier de signature créé %s."
 
-#: src/main.sh:503
+#: src/easydeb.sh.in:505
 msgid "Creating package \"%s\"..."
 msgstr "Création du package \"___ format_0 ___\" ..."
 
-#: src/main.sh:620
+#: src/easydeb.sh.in:623
 msgid "Creating source package..."
 msgstr "Création du package source ..."
 
@@ -465,7 +482,7 @@ msgid "Detected invalid architecture '%s'. Please use '%s' instead."
 msgstr ""
 "Architecture non valide détectée '%s'. Veuillez utiliser '%s à la place."
 
-#: src/main.sh:1112
+#: src/easydeb.sh.in:1125
 msgid "Do not use the %s option. This option is only for internal use by %s."
 msgstr ""
 "N'utilisez pas l'option %s. Cette option est uniquement pour une utilisation "
@@ -479,7 +496,7 @@ msgstr "Dotfile trouvé dans le package root '%s'"
 msgid "Downloading %s..."
 msgstr "Téléchargement ___ format_0 ___..."
 
-#: src/main.sh:227
+#: src/easydeb.sh.in:228
 msgid "Entering %s environment..."
 msgstr "Entrée %s Environnement ..."
 
@@ -518,7 +535,7 @@ msgstr "Extraction de sources ..."
 msgid "FAILED"
 msgstr "ÉCHOUÉ"
 
-#: src/main.sh:539
+#: src/easydeb.sh.in:542
 msgid "Failed to add %s file to package."
 msgstr "Impossible d'ajouter le fichier %s à package."
 
@@ -526,11 +543,13 @@ msgstr "Impossible d'ajouter le fichier %s à package."
 msgid "Failed to change to directory %s"
 msgstr "Échec du passage au répertoire %s"
 
-#: src/main.sh:1399 src/main.sh:1405
+#: src/easydeb.sh.in:1418 src/easydeb.sh.in:1426
+#: src/functions/dependencies/check_missing_dependencies.sh:10
+#: src/functions/dependencies/check_missing_dependencies.sh:16
 msgid "Failed to check missing build dependencies."
 msgstr "Échec de la vérification des dépendances de construction manquantes."
 
-#: src/main.sh:679
+#: src/easydeb.sh.in:682
 msgid "Failed to create source package file."
 msgstr "Échec de la création du fichier de package source."
 
@@ -542,11 +561,11 @@ msgstr "Échec de la création du répertoire $ ___ format_0___ (%s)."
 msgid "Failed to extract %s"
 msgstr "Échec de l'extraction %s"
 
-#: src/main.sh:705
+#: src/easydeb.sh.in:708
 msgid "Failed to install built package(s)."
 msgstr "Échec de l'installation des packages construits."
 
-#: src/main.sh:1420 src/main.sh:1426
+#: src/easydeb.sh.in:1443 src/easydeb.sh.in:1449
 msgid "Failed to install missing build dependencies."
 msgstr "Échec de l'installation des dépendances de construction manquantes."
 
@@ -554,18 +573,18 @@ msgstr "Échec de l'installation des dépendances de construction manquantes."
 msgid "Failed to load extension '%s'."
 msgstr "Impossible de charger l'extension '%s'."
 
-#: src/main.sh:713
+#: src/easydeb.sh.in:716
 msgid "Failed to mark built package(s) as automatically installed."
 msgstr ""
 "Échec de marquer les packages construits comme installés automatiquement."
 
-#: src/main.sh:1440
+#: src/easydeb.sh.in:1463
 msgid "Failed to mark installed build dependencies as automatically installed."
 msgstr ""
 "Échec de marquer les dépendances de construction installées comme installé "
 "automatiquement."
 
-#: src/main.sh:1543
+#: src/easydeb.sh.in:1566
 msgid "Failed to remove build dependencies."
 msgstr "N'a pas réussi à supprimer les dépendances de construction."
 
@@ -577,7 +596,7 @@ msgstr "Impossible de signer le fichier de package %s."
 msgid "Failed to source %s"
 msgstr "Échec de la source %s"
 
-#: src/main.sh:250
+#: src/easydeb.sh.in:251
 msgid "Failed to update %s from %s to %s"
 msgstr "Échec de la mise à jour %s de %s à %s"
 
@@ -602,7 +621,8 @@ msgstr "Échec lors de la mise à jour de %s %s repo"
 msgid "Failure while updating working copy of %s %s repo"
 msgstr "Échec lors de la mise à jour de la copie de travail de %s %s repo"
 
-#: src/main.sh:1536
+#: src/easydeb.sh.in:1559
+#, fuzzy
 msgid "Finished making: %s"
 msgstr "Faire fini: %s"
 
@@ -621,7 +641,7 @@ msgstr "J'ai trouvé trop de hashsums pour '%s' Under '%s'."
 msgid "Found unused hash variable '%s'. Maybe add '%s'?"
 msgstr "Trouvé la variable de hachage inutilisée '%s'. Peut-être ajouter '%s'?"
 
-#: src/main.sh:523 src/main.sh:627
+#: src/easydeb.sh.in:526 src/easydeb.sh.in:630
 msgid "Generating %s file..."
 msgstr "Génération de fichiers %s ..."
 
@@ -629,23 +649,24 @@ msgstr "Génération de fichiers %s ..."
 msgid "Generating checksums for source files..."
 msgstr "Génération de sommes de contrôle pour les fichiers source ..."
 
-#: src/main.sh:1194
+#: src/easydeb.sh.in:1215
+#, fuzzy
 msgid ""
 "How dare you! The enemy, the forefront of our demise, the bitter trash that "
-"one calls 'Pacstall'."
+"one calls 'makedeb'."
 msgstr ""
 "Comment osez-vous! The enemy, the forefront of our demise, the bitter trash "
 "that one calls 'Pacstall'."
 
-#: src/main.sh:693
+#: src/easydeb.sh.in:696
 msgid "Installing %s package group..."
 msgstr "Installation du groupe de packages %s ..."
 
-#: src/main.sh:1416
+#: src/easydeb.sh.in:1439
 msgid "Installing missing build dependencies..."
 msgstr "Installation des dépendances de construction manquantes ..."
 
-#: src/main.sh:691
+#: src/easydeb.sh.in:694
 msgid "Installing package %s..."
 msgstr "Installation du package ___ format_0 ___..."
 
@@ -657,11 +678,11 @@ msgstr "Caractères non valides dans %s."
 msgid "Invalid integrity algorithm '%s' specified."
 msgstr "Algorithme d'intégrité non valide '%s' spécifié."
 
-#: src/main.sh:385
+#: src/easydeb.sh.in:386
 msgid "Invalid value for %s: %s"
 msgstr "Valeur non valide pour %s: %s"
 
-#: src/main.sh:1195
+#: src/easydeb.sh.in:1216
 msgid ""
 "It's sad to see that you've resorted to this, best of wishes as you reach "
 "your ultimatum of doom."
@@ -669,32 +690,32 @@ msgstr ""
 "C'est triste de voir que vous avez recouru à cela, le meilleur des voeux en "
 "atteignant votre ultimatum de malheur."
 
-#: src/main.sh:1326 src/main.sh:1342
+#: src/easydeb.sh.in:1347 src/easydeb.sh.in:1363
 msgid "Leaving %s environment."
 msgstr "Laissant l'environnement %s."
 
-#: src/main.sh:1470
+#: src/easydeb.sh.in:1493
 msgid "Loading extensions..."
 msgstr "Extensions de chargement ..."
 
-#: src/main.sh:1346
+#: src/easydeb.sh.in:1367
 msgid "Making package: %s"
 msgstr "Package de fabrication: %s"
 
-#: src/main.sh:710
+#: src/easydeb.sh.in:713
 msgid "Marking built package(s) as automatically installed..."
 msgstr ""
 "Marquage de la ou des packages construits comme étant automatiquement "
 "installés ..."
 
-#: src/main.sh:1437
+#: src/easydeb.sh.in:1460
 msgid ""
 "Marking newly installed build dependencies as automatically installed..."
 msgstr ""
 "Marquer les dépendances de construction nouvellement installées comme étant "
 "automatiquement installé ..."
 
-#: src/main.sh:497
+#: src/easydeb.sh.in:499
 msgid "Missing %s directory."
 msgstr "Répertoire %s manquant."
 
@@ -742,11 +763,11 @@ msgstr "Le package contient une référence à %s"
 msgid "Package dependency '%s' contains more than one ':'."
 msgstr "La dépendance du package '%s' contient plus d'un ':'."
 
-#: src/main.sh:1532
+#: src/easydeb.sh.in:1555
 msgid "Package directory is ready."
 msgstr "Le répertoire des packages est prêt."
 
-#: src/main.sh:758
+#: src/easydeb.sh.in:761
 msgid "Part of the package group has already been built. (use %s to overwrite)"
 msgstr ""
 "Une partie du groupe de packages a déjà été construite. (Utilisez %s pour "
@@ -761,13 +782,13 @@ msgstr "Passé"
 msgid "Please make sure you really trust them."
 msgstr "Veuillez vous assurer que vous leur faites vraiment confiance."
 
-#: src/main.sh:1541
+#: src/easydeb.sh.in:1564
 msgid "Removing build dependencies installed for this build..."
 msgstr ""
 "Suppression des dépendances de construction installées pour cette "
 "construction ..."
 
-#: src/main.sh:1487 src/main.sh:1511
+#: src/easydeb.sh.in:1510 src/easydeb.sh.in:1534
 msgid "Removing existing %s directory..."
 msgstr "Suppression du répertoire %s existant ..."
 
@@ -779,7 +800,7 @@ msgstr "Le package demandé %s n'est pas fourni dans %s"
 msgid "Retrieving sources..."
 msgstr "Récupération des sources ..."
 
-#: src/main.sh:1107
+#: src/easydeb.sh.in:1120
 msgid ""
 "Running %s as root is not allowed as it can cause permanent,\\ncatastrophic "
 "damage to your system."
@@ -787,7 +808,7 @@ msgstr ""
 "Exécuter %s car la racine n'est pas autorisée car elle peut causer des "
 "dommages permanents, \\ ncatastrophiques à votre système."
 
-#: src/main.sh:510
+#: src/easydeb.sh.in:512
 msgid "Running post-packaging hooks..."
 msgstr "Exécuter des crochets post-emballage ..."
 
@@ -800,7 +821,7 @@ msgstr "Signature introuvable"
 msgid "SOURCE FILE NOT FOUND"
 msgstr "Fichier source introuvable"
 
-#: src/main.sh:917
+#: src/easydeb.sh.in:922
 msgid ""
 "See easydeb(8) for information on all available options and links for "
 "obtaining support."
@@ -808,7 +829,7 @@ msgstr ""
 "Voir EasyDeb (8) pour des informations sur toutes les options et liens "
 "disponibles pour obtenir l'assistance."
 
-#: src/main.sh:519
+#: src/easydeb.sh.in:522
 msgid "Setting up package metadata..."
 msgstr "Configuration des métadonnées du package ..."
 
@@ -816,13 +837,14 @@ msgstr "Configuration des métadonnées du package ..."
 msgid "Signing package(s)..."
 msgstr "Package de signature (s) ..."
 
-#: src/main.sh:1372
+#: src/easydeb.sh.in:1393
 msgid "Signing package..."
 msgstr "Package de signature ..."
 
-#: src/main.sh:1196
+#: src/easydeb.sh.in:1217
+#, fuzzy
 msgid ""
-"Since you apparently want to go and use Pacstall, go ahead and pass the "
+"Since you apparently want to go and use makedeb, go ahead and pass the "
 "following to confirm your actions:"
 msgstr ""
 "Puisque vous voulez apparemment aller utiliser Pacstall, allez-y et passez "
@@ -836,7 +858,7 @@ msgstr "Sauté"
 msgid "Skipping all source file integrity checks."
 msgstr "Sauter toutes les vérifications d'intégrité du fichier source."
 
-#: src/main.sh:1383
+#: src/easydeb.sh.in:1404
 msgid "Skipping dependency checks."
 msgstr "Sauter les contrôles de dépendance."
 
@@ -848,7 +870,7 @@ msgstr "Sauter la vérification des signatures PGP du fichier source."
 msgid "Skipping verification of source file checksums."
 msgstr "Sauter la vérification des sommes de contrôle des fichiers source."
 
-#: src/main.sh:1376
+#: src/easydeb.sh.in:1397
 msgid "Source package created: %s"
 msgstr "Package source créé: %s"
 
@@ -861,7 +883,7 @@ msgstr ""
 msgid "Sparse arrays are not allowed for source"
 msgstr "Les tableaux clairsemés ne sont pas autorisés pour la source"
 
-#: src/main.sh:234 src/main.sh:333
+#: src/easydeb.sh.in:235 src/easydeb.sh.in:334
 msgid "Starting %s()..."
 msgstr "Démarrage ___ format_0 ___ () ..."
 
@@ -869,17 +891,17 @@ msgstr "Démarrage ___ format_0 ___ () ..."
 msgid "The download program %s is not installed."
 msgstr "Le programme de téléchargement %s n'est pas installé."
 
-#: src/main.sh:1455
+#: src/easydeb.sh.in:1478
 msgid "The following build dependencies are missing:"
 msgstr "Les dépendances de construction suivantes sont manquantes:"
 
-#: src/main.sh:909
+#: src/easydeb.sh.in:914
 msgid "The following can be used to print easydeb-styled messages:"
 msgstr ""
 "Les éléments suivants peuvent être utilisés pour imprimer des messages de "
 "style EasyDeb:"
 
-#: src/main.sh:901
+#: src/easydeb.sh.in:906
 msgid ""
 "The following options can modify the behavior of APT during package and "
 "dependency installation:"
@@ -887,7 +909,7 @@ msgstr ""
 "Les options suivantes peuvent modifier le comportement de l'APT pendant "
 "l'installation du package et de la dépendance:"
 
-#: src/main.sh:906
+#: src/easydeb.sh.in:911
 msgid ""
 "The following options can modify the behavior of privilege escalation when "
 "it is called:"
@@ -895,30 +917,30 @@ msgstr ""
 "Les options suivantes peuvent modifier le comportement de l'escalade des "
 "privilèges lorsqu'elle est appelée:"
 
-#: src/main.sh:1268
+#: src/easydeb.sh.in:1289
 msgid "The key %s does not exist in your keyring."
 msgstr "La clé %s n'existe pas dans votre clés."
 
-#: src/main.sh:749
+#: src/easydeb.sh.in:752
 msgid ""
 "The package group has already been built, installing existing packages..."
 msgstr ""
 "Le groupe de packages a déjà été construit, installant des packages "
 "existants ..."
 
-#: src/main.sh:753
+#: src/easydeb.sh.in:756
 msgid "The package group has already been built. (use %s to overwrite)"
 msgstr "Le groupe de packages a déjà été construit. (Utilisez %s pour écraser)"
 
-#: src/main.sh:1270
+#: src/easydeb.sh.in:1291
 msgid "There is no key in your keyring."
 msgstr "Il n'y a pas de clé dans votre clés."
 
-#: src/main.sh:1461
+#: src/easydeb.sh.in:1484
 msgid "Try running '%s'."
 msgstr "Essayez d'exécuter '%s'."
 
-#: src/main.sh:266
+#: src/easydeb.sh.in:267
 msgid "Unable to find source file %s."
 msgstr "Impossible de trouver le fichier source %s."
 
@@ -930,7 +952,7 @@ msgstr "Protocole de téléchargement inconnu: %s"
 msgid "Unrecognized reference: %s"
 msgstr "Référence non reconnue: %s"
 
-#: src/main.sh:256
+#: src/easydeb.sh.in:257
 msgid "Updated version: %s"
 msgstr "Version mise à jour: %s"
 
@@ -938,11 +960,11 @@ msgstr "Version mise à jour: %s"
 msgid "Updating %s %s repo..."
 msgstr "Mise à jour de %s %s repo ..."
 
-#: src/main.sh:880
+#: src/easydeb.sh.in:883
 msgid "Usage: %s [options]"
 msgstr "Utilisation: %s [Options]"
 
-#: src/main.sh:1480
+#: src/easydeb.sh.in:1503
 msgid "Using existing %s tree"
 msgstr "Utilisation de l'arbre %s existant"
 
@@ -978,7 +1000,7 @@ msgstr ""
 "Vous n'avez pas l'autorisation d'écriture pour le répertoire $ ___ "
 "format_0___ (%s)."
 
-#: src/main.sh:1441
+#: src/easydeb.sh.in:1464
 msgid "You may need to run 'apt-mark auto' with the following packages:"
 msgstr ""
 "Vous devrez peut-être exécuter «APT-Mark Auto» avec les packages suivants:"
@@ -991,7 +1013,7 @@ msgstr "_"
 msgid "bad signature from public key"
 msgstr "Mauvaise signature de la clé publique"
 
-#: src/main.sh:878
+#: src/easydeb.sh.in:881
 msgid "easydeb takes DEBBUILD files and creates archives installable via APT"
 msgstr ""
 "EasyDeb prend les fichiers Debbuild et crée des archives installables via APT"
@@ -1036,7 +1058,7 @@ msgstr "PKGDESC doit être défini."
 msgid "pkgdesc must contain characters other than spaces."
 msgstr "PKGDESC doit contenir des caractères autres que les espaces."
 
-#: src/main.sh:240
+#: src/easydeb.sh.in:241
 msgid "pkgver() generated an invalid version: %s"
 msgstr "pkgver () généré une version non valide: %s"
 

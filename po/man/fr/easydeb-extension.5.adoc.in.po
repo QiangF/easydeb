@@ -1,0 +1,195 @@
+# French translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2025-08-17 16:05+0200\n"
+"PO-Revision-Date: 2025-08-17 16:05+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:7 man/easydeb.8.adoc.in:7
+#: man/easydeb-extension.5.adoc.in:7
+#, no-wrap
+msgid "NAME"
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:10 man/easydeb.8.adoc.in:15
+#: man/easydeb-extension.5.adoc.in:10
+#, no-wrap
+msgid "DESCRIPTION"
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:345 man/easydeb.8.adoc.in:143
+#: man/easydeb-extension.5.adoc.in:45
+#, no-wrap
+msgid "SEE ALSO"
+msgstr ""
+
+#. type: Title =
+#: man/easydeb.8.adoc.in:1 man/easydeb-extension.5.adoc.in:1
+#, no-wrap
+msgid "EASYDEB(8)"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:9
+msgid "easydeb-extension - extension format for DEBBUILD(5) files"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:12
+msgid ""
+"easydeb extensions, as the name implies, extend the functionality of "
+"easydeb. Currently, extensions can do the following:"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:15
+msgid ""
+"`-` Provide extra helper functions for use in *build()* and *package()*.  `-"
+"` Provide hooks to run after certain functions are completed (currently, "
+"this is limited to after *package()* is ran)."
+msgstr ""
+
+#. type: Title ==
+#: man/easydeb-extension.5.adoc.in:16
+#, no-wrap
+msgid "FILES"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:18
+msgid ""
+"Users declare what extensions they'd like to use with the *extensions* "
+"variable in a DEBBUILD. Consider the following:"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:20
+#, no-wrap
+msgid "*extensions=('strip' 'zipman')*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:22
+msgid "Here the 'strip' and 'zipman' extensions are active."
+msgstr ""
+
+#. type: Title ==
+#: man/easydeb-extension.5.adoc.in:23
+#, no-wrap
+msgid "LAYOUT STRUCTURE"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:25
+msgid ""
+"All easydeb extensions are stored in a central location on the system, that "
+"being */usr/lib/easydeb* on a standard installation. Each extension takes "
+"its own subdirectory in this directory (i.e. */usr/lib/easydeb/strip*)."
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:27
+msgid ""
+"`NOTE:` easydeb extension names must consist of only alphanumerical "
+"characters and hyphens."
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:29
+msgid ""
+"Each extension should have a script titled *main.sh* in its directory (i.e. "
+"*/usr/lib/easydeb/strip/init.sh*), inside of which there must be a function "
+"defined titled *main*. easydeb converts this function to be called *easydeb-"
+"{extension_name}* (where *{extension_name}* is the name of the extension, i."
+"e. *easydeb-strip*), and the result is the public command, if any, that "
+"users can use to call the function inside of their DEBBUILDs. It is also "
+"used as the entrypoint for any hooks."
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:31
+msgid ""
+"To capture the post-packaging build hook described at the top of this page, "
+"add the *post_package=1* variable to the top of the init script, above any "
+"defined functions. The extension can then tell that easydeb itself called it "
+"as a post-packaging hook via the presence of the *EASYDEB_POST_PACKAGING* "
+"variable, which will be set to the value of *1*. The extension can also use "
+"this to only run itself when ran as a hook, by erroring out when the "
+"function is called without it being set."
+msgstr ""
+
+#. type: Title ==
+#: man/easydeb-extension.5.adoc.in:32
+#, no-wrap
+msgid "ENVIRONMENT"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:34
+msgid ""
+"easydeb will expose an extension's *main* function with some extra "
+"environment variables:"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:37
+#, no-wrap
+msgid ""
+"*EASYDEB_EXTENSION_NAME*: The name of the currently called extension (i.e. *strip*).\n"
+"*EASYDEB_EXTENSION_PATH*: The path to the extension's directory (i.e. */usr/lib/easydeb/strip*).\n"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:39
+msgid ""
+"Other variables may also set, but any present are for internal use and may "
+"be removed at any moment, so don't rely on them being available."
+msgstr ""
+
+#. type: Title ==
+#: man/easydeb-extension.5.adoc.in:40
+#, no-wrap
+msgid "FUNCTION AVAILABILITY"
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:42
+msgid ""
+"Extensions may wish to expose more than one function to the end user - these "
+"may be defined inside of the *main.sh* script and will be loaded alongside "
+"the *main* function. Besides *main*, all functions in *main.sh* much start "
+"with *{extension_name}-* in order to be exposed to the user. These functions "
+"will also be prefixed with *easydeb-* when exposed to the user (i.e. *strip-"
+"debug* in *main.sh* would be exposed as *easydeb-strip-debug*)."
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:44
+msgid ""
+"Any other functions defined will not be available for use in the DEBBUILD. "
+"If for whatever reason you do need them, you can manually execute the "
+"extension's *main.sh* script and run it via that manner. Note that you also "
+"shouldn't source the extension's *main.sh* (or any other files) when your "
+"extension executes though, as it may cause internal issues with conflicting "
+"function or variable names used by easydeb or DEBBUILDs."
+msgstr ""
+
+#. type: Plain text
+#: man/easydeb-extension.5.adoc.in:46
+#, no-wrap
+msgid "*easydeb*(8) *DEBBUILD*(5)\n"
+msgstr ""

@@ -1,5 +1,4 @@
-CONFIG_FILE = $(shell cat .data.json)
-CURRENT_VERSION = ?= git
+CURRENT_VERSION ?= 0.0.1
 FILESYTEM_PREFIX ?=
 
 .ONESHELL:
@@ -9,18 +8,45 @@ all:
 
 prepare:
 	# easydeb.
-	cd src/
-	sed -i 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' main.sh
-	sed -i 's|@EASYDEB_RELEASE@|$(RELEASE)|' main.sh
-	sed -i 's|@EASYDEB_INSTALLATION_SOURCE@|$(TARGET)|' main.sh
-	sed -i 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|' main.sh
-	find ./main.sh functions/ -type f -exec sed -i 's|^.*# COMP_RM$$||' '{}' \;
-	cd ../
+	cat src/easydeb.sh.in | sed -e 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' \
+	-e 's|@EASYDEB_RELEASE@|$(RELEASE)|' \
+	-e 's|@EASYDEB_INSTALLATION_SOURCE@|$(TARGET)|' \
+	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|' > src/easydeb.sh
 	# man pages.
-	sed -i 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' man/*.adoc
+	cat man/easydeb.8.adoc.in | \
+	sed 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' > man/easydeb.8.adoc
+	cat man/easydeb-extension.5.adoc.in | \
+	sed 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' > man/easydeb-extension.5.adoc
+	cat man/debbuild.5.adoc.in | \
+	sed 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' > man/debbuild.5.adoc
+
+package:
+	# easydeb
+	install -Dm755 src/easydeb.sh '$(DESTDIR)/usr/bin/easydeb'
+	# functions
+	cd src/functions
+	find . -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/share/easydeb/{}' \;
+	# extensions
+	cd ../extensions
+	find . -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/lib/easydeb/{}' \;
+	cd ../..
+	# conf
+	install -Dm644 src/easydeb.conf '$(DESTDIR)/etc/easydeb.conf'
+	# easydeb-template
+	install -Dm755 src/easydeb-template '$(DESTDIR)/usr/bin/easydeb-template'
+	# bash completions
+	install -Dm644 completions/easydeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/easydeb'
+	# doc
+	install -Dm644 'README.md' "$(DESTDIR)/usr/share/doc/easydeb/readme"
+	install -Dm644 'CHANGELOG.md' "$(DESTDIR)/usr/share/doc/easydeb/changelog"
+	gzip "$(DESTDIR)/usr/share/doc/easydeb/changelog"
+	# man pages
+	asciidoctor -b manpage man/easydeb.8.adoc -o "$(DESTDIR)/usr/share/man/man8/easydeb.8"
+	asciidoctor -b manpage man/easydeb-extension.5.adoc -o "$(DESTDIR)/usr/share/man/man5/easydeb-extension.5"
+	asciidoctor -b manpage man/debbuild.5.adoc -o "$(DESTDIR)/usr/share/man/man5/debbuild.5"
 
 # Compile and install .mo files
-install-messages-translations:
+messages-install-compile-translations:
 	@for po in po/easydeb/*.po; do \
 		lang=$$(basename "$$po" .po); \
 		target="$(DESTDIR)/usr/share/locale/$$lang/LC_MESSAGES/easydeb.mo"; \
@@ -29,11 +55,12 @@ install-messages-translations:
 	done
 
 # Generate translated man pages from po files
-translate-manpages:
-	po4a po4a.cfg --no-update
+man-translate:
+	@po4a po4a.cfg --no-update
+	@sed -i 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' po/man/*/*.adoc
 
 # Install translated man pages
-install-man-translations: translate-manpages
+man-install-translations: man-translate
 	@for lang in po/man/*/; do \
 		if [ -d "$$lang" ]; then \
 			target_lang=$$(basename "$$lang"); \
@@ -53,26 +80,17 @@ install-man-translations: translate-manpages
 		fi; \
 	done
 
-package:
-	# bash completions
-	install -Dm 644 ./completions/easydeb.bash '$(DESTDIR)/usr/share/bash-completion/completions/easydeb'
-	# easydeb
-	cd src/
-	install -Dm 755 ./main.sh '$(DESTDIR)/usr/bin/easydeb'
-	# functions
-	cd functions/
-	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/share/easydeb/{}' \;
-	cd ../
-	# extensions
-	cd extensions/
-	find ./ -type f -exec install -Dm 644 '{}' '$(DESTDIR)/usr/lib/easydeb/{}' \;
-	cd ../
-	# conf
-	install -Dm 644 ./easydeb.conf '$(DESTDIR)/etc/easydeb.conf'
-	# easydeb-template
-	install -Dm 755 ./easydeb-template '$(DESTDIR)/usr/bin/easydeb-template'
-	cd ../
-	# man pages
-	asciidoctor -b manpage man/easydeb.8.adoc -o "$(DESTDIR)/usr/share/man/man8/easydeb.8"
-	asciidoctor -b manpage man/easydeb-extension.5.adoc -o "$(DESTDIR)/usr/share/man/man5/easydeb-extension.5"
-	asciidoctor -b manpage man/debbuild.5.adoc -o "$(DESTDIR)/usr/share/man/man5/debbuild.5"
+messages-pot:
+	./po/update-src-pot.sh
+
+messages-po:
+	./po/update-src-po.sh
+
+man-pot-po:
+	po4a ./po4a.cfg --no-translations
+
+tests:
+	@bats test/tests
+
+clean:
+	rm src/easydeb.sh man/*.adoc po/man/*/*.adoc

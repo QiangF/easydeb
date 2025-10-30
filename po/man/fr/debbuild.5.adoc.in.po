@@ -1,0 +1,1346 @@
+# French translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2025-08-17 16:05+0200\n"
+"PO-Revision-Date: 2025-08-17 16:05+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. type: Title =
+#: man/debbuild.5.adoc.in:1
+#, no-wrap
+msgid "DEBBUILD(5)"
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:7 man/easydeb.8.adoc.in:7
+#: man/easydeb-extension.5.adoc.in:7
+#, no-wrap
+msgid "NAME"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:9
+msgid ""
+"DEBBUILD - file format used by easydeb(8). The name PKGBUILD is also "
+"recognized as a fallback."
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:10 man/easydeb.8.adoc.in:15
+#: man/easydeb-extension.5.adoc.in:10
+#, no-wrap
+msgid "DESCRIPTION"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:12
+msgid ""
+"DEBBUILD files are simple Bash scripts that tell *easydeb*(8) how to build a "
+"package."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:14
+msgid ""
+"Users just provide the needed variables and functions, then easydeb creates "
+"a package that can be installed directly via *APT*(8)."
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:15
+#, no-wrap
+msgid "VARIABLES"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:17
+msgid ""
+"A completely basic DEBBUILD would contain the *pkgname*, *pkgver*, *pkgrel*, "
+"and *arch* variables, which *easydeb*(8) requires in order to build a "
+"package."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:19
+msgid ""
+"If you need to set custom variables for your own use in a build script, it "
+"is recommended to prefix the variable name with an underscore (*_*) to "
+"prevent possible naming collisions with internal variables used by "
+"*easydeb*(8) (i.e. instead of using *varname* as a variable name, use "
+"*_varname* instead)."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:20
+#, no-wrap
+msgid "KEY"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:28
+#, no-wrap
+msgid ""
+"*required*: Needed in order to build a package.\n"
+"*optional*: May be omitted.\n"
+"*function*: The variable's value may be changed inside of easydeb's packaging functions.\n"
+"*nofunction*: The variable's value can not be changed inside of easydeb's packaging functions.\n"
+"*string*: Variable must be a string.\n"
+"*array*: Variable must be an array.\n"
+"*mixed*: Variable can be either a string or an array.\n"
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:29
+#, no-wrap
+msgid "PACKAGE NAME"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:30
+#, no-wrap
+msgid "*pkgbase (optional, nofunction, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:32
+msgid ""
+"The package base used to refer to a group of packages. Usually you don't "
+"need this set unless your DEBBUILD is building multiple packages. Defaults "
+"to *${pkgname[0]}* if not set."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:33
+#, no-wrap
+msgid "*pkgname (required, nofunction, mixed)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:35
+msgid "The package name set inside of the built package."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:36
+#, no-wrap
+msgid "PACKAGE VERSION"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:38
+msgid ""
+"The components of a package version combine to make a single string, that "
+"being the version of a package."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:39
+#, no-wrap
+msgid "The following rules show how a version is generated: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:43
+msgid ""
+"`1.` Epoch is present: *${epoch}:${pkgver}-${pkgrel}* `2.` Epoch is not "
+"present: *${pkgver}-${pkgrel}*"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:44
+#, no-wrap
+msgid "*pkgver (required, nofunction, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:46
+msgid ""
+"The version number of a package. If packaging from a upstream source that is "
+"also versioned, this should generally be kept the same as said source's "
+"version unless required to work properly with *easydeb*(8). Allowed "
+"characters are all alphanumerics, periods (.) and plus signs (+)."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:47
+#, no-wrap
+msgid "*pkgrel (optional, nofunction, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:49
+msgid ""
+"The release number of a package. This variable is optional - if not set, "
+"only pkgver will be used in the package version. If set, it will be appended "
+"to pkgver with a hyphen (e.g., 1.0-1). When making updates that don't "
+"require a version bump, increment this number by 1. Reset to 1 when pkgver "
+"changes."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:50
+#, no-wrap
+msgid "*epoch (optional, nofunction, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:52
+msgid ""
+"This forces the package to be seen as a newer version than any other with a "
+"lower version (i.e. *2:1.1* is greater than *1:3.7*). This variable "
+"shouldn't be used in most packages, and should only be added when absolutely "
+"required to do so (such as when an upstream source changes their version "
+"numbering scheme)."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:53
+#, no-wrap
+msgid "GENERIC"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:54
+#, no-wrap
+msgid "*Maintainer (mandatory, nofunction, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:56
+msgid ""
+"The maintainer of a package. The maintainer should be listed with their name "
+"followed by their email (i.e. *Foo Bar <\\foobar@example.com>*)."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:58
+msgid ""
+"This variable is unique in that it's given in the form of a comment (see "
+"below). This is due to the DEBBUILD format seen on Arch Linux (from which "
+"easydeb was originally based), where maintainers are also listed in such a "
+"fashion."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:60
+msgid ""
+"To list a maintainer, use the following format, preferrably at the top of "
+"the DEBBUILD:"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:62
+#, no-wrap
+msgid "*# Maintainer: Foo Bar <foobar@example.com>*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:64
+msgid ""
+"`NOTE:` Only one maintainer may be listed. If more than one is listed, "
+"easydeb will fall back to the first one listed. Specifying multiple "
+"maintainers will be an error in a future release."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:65
+#, no-wrap
+msgid "*pkgdesc (mandatory, function, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:67
+msgid ""
+"The description of a package. This can be of any length, but should not be "
+"multiple lines. All characters are allowed except colons (*:*)."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:68
+#, no-wrap
+msgid "*arch (mandatory, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:70
+msgid ""
+"Sets what system architectures a package can be built on. Architectures in "
+"this list should be set to those found in the output of *'dpkg --print-"
+"architecture'* (*dpkg*(1))."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:72
+msgid ""
+"The current system's architecture can be accessed during builds via the "
+"*${EASYDEB_DPKG_ARCHITECTURE}* environment variable."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:73
+#, no-wrap
+msgid "*url (optional, function, string)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:75
+msgid ""
+"The URL of the software being packaged. When a website doesn't exist for the "
+"upstream project, this is commonly set to the URL of a VCS repository."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:76
+#, no-wrap
+msgid "*license (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:78
+msgid ""
+"Sets the license(s) under which a program is distributed. This should be set "
+"to the name of a license under */usr/share/common-licenses/* or should "
+"otherwise be set to *custom*."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:80
+msgid ""
+"`NOTE:` When using *custom*, you can also attach a license suffix like so:"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:82
+#, no-wrap
+msgid "*license=('custom: name of license')*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:84
+msgid ""
+"When using *custom*, it is also recommended to install the license under **/"
+"usr/share/doc/pkgname/copyright/**, replacing *pkgname* with the name of the "
+"package."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:85
+#, no-wrap
+msgid "*backup (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:87
+msgid ""
+"A list of files to be treated as conffiles(*deb-conffiles*(5)). Entries "
+"should start with a forward slash (i.e. */etc/pkgname.conf*)."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:88
+#, no-wrap
+msgid "*DLAGENTS (optional, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:90
+msgid ""
+"An array of download agents used to fetch source files. Each entry is in the "
+"format `protocol::command`. The command should contain `%o` for output file "
+"and `%u` for URL. This can be overridden in DEBBUILD files to use custom "
+"download commands. This overrides all default commands."
+msgstr ""
+
+#. type: delimited block -
+#: man/debbuild.5.adoc.in:94
+#, no-wrap
+msgid ""
+"*DLAGENTS=('http::/usr/bin/wget -O %o %u'\n"
+"          'https::/usr/bin/wget -O %o %u')*\n"
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:96
+#, no-wrap
+msgid "DEPENDENCIES"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:99
+msgid ""
+"Version restrictions can be specified via comparison operators (*>*, *>=*, "
+"*=*, *<=*, *<*) to require a certain version of a package."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:100
+#, no-wrap
+msgid "If you need more specificity than the above allows (i.e. greater than one version, while also less than another), you can repeat the package name multiple times with each operator, i.e."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:102
+#, no-wrap
+msgid "*depends=('foo>=1.0.0' 'foo<2.0.0')*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:105
+msgid ""
+"If you need to define alternative dependencies, you can do it like so, with "
+"no spaces.  *('foo>=8.0|bar>=8.0' 'zoo')*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:108
+msgid ""
+"Optional packages in optmakedepends, optdepends, recommends and suggests can "
+"be sufixed with a description of what functionality the dependency adds like "
+"so: *recommends=('cups: printing support')*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:110
+msgid ""
+"Tip: a package of architecture 'all' can depend on packages of multiple "
+"architectures, for example: wine."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:111
+#, no-wrap
+msgid "*depends (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:113
+msgid ""
+"A list of packages needed to execute a program. When listed as a variable "
+"from the root of a DEBBUILD, the dependencies get installed before a build "
+"takes place. If placed inside of a function such as *package()*, the "
+"dependencies get marked as needed by the built package, but won't be checked "
+"for while building."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:115
+msgid ""
+"Note: Packages listed here may optionally be prefixed with *d!*, marking the "
+"package as pre-depends (*deb-control*(5)). This is for backward "
+"compatibility, don't use."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:116
+#, no-wrap
+msgid "*predepends (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:118
+msgid ""
+"A list of packages that must be installed before the package can be "
+"installed. These dependencies are installed and configured before the "
+"package's pre-installation script is run. This is typically used for "
+"packages that are needed very early in the installation process, such as "
+"packages that provide essential system services or tools."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:119
+#, no-wrap
+msgid "*makedepends (optional, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:121
+msgid ""
+"An array of packages that are only required to build a program. This "
+"variable takes the same syntax as *depends*. Packages put here will be "
+"removed when using easydeb's *-r* option. Any packages listed under "
+"*depends* should not be duplicated here."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:122
+#, no-wrap
+msgid "*checkdepends (optional, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:124
+msgid ""
+"An array of packages needed to run the *check()* function in a DEBBUILD. "
+"This variable behaves the same way as *makedepends*."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:125
+#, no-wrap
+msgid "*optdepends (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:127
+msgid ""
+"An array of packages that aren't required for a program to run, but add "
+"additional features. By default they are added to recommends."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:129
+#, no-wrap
+msgid "*Note:* This is the legacy way to specify optional dependencies. For new packages, it's recommended to use *recommends* and *suggests* instead.\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:130
+#, no-wrap
+msgid "This variable takes the same syntax with a few additions: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:133
+msgid ""
+"Packages listed here may optionally be prefixed with *r!* or *s!*. Adding "
+"the *r!* prefix or simply omitting any prefix will mark said dependency as "
+"recommended in the built package, while adding *s!* will mark the package as "
+"suggested (*deb-control*(5))."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:134
+#, no-wrap
+msgid "*recommends (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:136
+msgid ""
+"An array of packages that are recommended but not strictly required. These "
+"packages will be installed by default when installing this package, but can "
+"be excluded with the *--no-install-recommends* flag in apt. This is the "
+"preferred way to specify recommended dependencies in new packages."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:137
+#, no-wrap
+msgid "*suggests (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:139
+msgid ""
+"An array of packages that are suggested but not required. These packages "
+"won't be installed by default but may be suggested by the package manager. "
+"This is the preferred way to specify suggested dependencies in new packages."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:140
+#, no-wrap
+msgid "*conflicts (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:142
+msgid ""
+"A list of packages that the built package can't be installed at the same "
+"time with. This variable takes the same syntax as *depends*. Any packages "
+"listed here will be required to be uninstalled before the built package can "
+"be installed. Specifying comparison operators will cause the package to only "
+"conflict with package versions that the operator covers."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:143
+#, no-wrap
+msgid "*provides (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:145
+msgid ""
+"A list of packages that the built package provides the dependency for. For "
+"example, if the DEBBUILD is building the *foo-new* program and another "
+"package depends on *foo*, you could put the following in a DEBBUILD to make "
+"*foo-new* satisfy the dependency:"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:147
+#, no-wrap
+msgid "*provides=('foo')*\n"
+msgstr ""
+
+#.  Avoid parsing as an Asciidoctor note (see: https://github.com/asciidoctor/asciidoctor/issues/901#issuecomment-56123721)
+#. type: Plain text
+#: man/debbuild.5.adoc.in:150
+msgid ""
+"`NOTE:` Only the equality operator (i.e. *foo=1.0*) may be used here, as per "
+"the Debian control file specification."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:152
+msgid ""
+"Specifying comparison operators here will cause the provided package to only "
+"be provided for when other packages request a version that fits the "
+"specified operator. This variable also takes the same syntax as *depends*."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:153
+#, no-wrap
+msgid "PACKAGING SCRIPTS"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:155
+msgid ""
+"It's possible to specify certain scripts as part of your package which will "
+"get automatically ran when your package is installed, upgraded, or removed."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:157
+msgid ""
+"To specify these files in a DEBBUILD, just specify the variable name like "
+"you would for any other variable, then enter the path to the script in "
+"relation to the directory containing the DEBBUILD file."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:159
+msgid ""
+"The only requirement for running the scripts is that they must be properly "
+"executable. This means that the scripts (or programs rather) may come "
+"precompiled in the form of a binary, or should start with the standard "
+"interpreter shebang (i.e. *#!/usr/bin/env bash*) on the first line of the "
+"script."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:161
+msgid ""
+"All programs that are called here *MUST* return a zero exit status for "
+"success, or any other exit code for failure, as the package manager will use "
+"such to determine what action to take next."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:163
+msgid ""
+"Maintainer scripts are also not guaranteed to be ran via a terminal that can "
+"interact with the user, and should be able to fall back to noninteractive "
+"behavior if no interactive terminal is available."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:165
+msgid ""
+"Lastly, it is important that actions that occur in maintainer scripts can "
+"occur multiple times. As in, for example, if a maintainer script does a "
+"certain action, that action (or execution of the script anyway) should be "
+"able to happen again without causing any harm to the user's system."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:168
+#, no-wrap
+msgid ""
+"*WAYS SCRIPTS ARE CALLED*\n"
+"See https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html#summary-of-ways-maintainer-scripts-are-called for details on the various ways that maintainer scripts can be called.\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:169
+#, no-wrap
+msgid "*preinst (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:171
+msgid ""
+"A string that specifies the path to a script to execute before a package is "
+"unpacked onto a user's system."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:172
+#, no-wrap
+msgid "*postinst (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:174
+msgid ""
+"A string that specifies the path to a script to execute after a package is "
+"unpacked onto a user's system."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:175
+#, no-wrap
+msgid "*prerm (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:177
+msgid ""
+"A string that specifies the path to a script to execute before a package is "
+"removed from a user's system."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:178
+#, no-wrap
+msgid "*postrm (optional, function, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:180
+msgid ""
+"A string that specifies the path to a script to execute after a package is "
+"removed from a user's system."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:181
+#, no-wrap
+msgid "OTHER"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:182
+#, no-wrap
+msgid "*extensions (optional, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:184
+msgid ""
+"A list of extensions to be called during execution. This defaults to "
+"*extensions=('strip' 'zipman')* if not set. See *easydeb-extension*(5) for "
+"information on the directory structure and file formats for extensions."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:186
+msgid ""
+"Note that easydeb reserves all command names starting with *easydeb-"
+"{extension}* (where *{extension}* is the extension name). Declaring any "
+"functions with such a name in your DEBBUILD may result in naming conflicts "
+"with extensions, and is undefined behavior."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:187
+#, no-wrap
+msgid "*OPTIONS (deprecated, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:189
+msgid ""
+"The `OPTIONS` array is deprecated and mostly broken. It is strongly "
+"recommended to use `extensions` instead. The `OPTIONS` array may be removed "
+"in a future version of easydeb."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:190
+#, no-wrap
+msgid "SOURCES"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:191
+#, no-wrap
+msgid "*source (optional, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:193
+msgid ""
+"A list of files needed to build a package. Files should be specified via a "
+"URI such as with FTP and HTTP. Previously defined variables can also be used "
+"effectively here:"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:195
+#, no-wrap
+msgid "*source=(\"https://example.com/${pkgname}-${pkgver}.tar.gz\")*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:197
+msgid ""
+"Files in the source array that have a *.sig*, *.sign* or *.asc* extension "
+"are recognized by easydeb as PGP signatures and will be automatically used "
+"to verify the integrity of the source file under the same name."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:199
+msgid ""
+"You can also prefix the source with *name::*, which allows you to specify "
+"where the file is saved to after a download:"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:201
+#, no-wrap
+msgid "*source=(\"package-file::https://example.com/${pkgname}-${pkgver}.tar.gz\")*\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:202
+#, no-wrap
+msgid "*noextract (optional, nofunction, array)*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:204
+msgid ""
+"A list of archive files from *source* which should not be automatically "
+"extracted by easydeb. This can be useful when you can't/don't want to use "
+"easydeb's automatic extraction features or you need to install an archive as-"
+"is onto a system. The items in this list should point to the **filename** of "
+"downloaded files, not the full URL (i.e. that being *${pkgname}-${pkgver}."
+"tar.gz* in our previous example)."
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:205
+#, no-wrap
+msgid "USING VCS SOURCES"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:207
+msgid ""
+"easydeb currently has native support for building from Git, SVN and hg "
+"sources. While you could pull such sources manually in a function such as "
+"*prepare()*, easydeb provides utilities to do such automatically."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:208
+#, no-wrap
+msgid "To use these kind of sources, add your source URLs in the *source* array, and prepend the source name with either *git+* or *svn+*, for Git and SVN respectively. If using a *name::* prefix, place the VCS prefix after it. For example: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:212
+#, no-wrap
+msgid ""
+"*source=('git+https://github.com/easydeb/easydeb')*\n"
+"*source=('easydeb-src::git+https://github.com/easydeb/easydeb')*\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:213
+#, no-wrap
+msgid "When using the Git VCS, you can also specify a *#key=value* parameter, where *key* is one of the following: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:217
+#, no-wrap
+msgid ""
+"*branch*: A Git branch to checkout to.\n"
+"*commit*: A Git commit to checkout to.\n"
+"*tag*: A Git tag to checkout to.\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:218
+#, no-wrap
+msgid "For example: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:221
+#, no-wrap
+msgid "*source=('git+https://github.com/easydeb/easydeb#tag=v15.0.2-stable')*\n"
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:222
+#, no-wrap
+msgid "INTEGRITY"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:224
+msgid ""
+"An array of checksums for files in the *source* array. The number of items "
+"in this array **must** match that in *source*, with each item corresponding "
+"to that in *source* in the order they appear. The checksums in this array "
+"should always be those provided by the upstream program/distributor."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:225
+#, no-wrap
+msgid "The following checksum types are supported, and should be entered in the format *{checksum}sums* (i.e. *sha256sums*): "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:233
+#, no-wrap
+msgid ""
+"*md5*\n"
+"*sha1*\n"
+"*sha224*\n"
+"*sha256*\n"
+"*sha384*\n"
+"*sha512*\n"
+"*b2*\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:234
+#, no-wrap
+msgid "At minimum, one of these types **must** be present, though you may have more than one if you prefer. If you otherwise would prefer to avoid any hash checks, simply choose any checksum type (*sha256* is historically used) and set all of its values to *SKIP*: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:237
+#, no-wrap
+msgid "*sha256sums=('SKIP')*\n"
+msgstr ""
+
+#. type: Title ===
+#: man/debbuild.5.adoc.in:238
+#, no-wrap
+msgid "DISTRO AND ARCHITECTURE SPECIFIC VARIABLES"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:240
+msgid ""
+"easydeb sets two notable variables during every run, "
+"*EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*. These variables "
+"can be overridden by the user by exporting *EASYDEB_DISTRO_CODENAME* and "
+"*EASYDEB_DPKG_ARCHITECTURE* them in the environment, not inside the DEBBUILD."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:242
+#, no-wrap
+msgid "*EASYDEB_DISTRO_CODENAME* specifies the current distribution of the OS, as seen by the output of *'lsb_release -cs'* (*lsb_release*(1)). *EASYDEB_DPKG_ARCHITECTURE* specifies the current system's architecture, as reported by *'dpkg --print-architecture'* (*dpkg*(1)).\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:243
+#, no-wrap
+msgid "*Examples*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:246
+msgid ""
+"`export EASYDEB_DISTRO_CODENAME=\"focal\"` `export "
+"EASYDEB_DPKG_ARCHITECTURE=\"amd64\"`"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:248
+msgid ""
+"Some variables that easydeb uses can be optionally prefixed with distro "
+"codenames and appended with system archiectures. Those variables are "
+"currently *checkdepends*, *conflicts*, *depends*, *makedepends*, "
+"*optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, "
+"*md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, "
+"*sha512sums*, and *b2sums*. All the allowed dependencies are added together."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:250
+msgid ""
+"When using this functionality under the *source* variable, one or more "
+"matching hash sum variables must also be present containing the same distro "
+"codename and system architecture (i.e. if *focal_source_amd64* is present, a "
+"hashsum such as *focal_sha256sums_amd64* and/or *focal_sha512sums_amd64* "
+"must also be present)."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:251
+#, no-wrap
+msgid "For example, if you wanted to have a global list of dependencies, and then a specific list of dependencies when the user is running Ubuntu 20.04 Focal Fossa, you could use the following: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:255
+#, no-wrap
+msgid ""
+"*depends=('pkg1' 'pkg2')*\n"
+"*focal_depends=('pkg3' 'pkg4')*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:257
+msgid "The built package would have pkg1, pkg2, pkg3, pkg4 as dependencies."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:258
+#, no-wrap
+msgid "Furthermore, you may also combine these values to create a specificity that requires both a certain distro and a certain architecture: "
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:262
+#, no-wrap
+msgid ""
+"*depends=('pkg1' 'pkg2')*\n"
+"*focal_depends_amd64=('pkg3' 'pkg4')*\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:264
+msgid "Note: makedeb, picks the most specific variable and ignore the others."
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:265
+#, no-wrap
+msgid "FUNCTIONS"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:267
+msgid ""
+"When building a package, *easydeb*(8) will call the following five functions "
+"if they have been defined in the DEBBUILD. The *package()* function must "
+"always be present; omitting any of the rest will simply cause easydeb to "
+"skip running it."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:268
+#, no-wrap
+msgid "*prepare()*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:270
+msgid ""
+"This function defines commands used to prepare sources for building, such as "
+"patching. This function runs right after package sources are extracted, and "
+"before the *pkgver()* and *build()* functions. This function is run with the "
+"*errexit* Bash option, which will cause the function to immediately exit if "
+"any of the contained commands exit with a non-zero status code."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:271
+#, no-wrap
+msgid "*pkgver()*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:273
+#, no-wrap
+msgid "*pkgver()* is executed after *prepare()* is ran. This function should output a valid version identifier, which *easydeb*(8) will automatically update the package version to. This can be particularly useful when working with VCS sources such as Git, where packages may receive updates multiple times a day (in which case it would be quite inconvenient to continuously update the *pkgver* variable).\n"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:274
+#, no-wrap
+msgid "*build()*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:276
+msgid ""
+"This function is called after *prepare()* and *pkgver()*, and should contain "
+"commands needed to properly build a program. *easydeb*(8) will change the "
+"current directory to *${srcdir}* (which will be *./src/* from the directory "
+"containing the DEBBUILD) before executing *build()*, which will then put you "
+"into the directory containing all sources obtained from the *source* array."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:277
+#, no-wrap
+msgid "*check()*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:279
+msgid ""
+"This function should contain *make check* and/or other commands used to "
+"check if a program was built correctly and all needed dependencies are "
+"installed."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:280
+#, no-wrap
+msgid "*package()*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:282
+msgid ""
+"This final step is used to actually put the files previously created into a "
+"directory where easydeb can package up your program properly. The folder to "
+"place said files in is *${pkgdir}*, which mimics the directory structure of "
+"an actual system (i.e. *${pkgdir}/etc/config.conf* points to */etc/config."
+"conf* when the package is actually installed). Your system will still be "
+"under the *${srcdir}* directory when this function is first called, allowing "
+"you to easily copy files over to the package directory from previous steps."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:285
+#, no-wrap
+msgid ""
+"*NOTE*\n"
+"You should not create files under *${pkgdir}/DEBIAN/*, as *easydeb*(8) uses that folder to create metadata for the built package.\n"
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:286
+#, no-wrap
+msgid "MESSAGE FUNCTIONS"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:288
+msgid ""
+"The following functions are available for displaying messages in DEBBUILD "
+"files and extensions:"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:289
+#, no-wrap
+msgid "*msg(\"message\")*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:291
+msgid "Displays a success/status message in green."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:293
+msgid "Example: `msg \"Package built successfully\"`"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:294
+#, no-wrap
+msgid "*msg2(\"message\")*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:296
+msgid "Displays an indented secondary message in blue."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:298
+msgid "Example: `msg2 \"Installing to /usr/bin\"`"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:299
+#, no-wrap
+msgid "*warning(\"message\")*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:301
+msgid "Displays a warning message in yellow (to stderr)."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:303
+msgid "Example: `warning \"File already exists, skipping\"`"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:304
+#, no-wrap
+msgid "*warning2(\"message\")*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:306
+msgid "Displays an indented secondary warning in yellow."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:308
+msgid "Example: `warning2 \"Using default configuration\"`"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:309
+#, no-wrap
+msgid "*error(\"message\")*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:312
+msgid ""
+"Displays an error message in red (to stderr).  Typically followed by `exit "
+"1`."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:314
+msgid "Example: `error \"Missing required file\" && exit 1`"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:315
+#, no-wrap
+msgid "*error2(\"message\")*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:317
+msgid "Displays an indented secondary error message in red."
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:319
+msgid "Example: `error2 \"File not found: $file\"`"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:321 man/debbuild.5.adoc.in:339
+#, no-wrap
+msgid "*Notes*:\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:322
+#, no-wrap
+msgid "All functions support printf-style formatting\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:323
+#, no-wrap
+msgid "Messages respect the `QUIET` flag (except error functions)\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:324
+#, no-wrap
+msgid "Use `MSG_PREFIX` to add a custom prefix to messages\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:325
+#, no-wrap
+msgid "Error and warning messages are sent to stderr\n"
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:326
+#, no-wrap
+msgid "CUSTOM CONTROL FIELDS"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:328
+msgid ""
+"Custom fields can be added to the control file by defining them in the "
+"DEBBUILD file. This is useful for adding package metadata that isn't covered "
+"by the standard fields."
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:329
+#, no-wrap
+msgid "*Syntax*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:331
+msgid "`control_fields+=('Field-Name: field value')`"
+msgstr ""
+
+#. type: Labeled list
+#: man/debbuild.5.adoc.in:332
+#, no-wrap
+msgid "*Example*"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:334
+msgid "`control_fields+=('XB-My-Custom-Field: Custom Value')`"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:337
+#, no-wrap
+msgid ""
+"This will add the following to the control file:\n"
+"  `XB-My-Custom-Field: Custom Value`\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:340
+#, no-wrap
+msgid "Field names should follow Debian control file naming conventions (alphanumeric and hyphens only)\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:341
+#, no-wrap
+msgid "Custom field names should be prefixed with `X-` or `XS-` to avoid conflicts with official fields\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:342
+#, no-wrap
+msgid "Multiple fields can be added by appending to the `control_fields` array\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:343
+#, no-wrap
+msgid "Fields are added in the order they appear in the array\n"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:344
+#, no-wrap
+msgid "These fields will be included in the final control file after all standard fields\n"
+msgstr ""
+
+#. type: Title ==
+#: man/debbuild.5.adoc.in:345 man/easydeb.8.adoc.in:143
+#: man/easydeb-extension.5.adoc.in:45
+#, no-wrap
+msgid "SEE ALSO"
+msgstr ""
+
+#. type: Plain text
+#: man/debbuild.5.adoc.in:346
+#, no-wrap
+msgid "*easydeb*(8)\n"
+msgstr ""
