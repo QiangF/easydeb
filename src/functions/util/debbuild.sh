@@ -160,13 +160,19 @@ get_debbuild_all_split_attributes() {
 
 ##
 #  usage : get_full_version()
-# return : full version spec, including epoch (if necessary), pkgver, pkgrel
+# return : full version spec, including epoch (if necessary), pkgver, and pkgrel (if set)
+# note  : pkgrel is optional - if not set, only pkgver will be used
 ##
 get_full_version() {
+	local version="$pkgver"
+	if [[ -n "${pkgrel}" ]]; then
+		version="${version}-${pkgrel}"
+	fi
+
 	if (( epoch > 0 )) && ! (( "${NOEPOCH}" )); then
-		printf "%s\n" "$epoch:$pkgver-$pkgrel"
+		printf "%s\n" "$epoch:$version"
 	else
-		printf "%s\n" "$pkgver-$pkgrel"
+		printf "%s\n" "$version"
 	fi
 }
 

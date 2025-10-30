@@ -14,6 +14,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Support for `predepends`, `recommends` and `suggests` arrays in DEBBUILD files
 - Backward compatibility with `optdepends` and `PKGBUILD`
 - reorder control
+- pkgrel is optional
 
 ### Fixed
 - Fixed bug, only check build and check dependencies, not dependencies
