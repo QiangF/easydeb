@@ -19,8 +19,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_UTIL_MESSAGE_SH" ]] && return
-LIBMAKEPKG_UTIL_MESSAGE_SH=1
+[[ -n "$LIBEASYDEB_UTIL_MESSAGE_SH" ]] && return
+LIBEASYDEB_UTIL_MESSAGE_SH=1
 
 
 colorize() {

@@ -56,7 +56,7 @@ declare -r EASYDEB_DPKG_ARCHITECTURE="${EASYDEB_DPKG_ARCHITECTURE:-"$(dpkg --pri
 declare -r EASYDEB_DISTRO_CODENAME="${EASYDEB_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
 
 LIBRARY="${LIBRARY:-"{FILESYSTEM_PREFIX}/usr/share/easydeb"}"
-MAKEPKG_CONF="${MAKEPKG_CONF:-"{FILESYSTEM_PREFIX}/etc/easydeb.conf"}"
+EASYDEB_CONF="${EASYDEB_CONF:-"{FILESYSTEM_PREFIX}/etc/easydeb.conf"}"
 EXTENSIONS_DIR='{FILESYSTEM_PREFIX}/usr/lib/easydeb'
 
 # We use backslashes instead of quotes so the Makefile doesn't overwrite the values here. Otherwise these 'if' statements would still be evaluated as true, as '{FILESYSTEM_PREFIX}' would be changed in the Makefile.
@@ -64,8 +64,8 @@ if [[ "${LIBRARY}" == \{FILESYSTEM_PREFIX\}/usr/share/easydeb ]]; then
 	LIBRARY='./functions'
 fi
 
-if [[ "${MAKEPKG_CONF}" == \{FILESYSTEM_PREFIX\}/etc/easydeb.conf ]]; then
-	MAKEPKG_CONF='./easydeb.conf'
+if [[ "${EASYDEB_CONF}" == \{FILESYSTEM_PREFIX\}/etc/easydeb.conf ]]; then
+	EASYDEB_CONF='./easydeb.conf'
 fi
 
 if [[ "${EXTENSIONS_DIR}" == \{FILESYSTEM_PREFIX\}/usr/lib/easydeb ]]; then
@@ -1221,7 +1221,7 @@ if have_function pkgver; then
 fi
 
 # check we have the software required to process the DEBBUILD
-check_software || exit $E_MISSING_MAKEPKG_DEPS
+check_software || exit $E_MISSING_EASYDEB_DEPS
 
 if (( ${#pkgname[@]} > 1 )) || have_function package_${pkgname}; then
 	SPLITPKG=1

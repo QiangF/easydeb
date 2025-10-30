@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_SRCINFO_SH" ]] && return
-LIBMAKEPKG_SRCINFO_SH=1
+[[ -n "$LIBEASYDEB_SRCINFO_SH" ]] && return
+LIBEASYDEB_SRCINFO_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

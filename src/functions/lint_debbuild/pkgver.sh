@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_PKGVER_SH" ]] && return
-LIBMAKEPKG_LINT_DEBBUILD_PKGVER_SH=1
+[[ -n "$LIBEASYDEB_LINT_DEBBUILD_PKGVER_SH" ]] && return
+LIBEASYDEB_LINT_DEBBUILD_PKGVER_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_EXECUTABLE_GZIP_SH" ]] && return
-LIBMAKEPKG_EXECUTABLE_GZIP_SH=1
+[[ -n "$LIBEASYDEB_EXECUTABLE_GZIP_SH" ]] && return
+LIBEASYDEB_EXECUTABLE_GZIP_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

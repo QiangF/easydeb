@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_BUILDENV_MAKEFLAGS_SH" ]] && return
-LIBMAKEPKG_BUILDENV_MAKEFLAGS_SH=1
+[[ -n "$LIBEASYDEB_BUILDENV_MAKEFLAGS_SH" ]] && return
+LIBEASYDEB_BUILDENV_MAKEFLAGS_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

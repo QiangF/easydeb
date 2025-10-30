@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_SOURCE_FILE_SH" ]] && return
-LIBMAKEPKG_SOURCE_FILE_SH=1
+[[ -n "$LIBEASYDEB_SOURCE_FILE_SH" ]] && return
+LIBEASYDEB_SOURCE_FILE_SH=1
 
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}

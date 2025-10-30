@@ -18,9 +18,9 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_DEBBUILD_SOURCE_SH" ]] && return
+[[ -n "$LIBEASYDEB_LINT_DEBBUILD_SOURCE_SH" ]] && return
 
-LIBMAKEPKG_LINT_DEBBUILD_SOURCE_SH=1
+LIBEASYDEB_LINT_DEBBUILD_SOURCE_SH=1
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 source "$LIBRARY/util/message.sh"
 

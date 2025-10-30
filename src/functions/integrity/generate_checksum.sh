@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_INTEGRITY_GENERATE_CHECKSUM_SH" ]] && return
-LIBMAKEPKG_INTEGRITY_GENERATE_CHECKSUM_SH=1
+[[ -n "$LIBEASYDEB_INTEGRITY_GENERATE_CHECKSUM_SH" ]] && return
+LIBEASYDEB_INTEGRITY_GENERATE_CHECKSUM_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

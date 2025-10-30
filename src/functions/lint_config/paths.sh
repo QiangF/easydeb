@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_LINT_CONFIG_PATHS_SH" ]] && return
-LIBMAKEPKG_LINT_CONFIG_PATHS_SH=1
+[[ -n "$LIBEASYDEB_LINT_CONFIG_PATHS_SH" ]] && return
+LIBEASYDEB_LINT_CONFIG_PATHS_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

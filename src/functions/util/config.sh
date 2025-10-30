@@ -19,8 +19,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_UTIL_CONFIG_SH" ]] && return
-LIBMAKEPKG_UTIL_CONFIG_SH=1
+[[ -n "$LIBEASYDEB_UTIL_CONFIG_SH" ]] && return
+LIBEASYDEB_UTIL_CONFIG_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
@@ -32,13 +32,13 @@ source "$LIBRARY/util/util.sh"
 source_easydeb_config() {
 	# $1: override system config file
 
-	local MAKEPKG_CONF=${1:-${MAKEPKG_CONF}}
+	local EASYDEB_CONF=${1:-${EASYDEB_CONF}}
 
 	# Source the config file; fail if it is not found
-	if [[ -r $MAKEPKG_CONF ]]; then
-		source_safe "$MAKEPKG_CONF"
+	if [[ -r $EASYDEB_CONF ]]; then
+		source_safe "$EASYDEB_CONF"
 	else
-		error "$(gettext "%s not found.")" "$MAKEPKG_CONF"
+		error "$(gettext "%s not found.")" "$EASYDEB_CONF"
 		plainerr "$(gettext "Aborting...")"
 		exit $E_CONFIG_ERROR
 	fi
@@ -46,7 +46,7 @@ source_easydeb_config() {
 	# Source user-specific easydeb.conf overrides, but only if no override config
 	# file was specified
 	XDG_PACMAN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/pacman"
-	if [[ $MAKEPKG_CONF = "/etc/easydeb.conf" ]]; then
+	if [[ $EASYDEB_CONF = "/etc/easydeb.conf" ]]; then
 		if [[ -r $XDG_PACMAN_DIR/easydeb.conf ]]; then
 			source_safe "$XDG_PACMAN_DIR/easydeb.conf"
 		elif [[ -r $HOME/.easydeb.conf ]]; then
@@ -60,7 +60,7 @@ source_easydeb_config() {
 load_easydeb_config() {
 	# $1: override system config file
 
-	local MAKEPKG_CONF=${1:-${MAKEPKG_CONF:-/etc/easydeb.conf}}
+	local EASYDEB_CONF=${1:-${EASYDEB_CONF:-/etc/easydeb.conf}}
 
 	# preserve environment variables to override easydeb.conf
 	local restore_envvars=$(
@@ -70,7 +70,7 @@ load_easydeb_config() {
 		done
 	)
 
-	source_easydeb_config "$MAKEPKG_CONF"
+	source_easydeb_config "$EASYDEB_CONF"
 
 	eval "$restore_envvars"
 }

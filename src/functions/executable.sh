@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBMAKEPKG_EXECUTABLE_SH" ]] && return
-LIBMAKEPKG_EXECUTABLE_SH=1
+[[ -n "$LIBEASYDEB_EXECUTABLE_SH" ]] && return
+LIBEASYDEB_EXECUTABLE_SH=1
 
 declare -a executable_functions
 
