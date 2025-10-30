@@ -12,6 +12,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - full git clone
 - -r remove only added packages
 
+### Fixed
+- Fixed bug, only check build and check dependencies, not dependencies
+
 ## [16.0.0] - 2022-10-10
 ### Added
 - Added `CURRENT_VERSION` variable in Makefile to specify version during builds.

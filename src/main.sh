@@ -1370,7 +1370,7 @@ if (( NODEPS || ( VERIFYSOURCE && !SYNCDEPS ) )); then
 		warning "$(gettext "Skipping dependency checks.")"
 	fi
 else
-	msg "$(gettext "Checking for missing dependencies...")"
+	msg "$(gettext "Checking for missing build dependencies...")"
 	# We need to tell our call to the Python script where easydeb is located because we might need to call it in order to print messages.
 	#
 	# TODO: I'm suspecting there's some kind of bug in the Python APT library. This is being suspected due to the following:
@@ -1380,21 +1380,20 @@ else
 	# libgcc-s1 anywhere. On that note, we gotta be a bit more cautious with the results of our
 	# script, and put more checks into place, such as checking if we actually installed any new
 	# packages before running 'apt-mark auto'.
-	if ! mapfile -t missing_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${predepends[@]}" "${depends[@]}" "${makedepends[@]}" "${checkdepends[@]}"); then
-		error "$(gettext "Failed to check missing dependencies.")"
+	if ! mapfile -t missing_build_deps < <(EASYDEB="${0}" "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${makedepends[@]}" "${checkdepends[@]}"); then
+		error "$(gettext "Failed to check missing build dependencies.")"
 		exit "${E_INSTALL_DEPS_FAILED}"
 	fi
 	
-	if [[ "${#missing_deps[@]}" != 0 ]]; then
+	if [[ "${#missing_build_deps[@]}" != 0 ]]; then
 		if (( "${SYNCDEPS}" )); then
 			# Get a list of currently installed packages.
 			mapfile -t prev_installed_packages < <(dpkg-query -Wf '${Package}\n' | sort)
 			
-			# Install the missing deps.
-			msg "$(gettext "Installing missing dependencies...")"
-
-			if ! sudo "${SUDOARGS[@]}" -- apt-get satisfy "${APTARGS[@]}" -- "${predepends[@]}" "${depends[@]}" "${makedepends[@]}" "${checkdepends[@]}"; then
-				error "$(gettext "Failed to install missing dependencies.")"
+			# Install the missing build deps.
+			msg "$(gettext "Installing missing build dependencies...")"
+			if ! sudo "${SUDOARGS[@]}" -- apt-get satisfy "${APTARGS[@]}" -- "${makedepends[@]}" "${checkdepends[@]}"; then
+				error "$(gettext "Failed to install missing build dependencies.")"
 				exit "${E_INSTALL_DEPS_FAILED}"
 			fi
 
@@ -1404,10 +1403,10 @@ else
 
 			# Mark newly installed packages as automatically installed.
 			# We have to make sure 'newly_installed_packages' isn't empty due to the aformentioned bug above the Python script call.
-			msg "$(gettext "Marking newly installed packages as automatically installed...")"
+			msg "$(gettext "Marking newly installed build dependencies as automatically installed...")"
 			if [[ "${#newly_installed_packages[@]}" != 0 ]]; then
 				if ! sudo apt-mark auto "${newly_installed_packages[@]}" 1> /dev/null; then
-					error "$(gettext "Failed to mark installed dependencies as automatically installed.")"
+					error "$(gettext "Failed to mark installed build dependencies as automatically installed.")"
 					error "$(gettext "You may need to run 'apt-mark auto' with the following packages:")"
 
 					for pkg in "${newly_installed_packages[@]}"; do
@@ -1423,7 +1422,7 @@ else
 			BUILDTIME_INSTALLED_BUILD_DEPS=("${newly_installed_packages[@]}")
 		else
 			error "$(gettext "The following build dependencies are missing:")"
-			for dep in "${missing_deps[@]}"; do
+			for dep in "${missing_build_deps[@]}"; do
 				error2 "${dep}"
 			done
 
@@ -1433,7 +1432,7 @@ else
 		fi
 	fi
 
-	unset missing_deps dep
+	unset missing_build_deps dep
 fi
 
 # Load up extensions for use by 'build()'.
