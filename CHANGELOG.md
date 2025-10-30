@@ -30,7 +30,6 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - refresh hidden options
 - refresh building
 - refactor building
-- -s installs optmakedepends also
 
 ### Fixed
 - fixed EASYDEB_DISTRO_CODENAME
