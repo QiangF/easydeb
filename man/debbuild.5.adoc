@@ -203,7 +203,7 @@ You can also prefix the source with *name::*, which allows you to specify where 
 A list of archive files from *source* which should not be automatically extracted by easydeb. This can be useful when you can't/don't want to use easydeb's automatic extraction features or you need to install an archive as-is onto a system. The items in this list should point to the **filename** of downloaded files, not the full URL (i.e. that being *${pkgname}-${pkgver}.tar.gz* in our previous example).
 
 === USING VCS SOURCES
-easydeb currently has native support for building from Git and hg sources. While you could pull such sources manually in a function such as *prepare()*, easydeb provides utilities to do such automatically.
+easydeb currently has native support for building from Git, SVN and hg sources. While you could pull such sources manually in a function such as *prepare()*, easydeb provides utilities to do such automatically.
 
 To use these kind of sources, add your source URLs in the *source* array, and prepend the source name with either *git+* or *svn+*, for Git and SVN respectively. If using a *name::* prefix, place the VCS prefix after it. For example: ::
 +
