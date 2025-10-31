@@ -29,5 +29,5 @@ See
 
 ## DEBBUILDs
 
-[DEBBUILDs](https://gitea.com/easydeb/DEBBUILDs), a collection of building profiles.
+[DEBBUILDs](https://gitea.com/DUR), a collection of building profiles.
 
