@@ -7,13 +7,15 @@ It's a fork of makedeb, that in turn is a fork of makepkg from Arch. The tool, i
 It's early days, expect issues.
 
 ## Installing
-The recommended way to install easydeb is through the release.
+The recommended way to install easydeb is through the [releases](https://gitea.com/easydeb/easydeb/releases).
 
-Once you have it, you can also use the DEBBUILD for easydeb to package its self.:
+Once you have it installed, you can also use the DEBBUILD for easydeb to package its self.:
 
-`git clone https://gitea.com/easydeb/easydeb-git`
-`cd easydeb-git`
-`easydeb`
+```
+git clone https://gitea.com/easydeb/easydeb-git
+cd easydeb-git
+easydeb
+```
 
 ## Building
 See [BUILDING.md](./BUILDING.md).
@@ -22,10 +24,12 @@ See [BUILDING.md](./BUILDING.md).
 See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Usage
-See
-`man debbuild`
-`man easydeb`
-`easydeb --help`.
+See:
+```
+man debbuild # DEBBUILD format
+man easydeb # command
+easydeb --help
+```
 
 ## DEBBUILDs
 

@@ -11,6 +11,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Added
 - no code of conduct
 
+### Fixed
+- clarify documentation
+
 ## 0.5.1 2025-10-31
 
 ### Added
