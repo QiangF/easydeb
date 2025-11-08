@@ -11,6 +11,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Added
 - no code of conduct
 
+### Changed
+- default install /usr/local
+
 ### Fixed
 - clarify documentation
 

@@ -57,8 +57,8 @@ mercurial
 After you have the needed build dependencies installed, run the following command from the root of your repository:
 
 ```sh
-make prepare RELEASE="{release}" TARGET="{target}" FILESYSTEM_PREFIX="{filesystem_prefix}" CURRENT_VERSION="{version}"
-make package DESTDIR="{pkgdir}"
+make prepare RELEASE="{release}" TARGET="{target}" FILESYSTEM_PREFIX="{filesystem_prefix}" ETC_PREFIX="{etc_prefix}" CURRENT_VERSION="{version}"
+make package DESTDIR="{pkgdir}" FILESYSTEM_PREFIX="{filesystem_prefix}" ETC_PREFIX="{etc_prefix}"
 ```
 
 `{version}` should contain the version of easydeb you're packaging, without a `v` prefix (so you would use `0.5.1` instead of `v0.5.1`)
@@ -68,5 +68,7 @@ make package DESTDIR="{pkgdir}"
 `{target}` documents the target of the packaging. For example `apt` or `debbuild`.
 
 `{pkgdir}` should be the location you want to install easydeb to. Binaries automatically install into `/usr` after your specified prefix, so don't enter that as part of your directory.
+ 
+`{filesystem_prefix}` sets the prefix for almost everything to install to, default is `/usr/local`
 
-Lastly, `{filesystem_prefix}` should be the location where easydeb looks for the files inside `src/functions/` in the installed instance. Most of the time you won't need this, but you may if you're building in an environment where easydeb won't have the the files available at `/usr/share/easydeb`. If you use this, you should include a directory without a leading slash at the end (i.e. `FILESYSTEM_PREFIX='/new'` would install the function files at `/new/usr/share/easydeb`). If you don't use it, simply ommit the `FILESYSTEM_PREFIX` variable when calling `make`.
+`{etc_prefix}` sets the prefix for `etc` to install to, default is `/usr/local`
