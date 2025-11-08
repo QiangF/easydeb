@@ -60,6 +60,10 @@ After you have the needed build dependencies installed, run the following comman
 make prepare RELEASE="{release}" TARGET="{target}" FILESYSTEM_PREFIX="{filesystem_prefix}" ETC_PREFIX="{etc_prefix}" CURRENT_VERSION="{version}"
 make package DESTDIR="{pkgdir}" FILESYSTEM_PREFIX="{filesystem_prefix}" ETC_PREFIX="{etc_prefix}"
 ```
+or
+```sh
+make install DESTDIR="{pkgdir}" RELEASE="{release}" TARGET="{target}" FILESYSTEM_PREFIX="{filesystem_prefix}" ETC_PREFIX="{etc_prefix}" CURRENT_VERSION="{version}"
+```
 
 `{version}` should contain the version of easydeb you're packaging, without a `v` prefix (so you would use `0.5.1` instead of `v0.5.1`)
 
