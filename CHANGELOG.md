@@ -13,6 +13,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Changed
 - default install /usr/local
+- default install translations
 
 ### Fixed
 - clarify documentation
