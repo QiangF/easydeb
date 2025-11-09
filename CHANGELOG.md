@@ -18,6 +18,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Fixed
 - clarify documentation
+- fix source tests
 
 ## 0.5.1 2025-10-31
 
