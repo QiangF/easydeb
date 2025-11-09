@@ -10,10 +10,11 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Added
 - no code of conduct
+- make install
 
 ### Changed
 - default install /usr/local
-- default install translations
+- translations in prefix
 
 ### Fixed
 - clarify documentation

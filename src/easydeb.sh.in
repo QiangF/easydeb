@@ -31,7 +31,7 @@
 
 # gettext initialization
 export TEXTDOMAIN='easydeb'
-export TEXTDOMAINDIR='/usr/share/locale'
+export TEXTDOMAINDIR='@FILESYSTEM_PREFIX@/share/locale'
 
 
 # file -i does not work on Mac OSX unless legacy mode is set
