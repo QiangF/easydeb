@@ -120,31 +120,16 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 2. *~/.config/easydeb/easydeb.conf* (or *$XDG_CONFIG_HOME/easydeb/easydeb.conf* if *$XDG_CONFIG_HOME* is set)
 3. */etc/easydeb.conf*
 
-*Note*: This configuration system is mostly left overs from pkgbuild and most aren't functional.
-
-*APT_AUTH* (array):
-  Command and arguments used for privilege escalation when running APT commands. Defaults to *(sudo)*.
-
-*APT_AUTH_ENV* (array):
-  Additional arguments to pass to the privilege escalation command when environment variables need to be preserved. Used with the *--pass-env* flag. Defaults to *(-E)*.
-
-Example:
-----
-# Working configuration options
-APT_AUTH=(sudo)
-APT_AUTH_ENV=(-E)
-----
+*Note*: See comments in /etc/easydeb.conf for help.
 
 == EXIT STATUS
 *easydeb* exits with an exit code of 0 on success, and 1 in all other events.
 
 == AUTHORS
 
-easydeb mainly derived from easydeb with main author Hunter Wittenborn <\hunter@hunterwittenborn.com>
+easydeb was forked from makedeb, that in turn was forked from makepkg from Arch.
 
-Thank you to the Pacman Development Team for their work in *easydeb*, without which *easydeb* wouldn't even be possible.
-
-A full list of contributors can be found by running *git shortlog -esn* in easydeb's Git repository (linked under *BUGS*).
+A full list of makedeb/easydeb contributors can be found by running *git shortlog -esn* in easydeb's Git repository. Previous git history from Archs makepkg contributors was cut off.
 
 == SEE ALSO
 *DEBBUILD*(5), *dpkg*(1), *APT*(8)

@@ -15,6 +15,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Changed
 - default install /usr/local
 - translations in prefix
+- cleaned up easydeb.conf
 
 ### Fixed
 - clarify documentation

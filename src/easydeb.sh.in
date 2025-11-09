@@ -124,12 +124,6 @@ SYNCDEPS=0
 VERIFYSOURCE=0
 CONTROL_FIELDS=()
 
-# A default list of extensions to load, these extensions are included with easydeb. This is a publically-exposed variable for DEBBUILDs that can be overwritten.
-extensions=(
-	'strip'
-	'zipman'
-)
-
 if [[ -n $SOURCE_DATE_EPOCH ]]; then
 	REPRODUCIBLE=1
 else

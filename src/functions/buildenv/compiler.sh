@@ -34,8 +34,9 @@ using_ccache=0
 
 buildenv_ccache() {
 	if check_buildoption "ccache" "y"; then
-		if [ -d /usr/lib/ccache/bin ]; then
-			export PATH="/usr/lib/ccache/bin:$PATH"
+		if [ -d /usr/lib/ccache ]; then
+			# old path /usr/lib/ccache/bin
+			export PATH="/usr/lib/ccache:/usr/lib/ccache/bin:$PATH"
 			using_ccache=1
 		fi
 	fi
