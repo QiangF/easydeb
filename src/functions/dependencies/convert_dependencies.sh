@@ -19,15 +19,12 @@ convert_dependencies() {
     if [[ -n "${makedepends+set}" ]]; then
         if [[ -z "${builddepends+set}" ]]; then
             # If builddepends doesn't exist, create it with makedepends content
-echo 01
             declare -g builddepends=("${makedepends[@]}")
         elif [[ "${#builddepends[@]}" -eq 0 ]]; then
             # If builddepends exists but is empty, set it to makedepends content
-echo 02
             builddepends=("${makedepends[@]}")
         else
             # If both have content, merge them
-echo 03
             builddepends+=("${makedepends[@]}")
         fi
     fi
