@@ -29,7 +29,7 @@ source "$LIBRARY/util/option.sh"
 executable_functions+=('executable_strip')
 
 executable_strip() {
-	if check_option "strip" "y"; then
+	if [[ " ${extensions[@]} " =~ "strip" ]]; then
 		if ! type -p strip >/dev/null; then
 			error "$(gettext "Cannot find the %s binary required for object file stripping.")" "strip"
 			return 1

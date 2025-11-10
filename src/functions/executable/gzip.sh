@@ -29,7 +29,7 @@ source "$LIBRARY/util/option.sh"
 executable_functions+=('executable_gzip')
 
 executable_gzip() {
-	if check_option "zipman" "y"; then
+	if [[ " ${extensions[@]} " =~ "zipman" ]]; then
 		if ! type -p gzip >/dev/null; then
 			error "$(gettext "Cannot find the %s binary required for compressing man and info pages.")" "gzip"
 			return 1
