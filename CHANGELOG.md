@@ -11,6 +11,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Added
 - no code of conduct
 - make install
+- CARCH in man
 
 ### Changed
 - default install /usr/local

@@ -250,13 +250,15 @@ At minimum, one of these types **must** be present, though you may have more tha
 *sha256sums=('SKIP')*
 
 === DISTRO AND ARCHITECTURE SPECIFIC VARIABLES
-easydeb sets two notable variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*. These variables can be overridden by the user by exporting *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE* them in the environment, not inside the DEBBUILD.
+easydeb sets two read only variables during every run, *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE*. These variables can be overridden by the user by exporting *EASYDEB_DISTRO_CODENAME* and *EASYDEB_DPKG_ARCHITECTURE* in the environment, not inside the DEBBUILD.
 
 *EASYDEB_DISTRO_CODENAME* specifies the current distribution of the OS, as seen by the output of *'lsb_release -cs'* (*lsb_release*(1)). *EASYDEB_DPKG_ARCHITECTURE* specifies the current system's architecture, as reported by *'dpkg --print-architecture'* (*dpkg*(1)).
 
 *Examples*::
   `export EASYDEB_DISTRO_CODENAME="focal"`
   `export EASYDEB_DPKG_ARCHITECTURE="amd64"`
+
+*CARCH* is a read/wright architecture variable, as reported by *'uname -m'*.
 
 Some variables that easydeb uses can be optionally prefixed with distro codenames and appended with system archiectures. Those variables are currently *checkdepends*, *conflicts*, *depends*, *builddepends*, *optdepends*, *provides*, *replaces*, *source*, *control_fields*, *cksums*, *md5sums*, *sha1sums*, *sha224sums*, *sha256sums*, *sha384sums*, *sha512sums*, and *b2sums*. All the allowed dependencies are added together.
 
