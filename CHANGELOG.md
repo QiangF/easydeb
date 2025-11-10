@@ -12,6 +12,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - no code of conduct
 - make install
 - CARCH in man
+- EASYDEB-EXTENSION in other man
 
 ### Changed
 - default install /usr/local

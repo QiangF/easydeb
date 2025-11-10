@@ -132,4 +132,4 @@ easydeb was forked from makedeb, that in turn was forked from makepkg from Arch.
 A full list of makedeb/easydeb contributors can be found by running *git shortlog -esn* in easydeb's Git repository. Previous git history from Archs makepkg contributors was cut off.
 
 == SEE ALSO
-*DEBBUILD*(5), *dpkg*(1), *APT*(8)
+*DEBBUILD*(5), *EASYDEB-EXTENSION*(5), *dpkg*(1), *APT*(8)

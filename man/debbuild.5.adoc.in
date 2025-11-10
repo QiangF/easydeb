@@ -359,4 +359,4 @@ This will add the following to the control file:
 - These fields will be included in the final control file after all standard fields
 
 == SEE ALSO
-*easydeb*(8)
+*easydeb*(8), *EASYDEB-EXTENSION*(5)
