@@ -14,6 +14,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - CARCH in man
 - EASYDEB-EXTENSION in other man
 
+### Removed
+- cleaned up some dead code
+
 ### Changed
 - default install /usr/local
 - translations in prefix
@@ -31,7 +34,6 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Added
 - Readded, lint in fakeroot, for pkgver
-### Removed
 
 ### Changed
 - arch/distro sources are additive

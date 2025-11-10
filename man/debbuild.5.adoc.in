@@ -198,9 +198,6 @@ Manages python bytecode. It installs scripts to generate the bytecode on intall.
 *rm-local (post-package)*::
 Removes local folder from installation path (/usr/local/foo > /usr/foo). It will not work if executables are hardcoded to local.
 
-*OPTIONS (deprecated, nofunction, array)*::
-WARNING: The `OPTIONS` array is deprecated and mostly broken. It is strongly recommended to use `extensions` instead. The `OPTIONS` array may be removed in a future version of easydeb.
-
 === SOURCES
 *source (optional, nofunction, array)*::
 A list of files needed to build a package. Files should be specified via a URI such as with FTP and HTTP. Previously defined variables can also be used effectively here:

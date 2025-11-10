@@ -1599,8 +1599,6 @@ mkdir -p "$pkgdirbase"
 chmod a-srw "$pkgdirbase"
 cd_safe "$startdir"
 
-prepare_buildenv
-
 if (( ! REPKG )); then
 	(( BUILDFUNC )) && run_build
 	(( CHECKFUNC )) && run_check
