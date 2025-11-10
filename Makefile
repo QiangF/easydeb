@@ -14,8 +14,11 @@ prepare:
 	cat src/easydeb.sh.in | sed -e 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' \
 	-e 's|@EASYDEB_RELEASE@|$(RELEASE)|' \
 	-e 's|@EASYDEB_INSTALLATION_SOURCE@|$(TARGET)|' \
-	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|' \
+	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' \
         -e 's|@ETC_PREFIX@|$(ETC_PREFIX)|' > src/easydeb.sh
+	# libeasydeb.pc
+	cat src/libeasydeb.pc.in | sed -e 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' \
+	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' > src/libeasydeb.pc
 	# man pages.
 	cat man/easydeb.8.adoc.in | \
 	sed 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' > man/easydeb.8.adoc
@@ -27,6 +30,10 @@ prepare:
 package:
 	# easydeb
 	install -Dm755 src/easydeb.sh '$(DESTDIR)$(FILESYSTEM_PREFIX)/bin/easydeb'
+	# easydeb-template
+	install -Dm755 src/easydeb-template '$(DESTDIR)$(FILESYSTEM_PREFIX)/bin/easydeb-template'
+	# libeasydeb.pc
+	install -Dm644 src/libeasydeb.pc '$(DESTDIR)$(FILESYSTEM_PREFIX)/share/pkgconfig/libeasydeb.pc'
 	# functions
 	cd src/functions
 	find . -type f -exec install -Dm 644 '{}' '$(DESTDIR)$(FILESYSTEM_PREFIX)/share/easydeb/{}' \;
@@ -36,8 +43,6 @@ package:
 	cd ../..
 	# conf
 	install -Dm644 src/easydeb.conf '$(DESTDIR)$(ETC_PREFIX)/etc/easydeb.conf'
-	# easydeb-template
-	install -Dm755 src/easydeb-template '$(DESTDIR)$(FILESYSTEM_PREFIX)/bin/easydeb-template'
 	# bash completions
 	install -Dm644 completions/easydeb.bash '$(DESTDIR)$(FILESYSTEM_PREFIX)/share/bash-completion/completions/easydeb'
 	# firejail profile
@@ -99,4 +104,4 @@ tests:
 	@bats test/tests
 
 clean:
-	rm src/easydeb.sh man/*.adoc po/man/*/*.adoc
+	rm src/easydeb.sh src/libeasydeb.pc man/*.adoc po/man/*/*.adoc

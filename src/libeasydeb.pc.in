@@ -1,0 +1,7 @@
+libeasydebdir=@FILESYSTEM_PREFIX@/share/easydeb
+libeasydebextensionsdir=@FILESYSTEM_PREFIX@/lib/easydeb
+
+Name: libeasydeb
+Description: easydeb deb package build utility
+URL: https://gitea.com/easydeb/easydeb
+Version: @EASYDEB_VERSION@
