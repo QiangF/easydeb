@@ -41,7 +41,7 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *-i, --install*::
   Automatically installs the built package(s) after a successful build.
 
-*-V, --version*::
+*-v, --version*::
   Prints version information and quits.
 
 *-r, --rm-deps*::

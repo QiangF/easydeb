@@ -18,6 +18,7 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+# FIXME dead code?
 
 [[ -n "$LIBEASYDEB_BUILDENV_DEBUGFLAGS_SH" ]] && return
 LIBEASYDEB_BUILDENV_DEBUGFLAGS_SH=1

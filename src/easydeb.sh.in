@@ -131,8 +131,6 @@ else
 fi
 export SOURCE_DATE_EPOCH
 
-PACMAN_OPTS=()
-
 shopt -s extglob
 
 #################
@@ -643,6 +641,7 @@ create_package() {
 }
 
 create_debug_package() {
+# FIXME dead code
 	# check if a debug package was requested
 	if ! check_option "debug" "y" || ! check_option "strip" "y"; then
 		return 0
@@ -671,6 +670,7 @@ create_debug_package() {
 }
 
 create_srcpackage() {
+# FIXME dead code
 	local ret=0
 	msg "$(gettext "Creating source package...")"
 	local srclinks="$(mktemp -d "$startdir"/srclinks.XXXXXXXXX)"
@@ -771,6 +771,7 @@ install_package() {
 }
 
 check_build_status() {
+# FIXME dead code?
 	local fullver pkgarch allpkgbuilt somepkgbuilt
 	if (( ! SPLITPKG )); then
 		fullver=$(get_full_version)
@@ -910,7 +911,7 @@ run_split_packaging() {
 }
 
 check_distro_variables() {
-	for i in depends optdepends conflicts provides replaces builddepends optdepends; do
+	for i in depends optdepends recommends suggests conflicts provides replaces builddepends; do
 
 		local variable_data="$(eval echo "\${${distro_release_name}_${i}[@]@Q}")"
 
@@ -930,7 +931,7 @@ check_distro_variables() {
 usage() {
 	printf "easydeb (%s)\n" "${EASYDEB_VERSION}"
 	echo
-	printf -- "$(gettext "easydeb takes DEBBUILD files and creates archives installable via APT")\n"
+	printf -- "$(gettext "%s takes DEBBUILD files and creates archives installable via APT")\n" "easydeb"
 	echo
 	printf -- "$(gettext "Usage: %s [options]")\n" "easydeb"
 	echo
@@ -942,20 +943,18 @@ usage() {
 	printf -- "$(gettext "  -h, --help            Show this help menu and exit")\n"
 	printf -- "$(gettext "  -H, --field           Append the packaged control file with custom control fields")\n"
 	printf -- "$(gettext "  -i, --install         Automatically install the built package(s) after building")\n"
-	printf -- "$(gettext "  -V, --version         Show version information and exit")\n"
-	printf -- "$(gettext "  -r, --rm-deps         Run 'apt-get autoremove' after a succesfull build")\n"
+	printf -- "$(gettext "  -v, --version         Show version information and exit")\n"
+	printf -- "$(gettext "  -r, --rm-deps         Removes installed build dependencies after a successful build")\n"
 	printf -- "$(gettext "  -s, --sync-deps       Install missing dependencies")\n"
-	printf -- "$(gettext "  --lint                Link the DEBBUILD for conformity requirements")\n"
+	printf -- "$(gettext "  --lint                Lint the DEBBUILD for conformity requirements")\n"
         printf -- "$(gettext "  --no-prelint          Don't check the DEBBUILD for conformity before building")\n"
 	printf -- "$(gettext "  --no-build            Skip running of the 'build()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-check            Skip running of the 'check()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-color            Disable colored output")\n"
 	printf -- "$(gettext "  --print-control       Print a generated control file and exit")\n"
-	printf -- "$(gettext "  --print-srcinfo       Print a generated .SRCINFO file and exit")\n"
 	printf -- "$(gettext "  --source-package      Build source package")\n"
 	printf -- "$(gettext "  --light-source        Build source package without bundled sources")\n"
 	printf -- "$(gettext "  --skip-pgp-check      Do not verify source files against PGP signatures")\n"
-        printf -- "$(gettext "  --aur-check           Needed for registering an account in the AUR")\n"
 	echo
 	printf -- "$(gettext "The following options can modify the behavior of APT during package and dependency installation:")\n"
 	printf -- "$(gettext "  --as-deps             Mark built packages as automatically installed")\n"
@@ -973,6 +972,10 @@ usage() {
 	printf -- "$(gettext "  --error               Print an error message to stderr")\n"
 	printf -- "$(gettext "  --error2              Print an error2 message to stderr")\n"
 	echo
+	printf -- "$(gettext "The following options are %s related:")\n" "Arch Linux"
+	printf -- "$(gettext "  --aur-check           Needed for registering an account in the AUR")\n"
+	printf -- "$(gettext "  --print-srcinfo       Print a generated .SRCINFO file and exit")\n"
+	echo
 	printf -- "$(gettext "See easydeb(8) for information on all available options and links for obtaining support.")\n"
 }
 
@@ -980,24 +983,6 @@ version() {
 	printf "easydeb ${EASYDEB_VERSION}\n"
 	printf "${EASYDEB_RELEASE^} Release\n"
 	printf "Installed from ${EASYDEB_INSTALLATION_SOURCE^^}\n"
-}
-
-aur_check() {
-	# getting versions and year
-	local year="$(curl -sL --retry 3 --retry-delay 3 https://archlinux.org/packages/core/x86_64/pacman/ | grep "dateCreated" | sed 's/.*content="//;s/-.*//')"
-	local meson="$(curl -sL --retry 3 --retry-delay 3 https://gitlab.archlinux.org/pacman/pacman/-/raw/master/meson.build)"
-	local pacman_version="$(echo "${meson}" | grep -m 1 "version :" | cut -d \' -f 2)"
-	local alpm_version="$(echo "${meson}" | grep -m 1 libalpm_version | cut -d \' -f 2)"
-
-	printf "
- .--.                  Pacman v%s - libalpm v%s
-/ _.-' .-.  .-.  .-.   Copyright (C) 2006-%s Pacman Development Team
-\  '-. '-'  '-'  '-'   Copyright (C) 2002-2006 Judd Vinet
- '--'
-                       This program may be freely redistributed under
-                       the terms of the GNU General Public License.
-
-", "${pacman_version}", "${alpm_version}", "${year}"
 }
 
 ###################
@@ -1017,7 +1002,7 @@ fi
 ARGLIST=("$@")
 
 # Parse Command Line Options.
-OPT_SHORT='AdF:p:ghH:irsV'
+OPT_SHORT='AdF:p:ghH:irsv'
 OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'source-package' 'light-source'
@@ -1047,18 +1032,16 @@ while true; do
 		-h|--help)               usage; exit $E_OK ;;
 		-H|--field)              shift; CONTROL_FIELDS+=("${1}") ;;
 		-i|--install)            INSTALL=1 ;;
-		-V|--version)            version; exit $E_OK ;;
+		-v|--version)            version; exit $E_OK ;;
 		-r|--rm-deps)            RMDEPS=1 ;;
 		-s|--sync-deps)          SYNCDEPS=1 ;;
 		--lint)                  LINTDEBBUILD=1 ;;
-		--aur-check)             aur_check; exit $E_OK ;;
                 --no-prelint)            PRELINT=0 ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
 		--no-color)              NOCOLOR=1 ;;
 		--print-control)         PRELINT=0 BUILDPKG=0 PRINTCONTROL=1 IGNOREARCH=1 ;;
 		--print-function-dir)    echo "${LIBRARY}"; exit 0 ;;
-		--print-srcinfo)         PRELINT=0 BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
 		--skip-pgp-check)        SKIPPGPCHECK=1 ;;
 		--source-package)        SOURCEPKG=1 BUILDPKG=0 IGNOREARCH=1;;
 		--light-source)          SOURCEPKG=2 BUILDPKG=0 IGNOREARCH=1;;
@@ -1079,6 +1062,10 @@ while true; do
 		--warning2)              shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='warning2' ;;
 		--error)                 shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='error' ;;
 		--error2)                shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='error2' ;;
+
+		# Arch Linux options
+		--aur-check)             aur_check; exit $E_OK ;;
+		--print-srcinfo)         PRELINT=0 BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
 
 		# Internal options.
 		--in-fakeroot)           INFAKEROOT=1 ;;
@@ -1441,6 +1428,7 @@ msg "$(gettext "Making package: %s")" "$pkgbase $basever ($(date +%c))"
 
 # if we are creating a source-only package, go no further
 if (( SOURCEONLY )); then
+# FIXME dead code?
 	if [[ -f $SRCPKGDEST/${pkgbase}-${basever}${SRCEXT} ]] \
 			&& (( ! FORCE )); then
 		error "$(gettext "A source package has already been built. (use %s to overwrite)")" "-f"
