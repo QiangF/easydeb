@@ -19,10 +19,10 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - translations in prefix
 - cleaned up easydeb.conf
 - refactor
+- test repo for tests
 
 ### Fixed
 - clarify documentation
-- fix source tests
 - fix srcinfo makedepends
 - fix strip/gzip check
 - libeasydeb.pc
