@@ -1,8 +1,0 @@
-#!/bin/sh
-set -e
-
-# compile python module
-python3 -m compileall  "/usr/share/easydeb/dependencies/missing_apt_dependencies.py"
-
-# link firejail profile
-[ -e /etc/firejail/easydeb.profile ] || ln -s /usr/share/easydeb/easydeb.profile /etc/firejail/easydeb.profile

@@ -23,6 +23,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - cleaned up easydeb.conf
 - refactor
 - test repo for tests
+- prefix for install scripts
 
 ### Fixed
 - clarify documentation

@@ -19,6 +19,9 @@ prepare:
 	# libeasydeb.pc
 	cat src/libeasydeb.pc.in | sed -e 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' \
 	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' > src/libeasydeb.pc
+	# postinst  prerm
+	cat extra/postinst.in | sed -e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' > extra/postinst
+	cat extra/prerm.in | sed -e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' > extra/prerm
 	# man pages.
 	cat man/easydeb.8.adoc.in | \
 	sed 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' > man/easydeb.8.adoc
@@ -104,4 +107,4 @@ tests:
 	@bats test/tests
 
 clean:
-	rm src/easydeb.sh src/libeasydeb.pc man/*.adoc po/man/*/*.adoc
+	rm -f src/easydeb.sh src/libeasydeb.pc extra/postinst extra/prerm man/*.adoc po/man/*/*.adoc
