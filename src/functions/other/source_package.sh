@@ -2,7 +2,7 @@
 #
 #   sourcepackage.sh - functions for building source packages
 #
-#   Copyright (c) 2025 exponentialmatrix
+#   Copyright (c) 2025 easydeb Development Team
 #
 #   This program is free software; you can redistribute it and/or modify
 #   it under the terms of the GNU General Public License as published by
@@ -18,8 +18,8 @@
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-[[ -n "$LIBEASYDEB_SOURCEPACKAGE_SH" ]] && return
-LIBEASYDEB_SOURCEPACKAGE_SH=1
+[[ -n "$LIBEASYDEB_SOURCE_PACKAGE_SH" ]] && return
+LIBEASYDEB_SOURCE_PACKAGE_SH=1
 
 LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 

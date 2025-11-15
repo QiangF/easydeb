@@ -739,36 +739,7 @@ create_srcpackage() {
 	rm -rf "${srclinks}"
 }
 
-install_package() {
-	(( ! INSTALL )) && return 0
-
-	if (( ! SPLITPKG )); then
-		msg "$(gettext "Installing package %s...")" "$pkgname"
-	else
-		msg "$(gettext "Installing %s package group...")" "$pkgbase"
-	fi
-
-	local fullver pkgarch pkg pkglist
-
-	for pkg in ${pkgname[@]}; do
-		fullver=$(NOEPOCH=1 get_full_version)
-		pkgarch=$(get_pkg_arch $pkg)
-		pkglist+=("${PKGDEST}/${pkg}_${fullver}_${pkgarch}.deb")
-	done
-
-	if ! run_privileged /usr/bin/apt-get install --reinstall "${APTARGS[@]}" -- "${pkglist[@]}"; then
-		warning "$(gettext "Failed to install built package(s).")"
-		return $E_INSTALL_FAILED
-	fi
-
-	if (( "${ASDEPS}" )); then
-		msg "$(gettext "Marking built package(s) as automatically installed...")" "${pkgbase}"
-
-		if ! run_privileged /usr/bin/apt-mark auto "${pkgname[@]}"; then
-			warning "$(gettext "Failed to mark built package(s) as automatically installed.")"
-		fi
-	fi
-}
+install_package
 
 check_build_status() {
 # FIXME dead code?
@@ -1459,7 +1430,7 @@ if (( SOURCEONLY )); then
 	exit $E_OK
 fi
 
-# Check for missing dependencies.
+# Check for missing dependencies. FIXME mv dependencies
 if (( NODEPS || ( VERIFYSOURCE && !SYNCDEPS ) )); then
 	if (( NODEPS )); then
 		warning "$(gettext "Skipping dependency checks.")"
@@ -1490,64 +1461,10 @@ else
 			mapfile -t missing_build_deps <<< "$tmpdepends"
 		fi
 	fi
-	
-	if [[ -n "${missing_build_deps[@]}" ]]; then
-		if (( "${SYNCDEPS}" )); then
-			# Get a list of currently installed packages.
-			mapfile -t prev_installed_packages < <(dpkg-query -Wf '${Package}\n' | sort)
-			
-			# Install the missing build deps.
-			msg "$(gettext "Installing missing build dependencies...")"
-			if (( NOCHECK == 0 )); then
-				# Install both builddepends and checkdepends
-				if ! run_privileged /usr/bin/apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}" "${checkdepends[@]}"; then
-					error "$(gettext "Failed to install missing build dependencies.")"
-					exit "${E_INSTALL_DEPS_FAILED}"
-				fi
-			else
-				# Install only builddepends when --no-check is used
-				if ! run_privileged /usr/bin/apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}"; then
-					error "$(gettext "Failed to install missing build dependencies.")"
-					exit "${E_INSTALL_DEPS_FAILED}"
-				fi
-			fi
+	unset tmpdepends
 
-			# Get the list of packages that were just installed.
-			mapfile -t cur_installed_packages < <(dpkg-query -Wf '${Package}\n')
-			mapfile -t newly_installed_packages < <(comm -13 --nocheck-order <(printf '%s\n' "${prev_installed_packages[@]}") <(dpkg-query -Wf '${Package}\n' | sort))
-
-			# Mark newly installed packages as automatically installed.
-			# We have to make sure 'newly_installed_packages' isn't empty due to the aformentioned bug above the Python script call.
-			msg "$(gettext "Marking newly installed build dependencies as automatically installed...")"
-			if [[ "${#newly_installed_packages[@]}" != 0 ]]; then
-				if ! run_privileged /usr/bin/apt-mark auto "${newly_installed_packages[@]}" 1> /dev/null; then
-					error "$(gettext "Failed to mark installed build dependencies as automatically installed.")"
-					error "$(gettext "You may need to run '/usr/bin/apt-mark auto' with the following packages:")"
-
-					for pkg in "${newly_installed_packages[@]}"; do
-						error2 "${pkg}"
-					done
-
-					exit "${E_INSTALL_DEPS_FAILED}"
-				fi
-			fi
-
-			unset prev_installed_packages cur_installed_packages newly_installed_packages
-			# Save the list of newly installed build dependencies in a global variable for later removal
-			BUILDTIME_INSTALLED_BUILD_DEPS=("${newly_installed_packages[@]}")
-		else
-			error "$(gettext "The following build dependencies are missing:")"
-			for dep in "${missing_build_deps[@]}"; do
-				error2 "${dep}"
-			done
-
-			args=("${0}" "${CLI_ARGS[@]}" '-s')
-			error "$(gettext "Try running '%s'.")" "${args[*]}"
-			exit "${E_INSTALL_DEPS_FAILED}"
-		fi
-	fi
-
-	unset missing_build_deps dep
+	# Install the missing build deps.
+	install_missing_dependencies
 fi
 
 # Load up extensions for use by 'build()'.
@@ -1559,6 +1476,7 @@ mkdir -p "$srcdir"
 chmod a-s "$srcdir"
 cd_safe "$srcdir"
 
+# FIXME dead code
 if (( !REPKG )); then
 	if (( NOEXTRACT && ! VERIFYSOURCE )); then
 		warning "$(gettext "Using existing %s tree")" "\$srcdir/"
@@ -1618,14 +1536,6 @@ fi
 msg "$(gettext "Finished making: %s")" "$pkgbase $basever ($(date +%c))"
 
 # Remove installed build dependencies.
-if (( "${RMDEPS}" )); then
-	if [[ "${#BUILDTIME_INSTALLED_BUILD_DEPS[@]}" -gt 0 ]]; then
-		msg "$(gettext "Removing build dependencies installed for this build...")"
-		if ! run_privileged /usr/bin/apt-get remove "${APTARGS[@]}" -- "${BUILDTIME_INSTALLED_BUILD_DEPS[@]}"; then
-			error "$(gettext "Failed to remove build dependencies.")"
-			exit "${E_REMOVE_DEPS_FAILED}"
-		fi
-	fi
-fi
+remove_installed_dependencies
 
 install_package && exit $E_OK || exit $E_INSTALL_FAILED

@@ -1,4 +1,4 @@
-# FIXME dead code
+# FIXME mv from main
 check_missing_dependencies() {
     declare -g missing_dependencies=() \
                missing_build_dependencies=() \

@@ -1,25 +1,66 @@
+#!/bin/bash
+#
+#   sourcepackage.sh - functions for building source packages
+#
+#   Copyright (c) 2025 easydeb Development Team
+#   Copyright (c) 2014-2021 Pacman Development Team <pacman-dev@archlinux.org>
+#
+#   This program is free software; you can redistribute it and/or modify
+#   it under the terms of the GNU General Public License as published by
+#   the Free Software Foundation; either version 2 of the License, or
+#   (at your option) any later version.
+#
+#   This program is distributed in the hope that it will be useful,
+#   but WITHOUT ANY WARRANTY; without even the implied warranty of
+#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#   GNU General Public License for more details.
+#
+#   You should have received a copy of the GNU General Public License
+#   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+[[ -n "$LIBEASYDEB_INSTALL_MISSING_DEPENDENCIES_SH" ]] && return
+LIBEASYDEB_INSTALL_MISSING_DEPENDENCIES_SH=1
+
+LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
+
 install_missing_dependencies() {
-    if [[ "${#missing_dependencies}" == "0" && "${#missing_build_dependencies}" == "0" ]]; then
-        return 0
+    local prev_installed_packages
+    local deb
+    local args
+
+    if [[ -n "${missing_build_deps[@]}" ]]; then
+
+        if (( "${SYNCDEPS}" )); then
+
+            # Get a list of currently installed packages.
+            mapfile -t prev_installed_packages < <(dpkg-query -Wf '${Package}\n' | sort)
+
+            msg "$(gettext "Installing missing build dependencies...")"
+            if ! run_privileged /usr/bin/apt-get satisfy "${APTARGS[@]}" -- "${missing_build_deps[@]}"; then
+                error "$(gettext "Failed to install missing build dependencies.")"
+                exit "${E_INSTALL_DEPS_FAILED}"
+            fi
+
+            # Get the list of packages that were just installed.
+            mapfile -t BUILDTIME_INSTALLED_BUILD_DEPS < <(comm -13 --nocheck-order <(printf '%s\n' "${prev_installed_packages[@]}") <(dpkg-query -Wf '${Package}\n' | sort))
+
+        else
+
+            error "$(gettext "The following build dependencies are missing:")"
+            for dep in "${missing_build_deps[@]}"; do
+                error2 "${dep}"
+            done
+            args=("${0}" "${CLI_ARGS[@]}" '-s')
+            error "$(gettext "Try running '%s'.")" "${args[*]}"
+            exit "${E_INSTALL_DEPS_FAILED}"
+
+        fi
     fi
 
-    msg2 "$(gettext "Installing required build dependencies...")"
-
-    if ! run_privileged /usr/bin/apt-get satisfy "${APTARGS[@]}" -- "${missing_dependencies[@]}" "${missing_build_dependencies[@]}"; then
-        error "$(gettext "There was an error installing build dependencies.")"
-        return 1
-    fi
-
-    if ! run_privileged /usr/bin/apt-mark auto -- "${missing_dependencies_no_relations[@]}" "${missing_build_dependencies_no_relations[@]}" 1> /dev/null; then
-        error "$(gettext "There was an error marking installed build dependencies as automatically installed.")"
-        error "$(gettext "You may need to mark the following packages as automatically installed via '%s':")" "apt-mark auto"
-
-        for i in "${missing_dependencies_no_relations[@]}" "${missing_build_dependencies_no_relations[@]}"; do
-            msg2 "${i}"
-        done
-
-        return 1
-    fi
+    unset missing_build_deps
 }
+
+readonly -f install_missing_dependencies
 
 # vim: set syntax=bash ts=4 sw=4 expandtab:
