@@ -3,13 +3,13 @@ remove_installed_dependencies() {
         return 0
     fi
 
-    msg "Removing installed build dependencies..."
+    msg "$(gettext "Removing installed build dependencies...")"
 
     if ! run_privileged /usr/bin/apt-get purge "${APTARGS[@]}" -- "${missing_build_dependencies_no_relations[@]}"; then
-        error "There was an error removing build dependencies."
+        error "$(gettext "There was an error removing build dependencies.")"
         exit 1
     fi
-    msg "Done."
+    msg "$(gettext "Done.")"
 }
 
 # vim: set syntax=bash ts=4 sw=4 expandtab:

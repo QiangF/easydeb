@@ -49,35 +49,35 @@ download_hg() {
 	# Handle existing repo
 	if [[ -d "$dir/.hg" ]]; then
 		if (( ! HOLDVER )); then
-			msg2 "Updating mercurial $repo repo..."
+			msg2 "$(gettext "Updating %s %s repo...")" "mercurial" "$repo"
 			if ! hg pull; then
-				error "Failure while updating mercurial $repo repo"
+				error "$(gettext "Failure while updating %s %s repo")" "mercurial" "$repo"
 				plainerr "Aborting..."
 				return 1
 			fi
 			if [[ -n $fragment ]]; then
-				msg2 "Updating working copy of mercurial $repo repo..."
+				msg2 "$(gettext "Updating working copy of %s %s repo...")" "mercurial" "$repo"
 				if ! hg update -r "$fragment"; then
-					error "Failure while creating working copy of mercurial $repo repo"
-					plainerr "Aborting..."
+					error "$(gettext "Failure while creating working copy of %s %s repo")" "mercurial" "$repo"
+					plainerr "$(gettext "Aborting...")"
 					return 1
 				fi
 			fi
 		fi
 	else
-		msg2 "Cloning mercurial $repo repo..."
+		msg2 "$(gettext "Cloning %s %s repo...")" "mercurial" "$repo"
 		if ! hg clone "$url" "$dir"; then
-			error "Failure while downloading mercurial $repo repo"
-			plainerr "Aborting..."
+			error "$(gettext "Failure while downloading %s %s repo")" "mercurial" "$repo"
+			plainerr "$(gettext "Aborting...")"
 			return 1
 		fi
 
 		if [[ -n $fragment ]]; then
 			cd_safe "$dir"
-			msg2 "Creating working copy of mercurial $repo repo..."
+			msg2 "$(gettext "Creating working copy of %s %s repo...")" "mercurial" "$repo"
 			if ! hg update -r "$fragment"; then
-				error "Failure while creating working copy of mercurial $repo repo"
-				plainerr "Aborting..."
+				error "$(gettext "Failure while creating working copy of %s %s repo")" "mercurial" "$repo"
+				plainerr "$(gettext "Aborting...")"
 				return 1
 			fi
 		fi
@@ -89,7 +89,7 @@ download_hg() {
 extract_hg() {
 	# Set reasonable defaults for an HG checkout
 	if [[ -z $1 ]]; then
-		warning "Cannot extract an HG archive without a destination directory."
+		warning "$(gettext "Cannot extract an %s archive without a destination directory.")" "HG"
 		return 1
 	fi
 
@@ -98,12 +98,13 @@ extract_hg() {
 	[[ -z "$dir" ]] && dir="$SRCDEST/$(get_filename "$netfile")"
 
 	if [[ ! -d "$dir" ]]; then
-		error "No valid working copy of mercurial $(get_filename "$netfile") repo"
-		plainerr "Aborting..."
+		error "$(gettext "No valid working copy of %s %s repo")" "mercurial" "$(get_filename "$netfile")"
+		plainerr "$(gettext "Aborting...")"
 		return 1
 	fi
 
-	msg2 "Creating working copy of mercurial $(get_filename "$netfile") repo..."
+	msg2 "$(gettext "Creating working copy of %s %s repo...")" "mercurial" "$(get_filename "$netfile")"
+
 	cp -a "$dir" "$1" || return 1
 
 	# It's an SVN working copy, possibly re-using the existing copy

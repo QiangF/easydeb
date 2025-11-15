@@ -64,7 +64,7 @@ lint_one_pkgname() {
 	
 	elif [[ "${type}" == "pkgname" || "${type}" == "pkgbase" ]]; then
 		if [[ "${name}" =~ [A-Z] ]]; then
-			error "'${type}' contains capital letters"
+			error "$(gettext "'%s' contains capital letters")" "${type}"
 			ret=1
 		fi
 	fi

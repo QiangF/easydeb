@@ -387,7 +387,7 @@ run_prepare() {
 
 run_build() {
 	if (( "${NOBUILD}" )); then
-		warning 'Skipping execution of build() function.'
+		warning "$(gettext 'Skipping execution of build() function.')"
 	else
 		run_function_safe "build"
 	fi
@@ -395,7 +395,7 @@ run_build() {
 
 run_check() {
 	if (( "${NOCHECK}" )); then
-		warning 'Skipping execution of check() function.'
+		warning "$(gettext 'Skipping execution of check() function.')"
 	else
 		run_function_safe "check"
 	fi

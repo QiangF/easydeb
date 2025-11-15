@@ -3,11 +3,11 @@ pre_deb=true
 main() {
 
     if [[ "${EASYDEB_PRE_DEB:+x}" != 'x' ]]; then
-        error2 "Don't call '${EASYDEB_EXTENSION_NAME}' from the DEBBUILD."
+        error2 "$(gettext "Don't call '%s' from the DEBBUILD.")" "${EASYDEB_EXTENSION_NAME}"
         exit 1
     fi
 
-    msg2 "Installing python bytecode scripts"
+    msg2 "$(gettext "Installing python bytecode scripts")"
 
     # install postinst"
     if [ -e "${pkgdir}/DEBIAN/postinst" ]; then

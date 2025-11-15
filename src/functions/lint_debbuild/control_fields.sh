@@ -16,7 +16,7 @@ lint_control_fields() {
 		mapfile -t current_control_field < <(echo "${control_field}")
 
 		if [[ "${#current_control_field[@]}" != 1 ]]; then
-			error "Control field contains newlines."
+			error "$(gettext "Control field contains newlines.")"
 			ret=1
 			continue
 		fi

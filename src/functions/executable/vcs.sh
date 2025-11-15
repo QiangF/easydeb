@@ -76,7 +76,7 @@ executable_vcs() {
 				if ! type -p ${proto%%+*} > /dev/null; then
 					local client
 					client=$(get_vcsclient "$proto") || exit $?
-					error "Couldn't find the '%s' package needed to handle '%s' sources." "${client}" "${proto}"
+					error "$(gettext "Couldn't find the '%s' package needed to handle '%s' sources.")" "${client}" "${proto}"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi
 				;;

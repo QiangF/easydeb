@@ -13,6 +13,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - make install
 - CARCH in man
 - EASYDEB-EXTENSION in other man
+- missing gettext
 
 ### Removed
 - cleaned up some dead code

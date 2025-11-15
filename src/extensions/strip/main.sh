@@ -5,16 +5,16 @@ main() {
     local files
 
     if [[ "${EASYDEB_POST_PACKAGE:+x}" != 'x' ]]; then
-        error2 "Don't call '${EASYDEB_EXTENSION_NAME}' from the DEBBUILD."
+        error2 "$(gettext "Don't call '%s' from the DEBBUILD.")" "${EASYDEB_EXTENSION_NAME}"
         exit 1
     fi
-    
-    msg2 "Stripping debug symbols from executables..."
+
+    msg2 "$(gettext "Stripping debug symbols from executables...")"
     mapfile -t files < <(find "${pkgdir}" -type f)
 
     for file_iter in "${files[@]}"; do
         if file "${file_iter}" | grep -q 'ELF'; then
-            strip "${file_iter}" || warning "Failed to strip ${file_iter}"
+            strip "${file_iter}" || warning "$(gettext "Failed to strip %s ")" "${file_iter}"
         fi
     done
 }
