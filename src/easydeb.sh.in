@@ -756,7 +756,7 @@ install_package() {
 		pkglist+=("${PKGDEST}/${pkg}_${fullver}_${pkgarch}.deb")
 	done
 
-	if ! run_privileged apt-get install --reinstall "${APTARGS[@]}" -- "${pkglist[@]}"; then
+	if ! run_privileged /usr/bin/apt-get install --reinstall "${APTARGS[@]}" -- "${pkglist[@]}"; then
 		warning "$(gettext "Failed to install built package(s).")"
 		return $E_INSTALL_FAILED
 	fi
@@ -764,7 +764,7 @@ install_package() {
 	if (( "${ASDEPS}" )); then
 		msg "$(gettext "Marking built package(s) as automatically installed...")" "${pkgbase}"
 
-		if ! run_privileged apt-mark auto "${pkgname[@]}"; then
+		if ! run_privileged /usr/bin/apt-mark auto "${pkgname[@]}"; then
 			warning "$(gettext "Failed to mark built package(s) as automatically installed.")"
 		fi
 	fi
@@ -1468,11 +1468,11 @@ else
 	msg "$(gettext "Checking for missing build dependencies...")"
 	# TODO: I'm suspecting there's some kind of bug in the Python APT library. This is being suspected due to the following:
 	# On Ubuntu 20.04, do *not* have libgcc1 installed, but *do* have libgcc-s1 installed.
-	# Running 'apt-get satisfy libgcc1' works as expected, as libgcc-s1 provides libgcc1.
+	# Running '/usr/bin/apt-get satisfy libgcc1' works as expected, as libgcc-s1 provides libgcc1.
 	# On the other hand, attempting to view the provided package list for libgcc1 isn't showing
 	# libgcc-s1 anywhere. On that note, we gotta be a bit more cautious with the results of our
 	# script, and put more checks into place, such as checking if we actually installed any new
-	# packages before running 'apt-mark auto'.
+	# packages before running '/usr/bin/apt-mark auto'.
 	if (( NOCHECK == 0 )); then
 		# Check both builddepends and checkdepends when --no-check is not used
 		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
@@ -1500,13 +1500,13 @@ else
 			msg "$(gettext "Installing missing build dependencies...")"
 			if (( NOCHECK == 0 )); then
 				# Install both builddepends and checkdepends
-				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}" "${checkdepends[@]}"; then
+				if ! run_privileged /usr/bin/apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}" "${checkdepends[@]}"; then
 					error "$(gettext "Failed to install missing build dependencies.")"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi
 			else
 				# Install only builddepends when --no-check is used
-				if ! run_privileged apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}"; then
+				if ! run_privileged /usr/bin/apt-get satisfy "${APTARGS[@]}" -- "${builddepends[@]}"; then
 					error "$(gettext "Failed to install missing build dependencies.")"
 					exit "${E_INSTALL_DEPS_FAILED}"
 				fi
@@ -1520,9 +1520,9 @@ else
 			# We have to make sure 'newly_installed_packages' isn't empty due to the aformentioned bug above the Python script call.
 			msg "$(gettext "Marking newly installed build dependencies as automatically installed...")"
 			if [[ "${#newly_installed_packages[@]}" != 0 ]]; then
-				if ! run_privileged apt-mark auto "${newly_installed_packages[@]}" 1> /dev/null; then
+				if ! run_privileged /usr/bin/apt-mark auto "${newly_installed_packages[@]}" 1> /dev/null; then
 					error "$(gettext "Failed to mark installed build dependencies as automatically installed.")"
-					error "$(gettext "You may need to run 'apt-mark auto' with the following packages:")"
+					error "$(gettext "You may need to run '/usr/bin/apt-mark auto' with the following packages:")"
 
 					for pkg in "${newly_installed_packages[@]}"; do
 						error2 "${pkg}"
@@ -1621,7 +1621,7 @@ msg "$(gettext "Finished making: %s")" "$pkgbase $basever ($(date +%c))"
 if (( "${RMDEPS}" )); then
 	if [[ "${#BUILDTIME_INSTALLED_BUILD_DEPS[@]}" -gt 0 ]]; then
 		msg "$(gettext "Removing build dependencies installed for this build...")"
-		if ! run_privileged apt-get remove "${APTARGS[@]}" -- "${BUILDTIME_INSTALLED_BUILD_DEPS[@]}"; then
+		if ! run_privileged /usr/bin/apt-get remove "${APTARGS[@]}" -- "${BUILDTIME_INSTALLED_BUILD_DEPS[@]}"; then
 			error "$(gettext "Failed to remove build dependencies.")"
 			exit "${E_REMOVE_DEPS_FAILED}"
 		fi

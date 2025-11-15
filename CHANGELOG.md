@@ -24,6 +24,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - refactor
 - test repo for tests
 - prefix for install scripts
+- hardening of privilege escalation
 
 ### Fixed
 - clarify documentation
