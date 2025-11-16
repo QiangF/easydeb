@@ -5,4 +5,6 @@ set -e
 python3 -m compileall  "@FILESYSTEM_PREFIX@/share/easydeb/dependencies/missing_apt_dependencies.py"
 
 # link firejail profile
-[ ! -e /etc/firejail ] || [ -e /etc/firejail/easydeb.profile ] || ln -s @FILESYSTEM_PREFIX@/share/easydeb/easydeb.profile /etc/firejail/easydeb.profile
+if [ -d /etc/firejail ] && [ ! -f /etc/firejail/easydeb.profile ]; then
+  ln -s @FILESYSTEM_PREFIX@/share/easydeb/easydeb.profile /etc/firejail/easydeb.profile
+fi
