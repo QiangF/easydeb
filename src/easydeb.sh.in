@@ -1446,7 +1446,7 @@ else
 	# packages before running '/usr/bin/apt-mark auto'.
 	if (( NOCHECK == 0 )); then
 		# Check both builddepends and checkdepends when --no-check is not used
-		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
+		if ! tmpdepends="$(TEXTDOMAINDIR="${TEXTDOMAINDIR}" NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else
@@ -1454,7 +1454,7 @@ else
 		fi
 	else
 		# Check only builddepends when --no-check is used
-		if ! tmpdepends="$(NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}")" ; then
+		if ! tmpdepends="$(TEXTDOMAINDIR="${TEXTDOMAINDIR}" NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}")" ; then
 			error "$(gettext "Failed to check missing build dependencies.")"
 			exit "${E_INSTALL_DEPS_FAILED}"
 		else

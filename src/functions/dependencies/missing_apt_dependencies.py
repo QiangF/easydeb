@@ -11,7 +11,7 @@ locale.setlocale(locale.LC_ALL, '')
 # Set up gettext
 try:
     # Try to find translations in standard locations
-    localedir = os.environ.get('DEB_LOCALEDIR', '/usr/share/locale')
+    localedir = os.environ.get('TEXTDOMAINDIR')
     
     # Get language from environment with fallback
     lang = os.environ.get('LANGUAGE') or \

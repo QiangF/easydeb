@@ -10,12 +10,15 @@ all:
 install: prepare package
 
 prepare:
-	# easydeb.
+	# easydeb
 	cat src/easydeb.sh.in | sed -e 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' \
 	-e 's|@EASYDEB_RELEASE@|$(RELEASE)|' \
 	-e 's|@EASYDEB_INSTALLATION_SOURCE@|$(TARGET)|' \
 	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' \
         -e 's|@ETC_PREFIX@|$(ETC_PREFIX)|' > src/easydeb.sh
+	# easydeb-template
+	cat src/easydeb-template.in | sed -e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' > \
+	src/easydeb-template
 	# libeasydeb.pc
 	cat src/libeasydeb.pc.in | sed -e 's|@EASYDEB_VERSION@|$(CURRENT_VERSION)|' \
 	-e 's|@FILESYSTEM_PREFIX@|$(FILESYSTEM_PREFIX)|g' > src/libeasydeb.pc
@@ -107,4 +110,4 @@ tests:
 	@bats test/tests
 
 clean:
-	rm -f src/easydeb.sh src/libeasydeb.pc extra/postinst extra/prerm man/*.adoc po/man/*/*.adoc
+	rm -f src/easydeb.sh src/easydeb-template src/libeasydeb.pc extra/postinst extra/prerm man/*.adoc po/man/*/*.adoc
