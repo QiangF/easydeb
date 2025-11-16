@@ -1,4 +1,4 @@
-CURRENT_VERSION ?= 0.5.1
+CURRENT_VERSION ?= 0.6.0
 FILESYSTEM_PREFIX ?= /usr/local
 ETC_PREFIX ?= /usr/local
 
