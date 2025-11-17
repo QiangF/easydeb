@@ -5,4 +5,6 @@ set -e
 rm -rf "@FILESYSTEM_PREFIX@/share/easydeb/dependencies/__pycache__"
 
 # rm link firejail profile
-[ ! -L /etc/firejail/easydeb.profile ] || rm /etc/firejail/easydeb.profile
+if [ -L /etc/firejail/easydeb.profile ]; then
+  rm -f /etc/firejail/easydeb.profile
+fi

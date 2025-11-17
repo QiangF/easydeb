@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Note that the `[Unreleased]` section contains all changes that haven't yet made it to the `stable` branch.
 
+## Unreleased
+
+### Added
+### Removed
+
+### Changed
+
+### Fixed
+- prerm, correct link only removal
+
 ## 0.6.0 2025-11-16
 
 ### Added
