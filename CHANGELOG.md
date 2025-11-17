@@ -13,6 +13,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 
 ### Changed
 - refactor check_missing_dependencies
+- reverting 51cb302 cleaned up some dead code
 
 ### Fixed
 - prerm, correct link only removal
