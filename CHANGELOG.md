@@ -9,6 +9,8 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ## Unreleased
 
 ### Added
+- strip options by type
+
 ### Removed
 
 ### Changed
