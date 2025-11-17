@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   sourcepackage.sh - functions for building source packages
+#   install_missing_dependencies.sh - function for installing missing build/check dependencies
 #
 #   Copyright (c) 2025 easydeb Development Team
 #   Copyright (c) 2014-2021 Pacman Development Team <pacman-dev@archlinux.org>

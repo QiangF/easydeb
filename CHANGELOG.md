@@ -12,6 +12,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Removed
 
 ### Changed
+- refactor check_missing_dependencies
 
 ### Fixed
 - prerm, correct link only removal

@@ -1430,40 +1430,13 @@ if (( SOURCEONLY )); then
 	exit $E_OK
 fi
 
-# Check for missing dependencies. FIXME mv dependencies
+# Check for missing dependencies.
 if (( NODEPS || ( VERIFYSOURCE && !SYNCDEPS ) )); then
 	if (( NODEPS )); then
 		warning "$(gettext "Skipping dependency checks.")"
 	fi
 else
-	msg "$(gettext "Checking for missing build dependencies...")"
-	# TODO: I'm suspecting there's some kind of bug in the Python APT library. This is being suspected due to the following:
-	# On Ubuntu 20.04, do *not* have libgcc1 installed, but *do* have libgcc-s1 installed.
-	# Running '/usr/bin/apt-get satisfy libgcc1' works as expected, as libgcc-s1 provides libgcc1.
-	# On the other hand, attempting to view the provided package list for libgcc1 isn't showing
-	# libgcc-s1 anywhere. On that note, we gotta be a bit more cautious with the results of our
-	# script, and put more checks into place, such as checking if we actually installed any new
-	# packages before running '/usr/bin/apt-mark auto'.
-	if (( NOCHECK == 0 )); then
-		# Check both builddepends and checkdepends when --no-check is not used
-		if ! tmpdepends="$(TEXTDOMAINDIR="${TEXTDOMAINDIR}" NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
-			error "$(gettext "Failed to check missing build dependencies.")"
-			exit "${E_INSTALL_DEPS_FAILED}"
-		else
-			mapfile -t missing_build_deps <<< "$tmpdepends"
-		fi
-	else
-		# Check only builddepends when --no-check is used
-		if ! tmpdepends="$(TEXTDOMAINDIR="${TEXTDOMAINDIR}" NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}")" ; then
-			error "$(gettext "Failed to check missing build dependencies.")"
-			exit "${E_INSTALL_DEPS_FAILED}"
-		else
-			mapfile -t missing_build_deps <<< "$tmpdepends"
-		fi
-	fi
-	unset tmpdepends
-
-	# Install the missing build deps.
+	check_missing_dependencies
 	install_missing_dependencies
 fi
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   sourcepackage.sh - functions for building source packages
+#   remove_installed_dependencies.sh - function for removing new installed build/check dependencies
 #
 #   Copyright (c) 2025 easydeb Development Team
 #   Copyright (c) 2014-2021 Pacman Development Team <pacman-dev@archlinux.org>
@@ -26,6 +26,7 @@ LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 
 remove_installed_dependencies() {
+
     if (( "${RMDEPS}" )); then
         if [[ "${#BUILDTIME_INSTALLED_BUILD_DEPS[@]}" -gt 0 ]]; then
             msg "$(gettext "Removing build dependencies installed for this build...")"

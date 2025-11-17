@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   sourcepackage.sh - functions for building source packages
+#   source_package.sh - functions for building source packages
 #
 #   Copyright (c) 2025 easydeb Development Team
 #
