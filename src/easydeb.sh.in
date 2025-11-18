@@ -389,6 +389,17 @@ run_build() {
 	if (( "${NOBUILD}" )); then
 		warning "$(gettext 'Skipping execution of build() function.')"
 	else
+
+		local extension
+
+		if [[ "${#pre_build_extensions[@]}" -gt 0 ]]; then
+			msg2 "$(gettext "Running pre-build hooks...")"
+
+			for extension in "${pre_build_extensions[@]}"; do
+				EASYDEB_PRE_BUILD=true "${extension}"
+			done
+		fi
+
 		run_function_safe "build"
 	fi
 }

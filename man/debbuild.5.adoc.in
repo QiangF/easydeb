@@ -181,22 +181,32 @@ A string that specifies the path to a script to execute before a package is remo
 *postrm (optional, function, array)*::
 A string that specifies the path to a script to execute after a package is removed from a user's system.
 
-=== OTHER
-*extensions (optional, nofunction, array)*::
-A list of extensions to be called during execution. This defaults to *extensions=('strip' 'zipman')* if not set. See *easydeb-extension*(5) for information on the directory structure and file formats for extensions.
-+
+=== EXTENSIONS
+extensions (optional, nofunction, array)
+A list of extensions to be called during execution at various times. This defaults to *extensions=('strip' 'zipman')* if not set. Extensions may also make available functions as *easydeb-name_extension-function*
+
+See *easydeb-extension*(5) for information on the directory structure and file formats for extensions.
+
 Note that easydeb reserves all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your DEBBUILD may result in naming conflicts with extensions, and is undefined behavior.
-+
+
+*buildflags(pre-build)*::
+A set of buildflag functions.
+easydeb-buildflags-clear (Clear user-specified buildflags)
+easydeb-buildflags-clear-makeflags (Clear user-specified makeflags)
+easydeb-buildflags-lto (Specify flags for building a package with link-time optimisation)
+easydeb-buildflags-debug (Specify flags for building a package with debugging symbols)
+
 *strip (post-package)*::
-strips executables.
-+
+strips binaries.
+
 *zipman (post-package)*::
 gzips man pages.
-+
-*python-bytecode(pre-deb)*::
-Manages python bytecode. It installs scripts to generate the bytecode on intall.
+
 *rm-local (post-package)*::
 Removes local folder from installation path (/usr/local/foo > /usr/foo). It will not work if executables are hardcoded to local.
+
+*python-bytecode(pre-deb)*::
+Manages python bytecode. It installs scripts to generate the bytecode on intall.
 
 === SOURCES
 *source (optional, nofunction, array)*::

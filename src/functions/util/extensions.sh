@@ -4,10 +4,12 @@ load_extensions() {
     local global_env_funcs
     local extension
     local extname
+    local pre_build
     local post_package
     local pre_deb
     local msg_extname
     local defined_functions=()
+    pre_build_extensions=()
     post_package_extensions=()
     pre_deb_extensions=()
 
@@ -50,6 +52,7 @@ load_extensions() {
                 return 1
             fi
 
+            echo "${pre_build:+pre_build=1}"
             echo "${post_package:+post_package=1}"
             echo "${pre_deb:+pre_deb=1}"
             type main | sed -e 1d -e "2s|^main|${extname}|"
@@ -87,17 +90,23 @@ load_extensions() {
             )
         done
 
+        if [[ "${pre_build:+x}" == 'x' ]]; then
+            pre_build_extensions+=("${extname}")
+            unset pre_build
+        fi
+
         if [[ "${post_package:+x}" == 'x' ]]; then
             post_package_extensions+=("${extname}")
             unset post_package
         fi
-        
+
         if [[ "${pre_deb:+x}" == 'x' ]]; then
             pre_deb_extensions+=("${extname}")
             unset pre_deb
         fi
     done
 
+    declare -r pre_build_extensions
     declare -r post_package_extensions
     declare -r pre_deb_extensions
 }
