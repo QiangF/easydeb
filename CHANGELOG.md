@@ -13,6 +13,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - ZIPMAN with MAN_DIRS
 - pre_build hook and buildflags extension
 - readded clean build folders
+- readded hold-vcs
 
 ### Removed
 

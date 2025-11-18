@@ -25,6 +25,7 @@ _easydeb() {
         '--file'
         '--gen-integ'
         '--help'
+        '--hold-vcs'
         '--ignore-arch'
         '--install'
         '--lint'

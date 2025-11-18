@@ -56,6 +56,9 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *-s, --sync-deps*::
   Checks for any missing build dependencies and installs them.
 
+*--hold-vcs *::
+  Do not update VCS sources.
+
 *--lint*::
   Lint the DEBBUILD for conformity requirements. This checks that things like variables are declared when needed, and contain valid values.
 
