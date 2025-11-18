@@ -1,6 +1,8 @@
 _easydeb() {
     shortopts=(
         '-A'
+        '-c'
+        '-C'
         '-d'
         '-F'
         '-p'
@@ -17,6 +19,8 @@ _easydeb() {
         '--allow-downgrades'
         '--as-deps'
         '--aur-check'
+        '--clean'
+        '--clean-build'
         '--field'
         '--file'
         '--gen-integ'

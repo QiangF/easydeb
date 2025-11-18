@@ -23,6 +23,12 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *-A, --ignore-arch*::
   Skips checks to verify that a package can be built and installed for the system's architecture type.
 
+*-c, --clean*::
+  Clean up work files after build
+
+*-C, --clean-build*::
+  Remove src/ dir before building the package.
+
 *-d, --no-deps*::
   Skips checks to ensure needed build dependencies are installed on the system.
 

@@ -919,6 +919,8 @@ usage() {
 	echo
 	printf -- "$(gettext "Common options:")\n"
 	printf -- "$(gettext "  -A, --ignore-arch     Ignore errors about mismatching architectures")\n"
+	printf -- "$(gettext "  -c, --clean           Clean up work files after build")\n"
+	printf -- "$(gettext "  -C, --clean-build     Remove %s dir before building the package")\n" "\$srcdir/"
 	printf -- "$(gettext "  -d, --no-deps         Skip all dependency checks")\n"
 	printf -- "$(gettext "  -F, --file, -p        Specify a location to the build file (defaults to 'DEBBUILD')")\n"
 	printf -- "$(gettext "  -g, --gen-integ       Generate hashes for source files")\n"
@@ -984,8 +986,8 @@ fi
 ARGLIST=("$@")
 
 # Parse Command Line Options.
-OPT_SHORT='AdF:p:ghH:irsv'
-OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ'
+OPT_SHORT='AcCdF:p:ghH:irsv'
+OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ' 'clean' 'clean-build'
 	  'help' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'source-package' 'light-source'
 	  'skip-pgp-check' 'as-deps' 'no-confirm' 'no-build' 'no-check'
@@ -1008,6 +1010,8 @@ while true; do
 	case "$1" in
 		# easydeb options.
 		-A|--ignore-arch)        IGNOREARCH=1 ;;
+		-c|--clean)              CLEANUP=1 ;;
+		-C|--clean-build)        CLEANBUILD=1 ;;
 		-d|--no-deps)            NODEPS=1 ;;
 		-F|-p|--file)            shift; BUILDFILE="${1}" ;;
 		-g|--gen-integ)          BUILDPKG=0 GENINTEG=1 IGNOREARCH=1 ;;

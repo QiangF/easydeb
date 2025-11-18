@@ -12,6 +12,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - strip options by type
 - ZIPMAN with MAN_DIRS
 - pre_build hook and buildflags extension
+- readded clean build folders
 
 ### Removed
 
