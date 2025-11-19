@@ -16,6 +16,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - readded hold-vcs
 - readded no-extract
 - readded no-prepare
+- doc environment variables
 
 ### Removed
 

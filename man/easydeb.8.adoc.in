@@ -131,11 +131,34 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 == CONFIGURATION FILE
 *easydeb* reads configuration options from the following locations in order of precedence:
 
-1. *$EASYDEB_CONF* (if the environment variable is set)
+1. *EASYDEB_CONF* (if the environment variable is set)
 2. *~/.config/easydeb/easydeb.conf* (or *$XDG_CONFIG_HOME/easydeb/easydeb.conf* if *$XDG_CONFIG_HOME* is set)
 3. */etc/easydeb.conf*
 
 *Note*: See comments in /etc/easydeb.conf for help.
+
+== ENVIRONMENT VARIABLES
+
+*EASYDEB_LIBRARY="/path/to/directory"*::
+  Use an alternative libeasydeb path instead of the /usr/share/easydeb default.
+
+*EASYDEB_CONF="/path/to/directory"*::
+  Use an alternate config file instead of the /etc/easydeb.conf default.
+
+*EXTENSIONS_DIR="/path/to/directory"*::
+  Use an alternative extensions path instead of the /usr/lib/easydeb default.
+
+*EASYDEB_DPKG_ARCHITECTURE*::
+  Force build for a specific architecture. Useful for cross-compiling.
+
+*EASYDEB_DISTRO_CODENAME*::
+  Force build for a specific distro codename. Useful for cross-distro packaging.
+
+*BUILDDIR"/path/to/directory"*::
+  Directory for package building. Overrides the corresponding value defined in easydeb.conf.
+
+*PKGDEST="/path/to/directory"*::
+  Directory where the resulting packages will be stored. Overrides the corresponding value defined in easydeb.conf.
 
 == EXIT STATUS
 *easydeb* exits with an exit code of 0 on success, and 1 in all other events.
