@@ -189,12 +189,17 @@ See *easydeb-extension*(5) for information on the directory structure and file f
 
 Note that easydeb reserves all command names starting with *easydeb-{extension}* (where *{extension}* is the extension name). Declaring any functions with such a name in your DEBBUILD may result in naming conflicts with extensions, and is undefined behavior.
 
-*buildflags(pre-build)*::
-A set of buildflag functions.
-easydeb-buildflags-clear (Clear user-specified buildflags)
-easydeb-buildflags-clear-makeflags (Clear user-specified makeflags)
-easydeb-buildflags-lto (Specify flags for building a package with link-time optimisation)
-easydeb-buildflags-debug (Specify flags for building a package with debugging symbols)
+*buildflags-clear(pre-build)*::
+Clear user-specified buildflags.
+
+*buildflags-clear-makeflags(pre-build)*::
+Clear user-specified makeflags.
+
+*buildflags-lto(pre-build)*::
+Specify flags for building a package with link-time optimisation.
+
+*buildflags-debug(pre-build)*::
+Specify flags for building a package with debugging symbols.
 
 *strip (post-package)*::
 strips binaries.

@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#   buildflags extension - A set of buildflag functions
+#   buildflags-debug - Specify flags for building a package with debugging symbols
 #
 #   Copyright (c) 2011-2021 Pacman Development Team <pacman-dev@archlinux.org>
 #
@@ -26,25 +26,7 @@ main() {
         error2 "$(gettext "Don't call '%s' from the DEBBUILD.")" "${EASYDEB_EXTENSION_NAME}"
         exit 1
     fi
-}
 
-buildflags-clear(){
-    # Clear user-specified buildflags
-    unset CPPFLAGS CFLAGS DEBUG_CFLAGS CXXFLAGS DEBUG_CXXFLAGS LDFLAGS RUSTFLAGS DEBUG_RUSTFLAGS
-}
-
-buildflags-clear-makeflags(){
-    # Clear user-specified makeflags
-    unset MAKEFLAGS
-}
-
-buildflags-lto(){
-    #  Specify flags for building a package with link-time optimisation
-    CFLAGS+=" -flto"
-    CXXFLAGS+=" -flto"
-}
-
-buildflags-debug(){
     # Specify flags for building a package with debugging symbols
     DEBUG_CFLAGS+=" -fdebug-prefix-map=$srcdir=${DBGSRCDIR:-/usr/src/debug}"
     DEBUG_CXXFLAGS+=" -fdebug-prefix-map=$srcdir=${DBGSRCDIR:-/usr/src/debug}"
