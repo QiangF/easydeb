@@ -32,6 +32,7 @@ _easydeb() {
         '--lint'
         '--no-extract'
         '--no-prelint'
+        '--no-prepare'
         '--no-build'
         '--no-check'
         '--no-color'

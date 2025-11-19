@@ -15,6 +15,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - readded clean build folders
 - readded hold-vcs
 - readded no-extract
+- readded no-prepare
 
 ### Removed
 

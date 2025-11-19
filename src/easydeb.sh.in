@@ -934,6 +934,7 @@ usage() {
 	printf -- "$(gettext "  --hold-vcs            Do not update VCS sources")\n"
 	printf -- "$(gettext "  --lint                Lint the DEBBUILD for conformity requirements")\n"
         printf -- "$(gettext "  --no-prelint          Don't check the DEBBUILD for conformity before building")\n"
+	printf -- "$(gettext "  --no-prepare          Do not run the %s function in the %s")\n" "prepare()" "$BUILDSCRIPT"
 	printf -- "$(gettext "  --no-build            Skip running of the 'build()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-check            Skip running of the 'check()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-color            Disable colored output")\n"
@@ -992,7 +993,7 @@ OPT_SHORT='AcCdeF:p:ghH:irsv'
 OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ' 'clean' 'clean-build'
 	  'help' 'hold-vcs' 'field:' 'install' 'version' 'rm-deps'
 	  'sync-deps' 'print-control' 'print-srcinfo' 'source-package' 'light-source'
-	  'skip-pgp-check' 'as-deps' 'no-extract''no-confirm' 'no-build' 'no-check'
+	  'skip-pgp-check' 'as-deps' 'no-extract''no-confirm' 'no-build' 'no-check' 'no-prepare'
 	  'in-fakeroot' 'lint' 'no-prelint' 'aur-check' 'pass-env'
 	  'allow-downgrades'
 	  'msg:' 'msg2:' 'warning:' 'warning2:' 'error:' 'error2:' 'print-function-dir'
@@ -1027,6 +1028,7 @@ while true; do
 		--hold-vcs)              HOLDVER=1 ;;
 		--lint)                  LINTDEBBUILD=1 ;;
                 --no-prelint)            PRELINT=0 ;;
+		--no-prepare)            RUN_PREPARE='n' ;;
 		--no-build)              NOBUILD=1 ;;
 		--no-check)              NOCHECK=1 ;;
 		--no-color)              NOCOLOR=1 ;;
