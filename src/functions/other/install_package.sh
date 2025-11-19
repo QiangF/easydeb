@@ -46,13 +46,18 @@ install_package() {
         return $E_INSTALL_FAILED
     fi
 
-     if (( "${ASDEPS}" )); then
-         msg "$(gettext "Marking built package(s) as automatically installed...")" "${pkgbase}"
+    # TODO delete me and rm apt-mark from allowed commands in util/privileged.sh
+    # bug mitigation, --mark-auto ingnored when reinstalling
+    # https://bugs.debian.org/973260
+    # fixed in apt: 2025-10
+    # https://salsa.debian.org/apt-team/apt/-/commit/f17371c879bd4eedb0fee56ded4bc8a9b766c8e3
+    if [[ "${APTARGS[@]}" =~ "--mark-auto" ]]; then
+        msg "$(gettext "Marking built package(s) as automatically installed...")" "${pkgbase}"
 
-         if ! run_privileged /usr/bin/apt-mark auto "${pkgname[@]}"; then
+        if ! run_privileged /usr/bin/apt-mark auto "${pkgname[@]}"; then
              warning "$(gettext "Failed to mark built package(s) as automatically installed.")"
-         fi
-     fi
+        fi
+    fi
 }
 
 readonly -f install_package

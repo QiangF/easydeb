@@ -80,7 +80,6 @@ fi
 
 # Options
 APTARGS=()
-ASDEPS=0
 BUILDFUNC=0
 BUILDPKG=1
 CHECKFUNC=0
@@ -1043,7 +1042,7 @@ while true; do
 		--)                      shift; break ;;
 
 		# APT options.
-		--as-deps)               ASDEPS=1 ;;
+		--as-deps)               APTARGS+=('--mark-auto') ;;
 		--allow-downgrades)      APTARGS+=('--allow-downgrades') ;;
 		--no-confirm)            APTARGS+=('-y') ;;
 
