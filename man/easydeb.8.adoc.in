@@ -92,6 +92,9 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *--print-srcinfo*::
   Prints a generated SRCINFO file and exits. Broken with split packages.
 
+*--skip-checksums*::
+  Do not verify checksums of the source files.
+
 *--skip-pgp-check*::
   Skips verification of downloaded sources against specified PGP signatures.
 
