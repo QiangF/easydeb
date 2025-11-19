@@ -195,23 +195,38 @@ Clear user-specified buildflags.
 *buildflags-clear-makeflags(pre-build)*::
 Clear user-specified makeflags.
 
+*buildflags-debug(pre-build)*::
+Specify flags for building a package with debugging symbols. See in config DBGSRCDIR
+
 *buildflags-lto(pre-build)*::
 Specify flags for building a package with link-time optimisation.
 
-*buildflags-debug(pre-build)*::
-Specify flags for building a package with debugging symbols.
+*purge(post-package)*::
+Removes unwanted files from the package. See in config PURGE_TARGETS
 
-*strip (post-package)*::
-strips binaries.
+*python-bytecode(pre-deb)*::
+Manages python bytecode. It installs scripts to generate the bytecode on intall.
 
-*zipman (post-package)*::
-gzips man pages.
+*rm-doc (post-package)*::
+Removes documentation files from the package. See in config DOC_DIRS
+
+*rm-emptydirs (post-package)*::
+Removes empty directories from the package.
+
+*rm-libtool (post-package)*::
+Removes libtool files (*.la) from the package.
 
 *rm-local (post-package)*::
 Removes local folder from installation path (/usr/local/foo > /usr/foo). It will not work if executables are hardcoded to local.
 
-*python-bytecode(pre-deb)*::
-Manages python bytecode. It installs scripts to generate the bytecode on intall.
+*rm-staticlibs (post-package)*::
+Removes static library files (*.a) from the package.
+
+*strip (post-package)*::
+strips binaries. See in config STRIP_BINARIES, STRIP_SHARED, STRIP_STATIC
+
+*zipman (post-package)*::
+gzips man pages. see in config MAN_DIRS
 
 === SOURCES
 *source (optional, nofunction, array)*::
