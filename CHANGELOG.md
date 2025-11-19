@@ -14,6 +14,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - pre_build hook and buildflags extensions
 - readded clean build folders
 - readded hold-vcs
+- readded no-extract
 
 ### Removed
 

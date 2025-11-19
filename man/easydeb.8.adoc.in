@@ -32,6 +32,9 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *-d, --no-deps*::
   Skips checks to ensure needed build dependencies are installed on the system.
 
+*-e, --no-extract*::
+  Do not extract source files, use existing src/ dir.
+
 *-F, -p, --file*::
   Specifies a build file other than 'DEBBUILD' to source information from.
 
