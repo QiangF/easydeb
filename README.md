@@ -31,7 +31,9 @@ man easydeb # command
 easydeb --help
 ```
 
-## DEBBUILDs
+## See also
 
 [DEBBUILDs](https://gitea.com/DUR), a collection of building profiles.
+
+DEBBUILD for [pkgbuild2debbuild-helper](https://gitea.com/easydeb/pkgbuild2debbuild-helper-git), helper for converting PKGBUILDs to DEBBUILDs.
 

@@ -19,6 +19,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - doc environment variables
 - readded skip-checksums
 - readded rm-docs  rm-emptydirs  rm-libtool  purge  rm-staticlibs
+- doc pkgbuild2debbuild-helper
 
 ### Removed
 

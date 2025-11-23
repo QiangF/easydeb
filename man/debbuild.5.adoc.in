@@ -386,4 +386,7 @@ This will add the following to the control file:
 - These fields will be included in the final control file after all standard fields
 
 == SEE ALSO
+
+DEBBUILD for pkgbuild2debbuild-helper https://gitea.com/easydeb/pkgbuild2debbuild-helper-git, helper for converting PKGBUILDs to DEBBUILDs.
+
 *easydeb*(8), *EASYDEB-EXTENSION*(5)
