@@ -39,7 +39,7 @@ source_checksums(){
 
             [ -d "$file" ] && continue
 
-            checksums+="\n$($checksumcommand "$file" | cut -d ' ' -f 1) $(du -b $file | cut -d$'\t' -f 1) $file"
+            checksums+="\n $($checksumcommand "$file" | cut -d ' ' -f 1) $(du -b $file | cut -d$'\t' -f 1) $file"
         done
 
     echo -e "${checksums}"
