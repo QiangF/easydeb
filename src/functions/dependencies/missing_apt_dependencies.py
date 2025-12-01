@@ -5,9 +5,6 @@ import locale
 import os
 import sys
 
-# Initialize locale
-locale.setlocale(locale.LC_ALL, '')
-
 # Set up gettext
 try:
     # Try to find translations in standard locations
