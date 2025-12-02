@@ -20,6 +20,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - readded skip-checksums
 - readded rm-docs  rm-emptydirs  rm-libtool  purge  rm-staticlibs
 - doc pkgbuild2debbuild-helper
+- Priority and Section in control
 
 ### Removed
 - executable checks conflict with DEBBUILD

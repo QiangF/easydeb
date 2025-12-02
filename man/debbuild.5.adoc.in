@@ -366,6 +366,17 @@ The following functions are available for displaying messages in DEBBUILD files 
 - Use `MSG_PREFIX` to add a custom prefix to messages
 - Error and warning messages are sent to stderr
 
+== EXTRA FIELDS
+
+*priority (optional, array)*::
+How important is the package for the system. apt take's this in to account when (i/u)nstalling. Defaults to optional.
+Possible values: required, important, standard, optional
+
+*section (optional, array)*::
+Organize packages into categories inside apt. This field has no effect on the functionality of the package.
+You can invent any section you want. The default list of sections: admin, cli-mono, comm, database, debug, devel, doc, editors, education, electronics, embedded, fonts, games, gnome, gnu-r, gnustep, graphics, hamradio, haskell, httpd, interpreters, introspection, java, javascript, kde, kernel, libdevel, libs, lisp, localization, mail, math, metapackages, misc, net, news, ocaml, oldlibs, otherosfs, perl, php, python, ruby, rust, science, shells, sound, tasks, tex, text, utils, vcs, video, web, x11, xfce, zope. The additional section debian-installer contains special packages used by the installer and is not used for normal Debian packages.
+Use area/section if the package is in the non-free-firmware, contrib or non-free archive areas.
+
 == CUSTOM CONTROL FIELDS
 Custom fields can be added to the control file by defining them in the DEBBUILD file. This is useful for adding package metadata that isn't covered by the standard fields.
 
