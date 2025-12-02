@@ -939,8 +939,8 @@ usage() {
 	printf -- "$(gettext "  --no-check            Skip running of the 'check()' function in the DEBBUILD")\n"
 	printf -- "$(gettext "  --no-color            Disable colored output")\n"
 	printf -- "$(gettext "  --print-control       Print a generated control file and exit")\n"
-	printf -- "$(gettext "  --source-package      Build source package")\n"
-	printf -- "$(gettext "  --light-source        Build source package without bundled sources")\n"
+	printf -- "$(gettext "  --source-package      Build custom easydeb source package")\n"
+	printf -- "$(gettext "  --light-source        Build custom easydeb source package without bundled sources")\n"
 	printf -- "$(gettext "  --skip-checksums      Do not verify checksums of the source files")\n"
 	printf -- "$(gettext "  --skip-pgp-check      Do not verify source files against PGP signatures")\n"
 	echo
