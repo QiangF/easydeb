@@ -22,6 +22,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - doc pkgbuild2debbuild-helper
 
 ### Removed
+- executable checks conflict with DEBBUILD
 
 ### Changed
 - refactor check_missing_dependencies
