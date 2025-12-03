@@ -36,6 +36,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - prerm, correct link only removal
 - fix ident of checksums in .dsc
 - remove hard dependency on locales
+- typo no-confirm
 
 ## 0.6.0 2025-11-16
 
