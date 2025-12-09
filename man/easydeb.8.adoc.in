@@ -89,6 +89,9 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *--light-source*::
   Build custom easydeb source package without bundled sources.
 
+*--verify-source*::
+  For each source file in the source array of DEBBUILD, download the file if required and perform the integrity checks. No extraction or build is performed.
+
 *--print-srcinfo*::
   Prints a generated SRCINFO file and exits. Broken with split packages.
 

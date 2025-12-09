@@ -47,6 +47,7 @@ _easydeb() {
         '--sync-deps'
         '--source-package'
         '--light-source'
+        '--verify-source'
         '--version'
         '--msg'
         '--msg2'
