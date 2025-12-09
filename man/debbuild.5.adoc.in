@@ -156,7 +156,7 @@ Specifying comparison operators here will cause the provided package to only be 
 === PACKAGING SCRIPTS
 It's possible to specify certain scripts as part of your package which will get automatically ran when your package is installed, upgraded, or removed.
 
-To specify these files in a DEBBUILD, just specify the variable name like you would for any other variable, then enter the path to the script in relation to the directory containing the DEBBUILD file.
+To specify these files in a DEBBUILD, just specify the variable name like you would for any other variable, then enter the path to the script in relation to the directory containing the DEBBUILD file or the src folder as fallback. The main folder is checked first.
 
 The only requirement for running the scripts is that they must be properly executable. This means that the scripts (or programs rather) may come precompiled in the form of a binary, or should start with the standard interpreter shebang (i.e. *#!/usr/bin/env bash*) on the first line of the script.
 

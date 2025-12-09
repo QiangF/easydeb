@@ -22,6 +22,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - doc pkgbuild2debbuild-helper
 - Priority and Section in control
 - Readded --verify-source
+- fallback in srcdir for maintainer scripts
 
 ### Removed
 - executable checks conflict with DEBBUILD

@@ -589,9 +589,12 @@ create_package() {
 
 		msg2 "$(gettext "Adding %s file to package...")" "${file}"
 
-		if ! cp "${startdir}/${!file}" "${pkgdir}/DEBIAN/${file}"; then
-			error "$(gettext "Failed to add %s file to package.")" "$orig"
-			exit $E_MISSING_FILE
+		if ! cp "${startdir}/${!file}" "${pkgdir}/DEBIAN/${file}" 2> /dev/null; then
+			# try fallback in srcdir
+			if ! cp "${srcdir}/${!file}" "${pkgdir}/DEBIAN/${file}" 2> /dev/null; then
+				error "$(gettext "Failed to add %s file to package.")" "$orig"
+				exit $E_MISSING_FILE
+			fi
 		fi
 
 		chmod 755 "${pkgdir}/DEBIAN/${file}"
