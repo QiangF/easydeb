@@ -28,29 +28,43 @@ source "$LIBRARY/util/util.sh"
 
 known_hash_algos=({ck,md5,sha{1,224,256,384,512},b2})
 
-debbuild_schema_arrays=(arch backup checkdepends conflicts depends groups
-                        license builddepends makedepends noextract optdepends
-                        options provides replaces suggests recommends predepends
-                        breaks enhances source validpgpkeys control_fields
+debbuild_schema_arrays=(arch backup checkdepends conflicts depends
+                        builddepends noextract
+                        provides replaces suggests recommends predepends
+                        breaks enhances source control_fields
                         "${known_hash_algos[@]/%/sums}")
+# arch linux only?
+debbuild_schema_arrays+=(groups license makedepends optdepends validpgpkeys)
 
-debbuild_schema_strings=(changelog epoch install preinst postinst prerm postrm
+
+debbuild_schema_strings=(epoch preinst postinst prerm postrm
                          pkgbase pkgdesc pkgrel pkgver url)
+# arch linux only?
+debbuild_schema_strings+=(changelog)
+
 
 # This actually works for both architecture and dependency variable extensions now - we just haven't renamed it so we can still be compatible with previous code.
-debbuild_schema_arch_arrays=(checkdepends conflicts depends builddepends makedepends
-                             optdepends provides replaces
+debbuild_schema_arch_arrays=(checkdepends conflicts depends builddepends
+                             provides replaces
                              suggests recommends predepends breaks enhances
                              source control_fields "${known_hash_algos[@]/%/sums}")
+# arch linux only
+debbuild_schema_arch_arrays+=(makedepends optdepends)
+
 
 debbuild_schema_arch_strings=(preinst postinst prerm postrm)
 
-debbuild_schema_package_overrides=(pkgdesc arch url license groups depends
-                                   optdepends provides conflicts replaces
+debbuild_schema_package_overrides=(pkgdesc arch url depends
+                                   provides conflicts replaces
                                    suggests recommends predepends breaks enhances
-                                   backup options install preinst postinst
-                                   prerm postrm changelog control_fields)
+                                   backup preinst postinst
+                                   prerm postrm control_fields)
+# arch linux only?
+debbuild_schema_package_overrides+=(license groups optdepends changelog)
+
+debbuild_schema_deprecated=(makedepends optdepends)
 
 readonly -a known_hash_algos debbuild_schema_arrays \
 	debbuild_schema_strings debbuild_schema_arch_arrays \
-	debbuild_schema_package_overrides debbuild_schema_arch_strings
+	debbuild_schema_package_overrides debbuild_schema_arch_strings \
+	debbuild_schema_deprecated

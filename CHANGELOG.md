@@ -23,6 +23,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Priority and Section in control
 - Readded --verify-source
 - fallback in srcdir for maintainer scripts
+- warn deprecated arch linux variables
 
 ### Removed
 - executable checks conflict with DEBBUILD
