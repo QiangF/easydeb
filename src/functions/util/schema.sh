@@ -37,8 +37,8 @@ debbuild_schema_arrays=(arch backup checkdepends conflicts depends
 debbuild_schema_arrays+=(groups license makedepends optdepends validpgpkeys)
 
 
-debbuild_schema_strings=(epoch preinst postinst prerm postrm
-                         pkgbase pkgdesc pkgrel pkgver url)
+debbuild_schema_strings=(epoch priority preinst postinst prerm postrm
+                         pkgbase pkgdesc pkgrel pkgver section url)
 # arch linux only?
 debbuild_schema_strings+=(changelog)
 
