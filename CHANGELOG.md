@@ -42,6 +42,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - fix ident of checksums in .dsc
 - remove hard dependency on locales
 - typo no-confirm
+- separate messages from lint progress dots
 
 ## 0.6.0 2025-11-16
 

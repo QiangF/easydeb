@@ -36,13 +36,25 @@ readonly -a lint_debbuild_functions
 
 
 lint_debbuild() {
-	local ret=0
+	local output func_ret ret=0
 	msg "$(gettext "Checking %s")" "DEBBUILD"
 	echo -n "."
 	for func in ${lint_debbuild_functions[@]}; do
-		$func || ret=1
+		# Store output to prevent it from being mixed with progress dots
+		output=$($func 2>&1)
+		func_ret=$?
+		# If there was output, print it on a new line
+		if [[ -n "$output" ]]; then
+			echo -e "\n$output"
+		fi
+		# Set return status if the function failed
+		if (( func_ret != 0 )); then
+			ret=1
+		fi
 		echo -n "."
 	done
+
 	echo "."
+
 	return $ret
 }
