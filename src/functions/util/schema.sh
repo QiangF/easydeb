@@ -64,7 +64,11 @@ debbuild_schema_package_overrides+=(license groups optdepends changelog)
 
 debbuild_schema_deprecated=(makedepends optdepends)
 
+debbuild_maintainer_scripts=(preinst postinst prerm postrm)
+
 readonly -a known_hash_algos debbuild_schema_arrays \
 	debbuild_schema_strings debbuild_schema_arch_arrays \
 	debbuild_schema_package_overrides debbuild_schema_arch_strings \
-	debbuild_schema_deprecated
+	debbuild_schema_deprecated \
+	debbuild_maintainer_scripts
+

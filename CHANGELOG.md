@@ -24,6 +24,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - Readded --verify-source
 - fallback in srcdir for maintainer scripts
 - warn deprecated arch linux variables
+- lint maintainer scripts
 
 ### Removed
 - executable checks conflict with DEBBUILD
