@@ -49,10 +49,11 @@ install_package() {
     # TODO delete me and rm apt-mark from allowed commands in util/privileged.sh
     # bug mitigation, --mark-auto ingnored when reinstalling
     # https://bugs.debian.org/973260
-    # fixed in apt: 2025-10
+    # fixed in apt 3.1.9 in 2025-10
     # https://salsa.debian.org/apt-team/apt/-/commit/f17371c879bd4eedb0fee56ded4bc8a9b766c8e3
-    if [[ "${APTARGS[@]}" =~ "--mark-auto" ]]; then
-        msg "$(gettext "Marking built package(s) as automatically installed...")" "${pkgbase}"
+    # if aptargs contains --mark-auto and if apt < 3.1.9
+    if [[ "${APTARGS[@]}" =~ "--mark-auto" ]] && [[ "$(echo -e "$(apt --version | cut -d ' ' -f 2)\n3.1.8" | sort -V | tail -n1)" == "3.1.8" ]]; then
+        msg "$(gettext "Bug workaround, marking built package(s) as automatically installed...")" "${pkgbase}"
 
         if ! run_privileged /usr/bin/apt-mark auto "${pkgname[@]}"; then
              warning "$(gettext "Failed to mark built package(s) as automatically installed.")"

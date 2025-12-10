@@ -26,6 +26,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - warn deprecated arch linux variables
 - lint maintainer scripts
 - lint section/priority
+- check apt < 3.1.9 for --mark-auto
 
 ### Removed
 - executable checks conflict with DEBBUILD
