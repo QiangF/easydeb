@@ -166,6 +166,15 @@ On the other hand, *easydeb* is NOT meant to be a replacement for package manage
 *PKGDEST="/path/to/directory"*::
   Directory where the resulting packages will be stored. Overrides the corresponding value defined in easydeb.conf.
 
+*APT_AUTH*::
+  Command used to run apt as root. Default is sudo. Read only.
+
+*APT_AUTH_NO_PERSIST*::
+  Optional, drop privileges flag for APT_AUTH. Read only.
+
+*APT_AUTH_ENV*::
+  When need to preserve environment variables for APT_AUTH, used with --pass-env . Read only.
+
 == EXIT STATUS
 *easydeb* exits with an exit code of 0 on success, and 1 in all other events.
 

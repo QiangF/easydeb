@@ -78,8 +78,9 @@ is_allowed_tool_privileged() {
 
 # Function to run a command with elevated privileges
 # Usage: run_privileged "command" [args...]
-run_privileged()
-{
+run_privileged() {
+    local ret
+
     # --- Auditing with logger ---
     if command -v logger >/dev/null 2>&1; then
         logger -p user.info "easydeb: attempting privileged execution of: $*"
@@ -107,7 +108,11 @@ run_privileged()
             cmd_array+=("$@")
             # Don't fall back on failure for a user-configured tool
             execute_privileged "${cmd_array[@]}"
-            return $?
+            ret=$?
+            # no persist
+            [[ ! -v APT_AUTH_NO_PERSIST ]] || "${APT_AUTH[@]}" "${APT_AUTH_NO_PERSIST[@]}" > /dev/null 2>&1
+
+            return $ret
         fi
     fi
 
@@ -119,7 +124,12 @@ run_privileged()
         fi
         cmd_array+=("$@")
         execute_privileged "${cmd_array[@]}"
-        return $?
+        ret=$?
+
+        # no persist
+        [[ ! -v APT_AUTH_NO_PERSIST ]] || /usr/bin/sudo -k > /dev/null 2>&1
+
+        return $ret
     fi
 
     error "$(gettext "no privilege escalation method available (tried: %s and %s)")" \

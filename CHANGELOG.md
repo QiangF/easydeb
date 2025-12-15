@@ -27,6 +27,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - lint maintainer scripts
 - lint section/priority
 - check apt < 3.1.9 for --mark-auto
+- no persist privilege config
 
 ### Removed
 - executable checks conflict with DEBBUILD

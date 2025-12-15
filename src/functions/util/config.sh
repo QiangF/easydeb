@@ -72,6 +72,8 @@ load_easydeb_config() {
 
 	eval "$restore_envvars"
 	
-	# Make APT_AUTH read-only to prevent overrides
-	[[ -v APT_AUTH ]] && readonly APT_AUTH
+	# Make APT_AUTH vars read-only to prevent overrides
+	[[ ! -v APT_AUTH ]] || readonly APT_AUTH
+	[[ ! -v APT_AUTH_ENV ]] || readonly APT_AUTH_ENV
+	[[ ! -v APT_AUTH_NO_PERSIST ]] || readonly APT_AUTH_NO_PERSIST
 }
