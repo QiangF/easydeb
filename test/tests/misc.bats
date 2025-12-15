@@ -45,8 +45,8 @@ load ../util/util
     debbuild string pkgrel 1
     debbuild string pkgdesc "package description"
     debbuild array arch all
-    debbuild array source 'https://mpr.hunterwittenborn.com'
-    debbuild array focal_source 'https://proget.hunterwittenborn.com'
+    debbuild array source 'https://gitea.com/easydeb/test/archive/1.0.0.tar.gz'
+    debbuild array focal_source 'https://gitea.com/easydeb/test/archive/1.0.0.tar.gz'
     debbuild array sha256sums 'SKIP'
     debbuild clean
     easydeb -d
