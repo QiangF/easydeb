@@ -1229,9 +1229,9 @@ _pkgbase="${pkgbase:-${pkgname[0]}}"
 if [ "${PRELINT}" == 1 ]; then
 	# check the DEBBUILD for some basic requirements
 	lint_debbuild || exit $E_DEBBUILD_ERROR
-else
-	get_maintainers || exit $E_DEBBUILD_ERROR
 fi
+
+get_maintainers || exit $E_DEBBUILD_ERROR
 
 # Now we can set 'pkgbase'.
 pkgbase="${_pkgbase}"

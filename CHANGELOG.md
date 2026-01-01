@@ -38,6 +38,7 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 - clarified what's broken in conf
 - mark-auto bug mitigation
 - doc, source packages are custom
+- mv lint_debbuild/maintainer.sh inside util/debbuild.sh
 
 ### Fixed
 - prerm, correct link only removal

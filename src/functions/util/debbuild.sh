@@ -23,6 +23,19 @@ LIBEASYDEB_UTIL_DEBBUILD_SH=1
 
 source "$LIBRARY/util/schema.sh"
 
+get_maintainers() {
+	mapfile -t maintainer < <(cat "${BUILDFILE}" | grep '^# Maintainer: ' | sed 's|^# Maintainer: ||')
+
+	if [[ "${#maintainer[@]}" == 0 ]]; then
+		warning "$(gettext "A maintainer must be specified. This will be an error in a future release." )"
+	elif [[ "${#maintainer[@]}" -gt 1 ]]; then
+		warning "$(gettext "More than one maintainer was specified. This will be an error in a future release.")"
+		warning "$(gettext "Falling back to first maintainer '${maintainer[0]}'...")"
+		maintainer="${maintainer[0]}"
+	fi
+
+	declare -r maintainer
+}
 
 have_function() {
 	declare -f "$1" >/dev/null
