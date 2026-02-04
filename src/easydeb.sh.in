@@ -925,7 +925,7 @@ usage() {
 	printf -- "$(gettext "  -c, --clean           Clean up work files after build")\n"
 	printf -- "$(gettext "  -C, --clean-build     Remove %s dir before building the package")\n" "\$srcdir/"
 	printf -- "$(gettext "  -d, --no-deps         Skip all dependency checks")\n"
-	printf -- "$(gettext "  -e, --no-extract       Do not extract source files (use existing %s dir)")\n" "\$srcdir/"
+	printf -- "$(gettext "  -e, --no-extract      Do not extract source files (use existing %s dir)")\n" "\$srcdir/"
 	printf -- "$(gettext "  -F, --file, -p        Specify a location to the build file (defaults to 'DEBBUILD')")\n"
 	printf -- "$(gettext "  -g, --gen-integ       Generate hashes for source files")\n"
 	printf -- "$(gettext "  -h, --help            Show this help menu and exit")\n"
@@ -946,7 +946,7 @@ usage() {
 	printf -- "$(gettext "  --light-source        Build custom easydeb source package without bundled sources")\n"
 	printf -- "$(gettext "  --skip-checksums      Do not verify checksums of the source files")\n"
 	printf -- "$(gettext "  --skip-pgp-check      Do not verify source files against PGP signatures")\n"
-	printf -- "$(gettext "  --verify-source   Download source files  (if needed) and perform integrity checks")\n"
+	printf -- "$(gettext "  --verify-source       Download source files  (if needed) and perform integrity checks")\n"
 	echo
 	printf -- "$(gettext "The following options can modify the behavior of APT during package and dependency installation:")\n"
 	printf -- "$(gettext "  --as-deps             Mark built packages as automatically installed")\n"
