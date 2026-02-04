@@ -3,6 +3,7 @@
 #   generate_signature.sh - functions for generating PGP signatures
 #
 #   Copyright (c) 2008-2021 Pacman Development Team <pacman-dev@archlinux.org>
+#   Copyright (c) 2026 Easydeb Development Team
 #
 #   This program is free software; you can redistribute it and/or modify
 #   it under the terms of the GNU General Public License as published by
@@ -17,7 +18,6 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
-# FIXME dead code?
 
 [[ -n "$LIBEASYDEB_INTEGRITY_GENERATE_SIGNATURE_SH" ]] && return
 LIBEASYDEB_INTEGRITY_GENERATE_SIGNATURE_SH=1
@@ -35,7 +35,7 @@ create_signature() {
 		SIGNWITHKEY=(-u "${GPGKEY}")
 	fi
 
-	gpg --detach-sign --use-agent "${SIGNWITHKEY[@]}" --no-armor "$filename" &>/dev/null || ret=$?
+	gpg --clearsign --use-agent "${SIGNWITHKEY[@]}" "$filename" &>/dev/null || ret=$?
 
 
 	if (( ! ret )); then
@@ -49,6 +49,11 @@ create_signature() {
 
 create_package_signatures() {
 	local ret=0
+
+	# FIXME
+	# never run this, Arch code.
+	# could be converted with rarely used debsigs
+	return 0
 
 	if [[ $SIGNPKG != 'y' ]]; then
 		return 0

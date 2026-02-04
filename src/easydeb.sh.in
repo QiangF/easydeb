@@ -1421,6 +1421,12 @@ if (( SOURCEPKG )); then
 	[ "$SOURCEPKG" == 2 ] && unset all_sources
 	write_dsc > "${pkgbase}_${basever}.dsc"
 
+	# signing
+	if [[ $SIGNPKG = 'y' ]]; then
+		msg "$(gettext "Signing package...")"
+		create_signature "${pkgbase}_${basever}.dsc"
+	fi
+
 	exit $E_OK
 fi
 
