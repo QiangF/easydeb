@@ -109,5 +109,18 @@ man-pot-po:
 tests:
 	@bats test/tests
 
+test-lint:
+	shellcheck  -x src/functions/*.sh \
+	            -x src/functions/*/*.sh \
+	            -x src/extensions/*/main.sh \
+	            -x src/easydeb.conf \
+	            src/easydeb.sh.in \
+	            -S error \
+	            -s bash \
+	            -e SC2068
+
+# -S error, too many errors
+# SC2068 too many unquoted vars
+
 clean:
 	rm -f src/easydeb.sh src/easydeb-template src/libeasydeb.pc extra/postinst extra/prerm man/*.adoc po/man/*/*.adoc
