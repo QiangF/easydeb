@@ -11,6 +11,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Added
 - shellcheck lint in Makefile
 
+### Fixed
+- typo post-package
+
 ## 0.7.0 2026-22-04
 
 ### Added
