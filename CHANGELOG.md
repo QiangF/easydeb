@@ -14,6 +14,10 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Fixed
 - typo post-package
 
+### Changed
+- trying to satisfy shellcheck
+- some double quotes in easydeb.sh.in
+
 ## 0.7.0 2026-22-04
 
 ### Added

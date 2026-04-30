@@ -115,12 +115,14 @@ test-lint:
 	            -x src/extensions/*/main.sh \
 	            -x src/easydeb.conf \
 	            src/easydeb.sh.in \
-	            -S error \
+	            -S style \
 	            -s bash \
-	            -e SC2068
+	            -e SC2068,SC2059,SC2034
 
 # -S error, too many errors
 # SC2068 too many unquoted vars
+# SC2059 gettext
+# SC2034 vars from other files
 
 clean:
 	rm -f src/easydeb.sh src/easydeb-template src/libeasydeb.pc extra/postinst extra/prerm man/*.adoc po/man/*/*.adoc

@@ -231,7 +231,7 @@ update_pkgver() {
 	fi
 	if ! check_pkgver "$newpkgver"; then
 		error "$(gettext "pkgver() generated an invalid version: %s")" "$newpkgver"
-		exit $E_DEBBUILD_ERROR
+		exit "$E_DEBBUILD_ERROR"
 	fi
 
 	if [[ -n $newpkgver && $newpkgver != "$pkgver" ]]; then
@@ -242,7 +242,7 @@ update_pkgver() {
 			if ! printf '%s\n' "${buildfile[@]}" > "$BUILDFILE"; then
 				error "$(gettext "Failed to update %s from %s to %s")" \
 						"pkgver" "$pkgver" "$newpkgver"
-				exit $E_DEBBUILD_ERROR
+				exit "$E_DEBBUILD_ERROR"
 			fi
 			source_safe "$BUILDFILE"
 			local fullver=$(get_full_version)
@@ -258,7 +258,7 @@ update_pkgver() {
 missing_source_file() {
 	error "$(gettext "Unable to find source file %s.")" "$(get_filename "$1")"
 	plainerr "$(gettext "Aborting...")"
-	exit $E_MISSING_FILE
+	exit "$E_MISSING_FILE"
 }
 
 error_function() {
@@ -267,7 +267,7 @@ error_function() {
 		error "$(gettext "A failure occurred in %s().")" "$1"
 		plainerr "$(gettext "Aborting...")"
 	fi
-	exit $E_USER_FUNCTION_FAILED
+	exit "$E_USER_FUNCTION_FAILED"
 }
 
 merge_arch_attrs() {
@@ -437,7 +437,7 @@ write_kv_pair() {
 	for val in "$@"; do
 		if [[ $val = *$'\n'* ]]; then
 			error "$(gettext "Invalid value for %s: %s")" "$key" "$val"
-			exit $E_DEBBUILD_ERROR
+			exit "$E_DEBBUILD_ERROR"
 		fi
 		printf "%s = %s\n" "$key" "$val"
 	done
@@ -497,7 +497,7 @@ write_buildinfo() {
 
 	local sum="$(sha256sum "${BUILDFILE}")"
 	sum=${sum%% *}
-	write_kv_pair "debbuild_sha256sum" $sum
+	write_kv_pair "debbuild_sha256sum" "$sum"
 
 	write_kv_pair "packager" "${PACKAGER}"
 	write_kv_pair "builddate" "${SOURCE_DATE_EPOCH}"
@@ -549,7 +549,7 @@ create_package() {
 	if [[ ! -d $pkgdir ]]; then
 		error "$(gettext "Missing %s directory.")" "\$pkgdir/"
 		plainerr "$(gettext "Aborting...")"
-		exit $E_MISSING_PKGDIR
+		exit "$E_MISSING_PKGDIR"
 	fi
 
 	cd_safe "$pkgdir"
@@ -593,7 +593,7 @@ create_package() {
 			# try fallback in srcdir
 			if ! cp "${srcdir}/${!file}" "${pkgdir}/DEBIAN/${file}" 2> /dev/null; then
 				error "$(gettext "Failed to add %s file to package.")" "$orig"
-				exit $E_MISSING_FILE
+				exit "$E_MISSING_FILE"
 			fi
 		fi
 
@@ -631,7 +631,7 @@ create_package() {
 	cd "${pkgdir}"
 
 	# ensure all elements of the package have the same mtime.
-	find . -exec touch -h -d @$SOURCE_DATE_EPOCH {} +
+	find . -exec touch -h -d @"$SOURCE_DATE_EPOCH" {} +
 
 	msg2 "$(gettext "Compressing package...")"
 
@@ -688,7 +688,7 @@ create_srcpackage() {
 	local ret=0
 	msg "$(gettext "Creating source package...")"
 	local srclinks="$(mktemp -d "$startdir"/srclinks.XXXXXXXXX)"
-	mkdir "${srclinks}"/${pkgbase}
+	mkdir "${srclinks}/${pkgbase}"
 
 	msg2 "$(gettext "Adding %s...")" "$BUILDSCRIPT"
 	ln -s "${BUILDFILE}" "${srclinks}/${pkgbase}/${BUILDSCRIPT}"
@@ -740,13 +740,13 @@ create_srcpackage() {
 
 	# TODO: Maybe this can be set globally for robustness
 	shopt -s -o pipefail
-	LANG=C bsdtar --no-fflags -cLf - ${pkgbase} | compress_as "$SRCEXT" > "${pkg_file}" || ret=$?
+	LANG=C bsdtar --no-fflags -cLf - "${pkgbase}" | compress_as "$SRCEXT" > "${pkg_file}" || ret=$?
 
 	shopt -u -o pipefail
 
 	if (( ret )); then
 		error "$(gettext "Failed to create source package file.")"
-		exit $E_PACKAGE_FAILED
+		exit "$E_PACKAGE_FAILED"
 	fi
 
 	cd_safe "${startdir}"
@@ -769,7 +769,7 @@ check_build_status() {
 				exit $?
 			else
 				error "$(gettext "A package has already been built. (use %s to overwrite)")" "-f"
-				exit $E_ALREADY_BUILT
+				exit "$E_ALREADY_BUILT"
 			fi
 		fi
 	else
@@ -777,8 +777,8 @@ check_build_status() {
 		somepkgbuilt=0
 		for pkg in ${pkgname[@]}; do
 			fullver=$(get_full_version)
-			pkgarch=$(get_pkg_arch $pkg)
-			if [[ -f $PKGDEST/${pkg}-${fullver}-${pkgarch}${PKGEXT} ]]; then
+			pkgarch=$(get_pkg_arch "$pkg")
+			if [[ -f "$PKGDEST/${pkg}-${fullver}-${pkgarch}${PKGEXT}" ]]; then
 				somepkgbuilt=1
 			else
 				allpkgbuilt=0
@@ -792,12 +792,12 @@ check_build_status() {
 					exit $?
 				else
 					error "$(gettext "The package group has already been built. (use %s to overwrite)")" "-f"
-					exit $E_ALREADY_BUILT
+					exit "$E_ALREADY_BUILT"
 				fi
 			fi
 			if (( somepkgbuilt && ! PKGVERFUNC )); then
 				error "$(gettext "Part of the package group has already been built. (use %s to overwrite)")" "-f"
-				exit $E_ALREADY_BUILT
+				exit "$E_ALREADY_BUILT"
 			fi
 		fi
 	fi
@@ -818,7 +818,7 @@ restore_package_variables() {
 		if [[ -n ${!indirect} ]]; then
 			eval "${var}=(\"\${$indirect[@]}\")"
 		else
-			unset ${var}
+			unset "${var}"
 		fi
 	done
 }
@@ -830,7 +830,7 @@ run_single_packaging() {
 	local pkgdir="$pkgdirbase/$pkgname"
 	mkdir "$pkgdir"
 	if [[ -n $1 ]] || (( PKGFUNC )); then
-		run_package $1
+		run_package "$1"
 	fi
 
 	# If the package didn't overwrite dependency arrays, we need to format
@@ -866,7 +866,7 @@ run_single_packaging() {
 	fi
 
 	# Lint, convert deps, and make the package.
-	lint_package || exit $E_PACKAGE_FAILED
+	lint_package || exit "$E_PACKAGE_FAILED"
 
 	convert_dependencies
 
@@ -891,7 +891,7 @@ run_single_packaging() {
 
 run_split_packaging() {
 	for pkgname in ${pkgname[@]}; do
-		run_single_packaging $pkgname
+		run_single_packaging "$pkgname"
 	done
 }
 
@@ -1010,7 +1010,7 @@ OPT_LONG=('ignore-arch' 'no-deps' 'file:' 'gen-integ' 'clean' 'clean-build'
 CLI_ARGS=("${@}")
 
 if ! parseopts "$OPT_SHORT" "${OPT_LONG[@]}" -- "${CLI_ARGS[@]}"; then
-	exit $E_INVALID_OPTION
+	exit "$E_INVALID_OPTION"
 fi
 set -- "${OPTRET[@]}"
 unset OPT_SHORT OPT_LONG OPTRET
@@ -1025,10 +1025,10 @@ while true; do
 		-e|--noextract)          NOEXTRACT=1 ;;
 		-F|-p|--file)            shift; BUILDFILE="${1}" ;;
 		-g|--gen-integ)          BUILDPKG=0 GENINTEG=1 IGNOREARCH=1 ;;
-		-h|--help)               usage; exit $E_OK ;;
+		-h|--help)               usage; exit "$E_OK" ;;
 		-H|--field)              shift; CONTROL_FIELDS+=("${1}") ;;
 		-i|--install)            INSTALL=1 ;;
-		-v|--version)            version; exit $E_OK ;;
+		-v|--version)            version; exit "$E_OK" ;;
 		-r|--rm-deps)            RMDEPS=1 ;;
 		-s|--sync-deps)          SYNCDEPS=1 ;;
 		--hold-vcs)              HOLDVER=1 ;;
@@ -1064,7 +1064,7 @@ while true; do
 		--error2)                shift; EASYDEB_MESSAGE="${1}"; EASYDEB_MESSAGE_TYPE='error2' ;;
 
 		# Arch Linux options
-		--aur-check)             aur_check; exit $E_OK ;;
+		--aur-check)             aur_check; exit "$E_OK" ;;
 		--print-srcinfo)         PRELINT=0 BUILDPKG=0 PRINTSRCINFO=1 IGNOREARCH=1 ;;
 
 		# Internal options.
@@ -1122,46 +1122,46 @@ if [[ "${EASYDEB_MESSAGE_TYPE}" != "" ]]; then
 fi
 
 # check easydeb.conf for some basic requirements
-lint_config || exit $E_CONFIG_ERROR
+lint_config || exit "$E_CONFIG_ERROR"
 
 
 # check that all settings directories are user-writable
 if ! ensure_writable_dir "BUILDDIR" "$BUILDDIR"; then
 	plainerr "$(gettext "Aborting...")"
-	exit $E_FS_PERMISSIONS
+	exit "$E_FS_PERMISSIONS"
 fi
 
 if (( ! (GENINTEG) )) && ! ensure_writable_dir "PKGDEST" "$PKGDEST"; then
 	plainerr "$(gettext "Aborting...")"
-	exit $E_FS_PERMISSIONS
+	exit "$E_FS_PERMISSIONS"
 fi
 
 if ! ensure_writable_dir "SRCDEST" "$SRCDEST" ; then
 	plainerr "$(gettext "Aborting...")"
-	exit $E_FS_PERMISSIONS
+	exit "$E_FS_PERMISSIONS"
 fi
 
 if (( SOURCEONLY )); then
 	if ! ensure_writable_dir "SRCPKGDEST" "$SRCPKGDEST"; then
 		plainerr "$(gettext "Aborting...")"
-		exit $E_FS_PERMISSIONS
+		exit "$E_FS_PERMISSIONS"
 	fi
 fi
 
 if (( LOGGING )) && ! ensure_writable_dir "LOGDEST" "$LOGDEST"; then
 	plainerr "$(gettext "Aborting...")"
-	exit $E_FS_PERMISSIONS
+	exit "$E_FS_PERMISSIONS"
 fi
 
 if (( ! INFAKEROOT )); then
 	if (( EUID == 0 )); then
 		error "$(gettext "Running %s as root is not allowed as it can cause permanent,\ncatastrophic damage to your system.")" "easydeb"
-		exit $E_ROOT
+		exit "$E_ROOT"
 	fi
 else
 	if [[ -z $FAKEROOTKEY ]]; then
 		error "$(gettext "Do not use the %s option. This option is only for internal use by %s.")" "'--in-fakeroot'" "easydeb"
-		exit $E_INVALID_OPTION
+		exit "$E_INVALID_OPTION"
 	fi
 fi
 
@@ -1200,16 +1200,16 @@ fi
 
 if [[ ! -f $BUILDFILE ]]; then
 	error "$(gettext "%s does not exist.")" "$BUILDFILE"
-	exit $E_DEBBUILD_ERROR
+	exit "$E_DEBBUILD_ERROR"
 else
 	if [[ $(<"$BUILDFILE") = *$'\r'* ]]; then
 		error "$(gettext "%s contains %s characters and cannot be sourced.")" "$BUILDFILE" "CRLF"
-		exit $E_DEBBUILD_ERROR
+		exit "$E_DEBBUILD_ERROR"
 	fi
 
 	if [[ ! $BUILDFILE -ef $PWD/${BUILDFILE##*/} ]]; then
 		error "$(gettext "%s must be in the current working directory.")" "$BUILDFILE"
-		exit $E_DEBBUILD_ERROR
+		exit "$E_DEBBUILD_ERROR"
 	fi
 
 	if [[ ${BUILDFILE:0:1} != "/" ]]; then
@@ -1228,10 +1228,10 @@ _pkgbase="${pkgbase:-${pkgname[0]}}"
 
 if [ "${PRELINT}" == 1 ]; then
 	# check the DEBBUILD for some basic requirements
-	lint_debbuild || exit $E_DEBBUILD_ERROR
+	lint_debbuild || exit "$E_DEBBUILD_ERROR"
 fi
 
-get_maintainers || exit $E_DEBBUILD_ERROR
+get_maintainers || exit "$E_DEBBUILD_ERROR"
 
 # Now we can set 'pkgbase'.
 pkgbase="${_pkgbase}"
@@ -1282,7 +1282,7 @@ if (( GENINTEG )); then
 	cd_safe "$srcdir"
 	download_sources novcs allarch >&2
 	generate_checksums
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 if have_function pkgver; then
@@ -1290,9 +1290,9 @@ if have_function pkgver; then
 fi
 
 # check we have the software required to process the DEBBUILD
-check_software || exit $E_MISSING_EASYDEB_DEPS
+check_software || exit "$E_MISSING_EASYDEB_DEPS"
 
-if (( ${#pkgname[@]} > 1 )) || have_function package_${pkgname}; then
+if (( ${#pkgname[@]} > 1 )) || have_function "package_${pkgname}"; then
 	SPLITPKG=1
 fi
 
@@ -1325,18 +1325,18 @@ if { [[ -z $SIGNPKG ]] && check_buildenv "sign" "y"; } || [[ $SIGNPKG == 'y' ]];
 		else
 			error "$(gettext "There is no key in your keyring.")"
 		fi
-		exit $E_PRETTY_BAD_PRIVACY
+		exit "$E_PRETTY_BAD_PRIVACY"
 	fi
 fi
 
 if (( PACKAGELIST )); then
 	print_all_package_names
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 if (( PRINTSRCINFO )); then
 	write_srcinfo
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 # Process distro-specific dependencies.
@@ -1368,7 +1368,7 @@ if (( PRINTCONTROL )); then
 	done
 
 	echo -n "${output}" | head -n -1
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 if (( ! PKGVERFUNC )); then
@@ -1380,7 +1380,7 @@ if (( INFAKEROOT )); then
 	if (( SOURCEONLY )); then
 		create_srcpackage
 		msg "$(gettext "Leaving %s environment.")" "fakeroot"
-		exit $E_OK
+		exit "$E_OK"
 	fi
 	
 	# Load up extensions for use by 'package()' and post-install scripts.
@@ -1396,7 +1396,7 @@ if (( INFAKEROOT )); then
 	create_debug_package
 
 	msg "$(gettext "Leaving %s environment.")" "fakeroot"
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 # if we are creating a source package
@@ -1427,7 +1427,7 @@ if (( SOURCEPKG )); then
 		create_signature "${pkgbase}_${basever}.dsc"
 	fi
 
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 msg "$(gettext "Making package: %s")" "$pkgbase $basever ($(date +%c))"
@@ -1438,7 +1438,7 @@ if (( SOURCEONLY )); then
 	if [[ -f $SRCPKGDEST/${pkgbase}-${basever}${SRCEXT} ]] \
 			&& (( ! FORCE )); then
 		error "$(gettext "A source package has already been built. (use %s to overwrite)")" "-f"
-		exit $E_ALREADY_BUILT
+		exit "$E_ALREADY_BUILT"
 	fi
 
 	# Get back to our src directory so we can begin with sources.
@@ -1462,7 +1462,7 @@ if (( SOURCEONLY )); then
 	fi
 
 	msg "$(gettext "Source package created: %s")" "$pkgbase ($(date +%c))"
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 # Check for missing dependencies.
@@ -1491,7 +1491,7 @@ if (( !REPKG )); then
 	else
 		download_sources
 		check_source_integrity
-		(( VERIFYSOURCE )) && exit $E_OK
+		(( VERIFYSOURCE )) && exit "$E_OK"
 
 		if (( CLEANBUILD )); then
 			msg "$(gettext "Removing existing %s directory...")" "\$srcdir/"
@@ -1505,7 +1505,7 @@ if (( !REPKG )); then
 		if (( REPRODUCIBLE )); then
 			# We have activated reproducible builds, so unify source times before
 			# building
-			find "$srcdir" -exec touch -h -d @$SOURCE_DATE_EPOCH {} +
+			find "$srcdir" -exec touch -h -d @"$SOURCE_DATE_EPOCH" {} +
 		fi
 	fi
 
@@ -1535,12 +1535,12 @@ fi
 
 enter_fakeroot
 
-create_package_signatures || exit $E_PRETTY_BAD_PRIVACY
+create_package_signatures || exit "$E_PRETTY_BAD_PRIVACY"
 
 # if inhibiting archive creation, go no further
 if (( NOARCHIVE )); then
 	msg "$(gettext "Package directory is ready.")"
-	exit $E_OK
+	exit "$E_OK"
 fi
 
 msg "$(gettext "Finished making: %s")" "$pkgbase $basever ($(date +%c))"
@@ -1548,4 +1548,4 @@ msg "$(gettext "Finished making: %s")" "$pkgbase $basever ($(date +%c))"
 # Remove installed build dependencies.
 remove_installed_dependencies
 
-install_package && exit $E_OK || exit $E_INSTALL_FAILED
+install_package && exit "$E_OK" || exit "$E_INSTALL_FAILED"
