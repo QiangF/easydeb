@@ -30,7 +30,6 @@ check_missing_dependencies() {
     msg "$(gettext "Checking for missing build dependencies...")"
 
     if (( NOCHECK == 0 )); then
-        # FIXME the tests always fail because of the subshell
         # Check both builddepends and checkdepends when --no-check is not used
         if ! tmpdepends="$(TEXTDOMAINDIR="${TEXTDOMAINDIR}" NOCOLOR="${NOCOLOR}" python3 "${LIBRARY}/dependencies/missing_apt_dependencies.py" "${builddepends[@]}" "${checkdepends[@]}")" ; then
             error "$(gettext "Failed to check missing build dependencies.")"
