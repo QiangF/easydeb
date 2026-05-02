@@ -46,19 +46,24 @@ unset GREP_OPTIONS
 declare -r easydeb_program_name="easydeb"
 declare -r confdir='/etc'
 declare -r BUILDSCRIPT='DEBBUILD'
-declare -r startdir="$(pwd -P)"
+tmp="$(pwd -P)"
+declare -r startdir="$tmp"
 
 # Values in the '@@' format here are automatically substituted at build time in the Makefile.
 declare -r EASYDEB_VERSION='@EASYDEB_VERSION@'
 declare -r EASYDEB_RELEASE='@EASYDEB_RELEASE@'
 declare -r EASYDEB_INSTALLATION_SOURCE='@EASYDEB_INSTALLATION_SOURCE@'
-#declare -r EASYDEB_DPKG_ARCHITECTURE="${EASYDEB_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
+#tmp="${EASYDEB_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
+#declare -r EASYDEB_DPKG_ARCHITECTURE="$tmp"
 DEBBUILD_DPKG_ARCHITECTURE="${EASYDEB_DPKG_ARCHITECTURE:-"$MAKEDEB_DPKG_ARCHITECTURE"}"
-declare -r EASYDEB_DPKG_ARCHITECTURE="${DEBBUILD_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
+tmp="${DEBBUILD_DPKG_ARCHITECTURE:-"$(dpkg --print-architecture)"}"
+declare -r EASYDEB_DPKG_ARCHITECTURE="$tmp"
 declare -r MAKEDEB_DPKG_ARCHITECTURE="$EASYDEB_DPKG_ARCHITECTURE"
-#declare -r EASYDEB_DISTRO_CODENAME="${EASYDEB_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
+#tmp="${EASYDEB_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
+#declare -r EASYDEB_DISTRO_CODENAME="$tmp"
 DEBBUILD_DISTRO_CODENAME="${EASYDEB_DISTRO_CODENAME:-"$MAKEDEB_DISTRO_CODENAME"}"
-declare -r EASYDEB_DISTRO_CODENAME="${DEBBUILD_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
+tmp="${DEBBUILD_DISTRO_CODENAME:-"$(lsb_release -cs)"}"
+declare -r EASYDEB_DISTRO_CODENAME="$tmp"
 declare -r MAKEDEB_DISTRO_CODENAME="$EASYDEB_DISTRO_CODENAME"
 
 LIBRARY="${EASYDEB_LIBRARY:-"@FILESYSTEM_PREFIX@/share/easydeb"}"
@@ -176,13 +181,13 @@ clean_up() {
 	fi
 
 	if (( (EXIT_CODE == E_OK || EXIT_CODE == E_INSTALL_FAILED) && BUILDPKG && CLEANUP )); then
-		local pkg file
+		local pkg file fullver
 
 		# If it's a clean exit and -c/--clean has been passed...
 		msg "$(gettext "Cleaning up...")"
 		rm -rf "$pkgdirbase" "$srcdir"
 		if [[ -n $pkgbase ]]; then
-			local fullver=$(get_full_version)
+			fullver=$(get_full_version)
 			# Can't do this unless the BUILDSCRIPT has been sourced.
 			if (( PKGVERFUNC )); then
 				rm -f "${pkgbase}-${fullver}-${CARCH}-pkgver.log"*
@@ -199,14 +204,14 @@ clean_up() {
 			if (( PKGFUNC )); then
 				rm -f "${pkgbase}-${fullver}-${CARCH}-package.log"*
 			elif (( SPLITPKG )); then
-				for pkg in ${pkgname[@]}; do
+				for pkg in "${pkgname[@]}"; do
 					rm -f "${pkgbase}-${fullver}-${CARCH}-package_${pkg}.log"*
 				done
 			fi
 
 			# clean up dangling symlinks to packages
-			for pkg in ${pkgname[@]}; do
-				for file in ${pkg}-*-*-*{${PKGEXT},${SRCEXT}}; do
+			for pkg in "${pkgname[@]}"; do
+				for file in "${pkg}"-*-*-*{${PKGEXT},${SRCEXT}}; do
 					if [[ -h $file && ! -e $file ]]; then
 						rm -f "$file"
 					fi
@@ -225,8 +230,7 @@ enter_fakeroot() {
 # Re-sources the DEBBUILD afterwards to allow for other variables that use $pkgver
 update_pkgver() {
 	msg "$(gettext "Starting %s()...")" "pkgver"
-	newpkgver=$(run_function_safe pkgver)
-	if (( $? != 0 )); then
+	if ! newpkgver=$(run_function_safe pkgver); then
 		error_function pkgver
 	fi
 	if ! check_pkgver "$newpkgver"; then
@@ -245,7 +249,8 @@ update_pkgver() {
 				exit "$E_DEBBUILD_ERROR"
 			fi
 			source_safe "$BUILDFILE"
-			local fullver=$(get_full_version)
+			local fullver
+			fullver=$(get_full_version)
 			msg "$(gettext "Updated version: %s")" "$pkgbase $fullver"
 		else
 			warning "$(gettext "%s is not writeable -- pkgver will not be updated")" \
@@ -271,17 +276,17 @@ error_function() {
 }
 
 merge_arch_attrs() {
-	local attr current_env_vars supported_attrs=(
+	local attr attr_data distro_attr_data current_env_vars supported_attrs=(
 		provides conflicts depends replaces optdepends
 		builddepends checkdepends)
 
 	for attr in "${supported_attrs[@]}"; do
-		local distro_attr_data="$(eval echo "\${${distro_release_name}_${attr}_$CARCH[@]}")"
+		distro_attr_data="$(eval echo "\${${distro_release_name}_${attr}_${CARCH}[@]}")"
 
 		if [[ "${distro_attr_data}" != "" ]]; then
-			local attr_data="${distro_attr_data}"
+			attr_data="${distro_attr_data}"
 		else
-			local attr_data="$(eval echo "\${${attr}_$CARCH[@]}")"
+			attr_data="$(eval echo "\${${attr}_${CARCH}[@]}")"
 		fi
 
 		eval "$attr+=(${attr_data})"
@@ -293,41 +298,47 @@ merge_arch_attrs() {
 
 merge_arch_sources() {
 	# Add distro-specific sources
-	local distro_source_data="$(eval echo "\${${distro_release_name}_source[@]}")"
+	local distro_source_data
+	distro_source_data="$(eval echo "\${${distro_release_name}_source[@]}")"
 	if [[ "${distro_source_data}" != "" ]]; then
-		source+=(${distro_source_data})
+		source+=("${distro_source_data}")
 	fi
 
 	# Add architecture-specific sources
-	local arch_source_data="$(eval echo "\${source_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+	local arch_source_data
+	arch_source_data="$(eval echo "\${source_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
 	if [[ "${arch_source_data}" != "" ]]; then
-		source+=(${arch_source_data})
+		source+=("${arch_source_data}")
 	fi
 
 	# Add distro+architecture-specific sources
-	local distro_arch_source_data="$(eval echo "\${${distro_release_name}_source_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+	local distro_arch_source_data
+	distro_arch_source_data="$(eval echo "\${${distro_release_name}_source_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
 	if [[ "${distro_arch_source_data}" != "" ]]; then
-		source+=(${distro_arch_source_data})
+		source+=("${distro_arch_source_data}")
 	fi
 
 	# Merge checksums additively for each hash algorithm
 	for integ in "${known_hash_algos[@]}"; do
 		local sumname="${integ}sums"
-		
+
 		# Add distro-specific checksums
-		local distro_sum_data="$(eval echo "\${${distro_release_name}_${sumname}[@]}")"
+		local distro_sum_data
+		distro_sum_data="$(eval echo "\${${distro_release_name}_${sumname}[@]}")"
 		if [[ "${distro_sum_data}" != "" ]]; then
 			eval "${sumname}+=(${distro_sum_data})"
 		fi
 
 		# Add architecture-specific checksums
-		local arch_sum_data="$(eval echo "\${${sumname}_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+		local arch_sum_data
+		arch_sum_data="$(eval echo "\${${sumname}_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
 		if [[ "${arch_sum_data}" != "" ]]; then
 			eval "${sumname}+=(${arch_sum_data})"
 		fi
 
 		# Add distro+architecture-specific checksums
-		local distro_arch_sum_data="$(eval echo "\${${distro_release_name}_${sumname}_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
+		local distro_arch_sum_data
+		distro_arch_sum_data="$(eval echo "\${${distro_release_name}_${sumname}_${EASYDEB_DPKG_ARCHITECTURE}[@]}")"
 		if [[ "${distro_arch_sum_data}" != "" ]]; then
 			eval "${sumname}+=(${distro_arch_sum_data})"
 		fi
@@ -423,13 +434,14 @@ write_control_pair() {
         values+=("${value},")
     done
 
-    if [[ "${#values[@]}" == 0 ]] || [[ "${#values[@]}" == 1 && "${values}" == "," ]]; then
+    if [[ "${#values[@]}" == 0 ]] || [[ "${#values[@]}" == 1 && "${values[0]}" == "," ]]; then
         return
     fi
 
-    echo "${target_var}: ${values[@]}" | sed 's|,$||'
+    echo "${target_var}: ${values[*]}" | sed 's|,$||'
 }
 
+# FIXME dead code
 write_kv_pair() {
 	local key="$1"
 	shift
@@ -443,8 +455,10 @@ write_kv_pair() {
 	done
 }
 
+# FIXME dead code
 write_pkginfo() {
-	local size=$(get_dirsize)
+	local size
+	size=$(get_dirsize)
 
 	merge_arch_attrs
 
@@ -457,7 +471,8 @@ write_pkginfo() {
 	write_kv_pair "pkgname" "$pkgname"
 	write_kv_pair "pkgbase" "$pkgbase"
 
-	local fullver=$(get_full_version)
+	local fullver
+	fullver=$(get_full_version)
 	write_kv_pair "pkgver" "$fullver"
 
 	# TODO: all fields should have this treatment
@@ -484,18 +499,21 @@ write_pkginfo() {
 	write_kv_pair "checkdepend" "${checkdepends[@]}"
 }
 
+# FIXME dead code
 write_buildinfo() {
 	write_kv_pair "format" "2"
 
 	write_kv_pair "pkgname" "$pkgname"
 	write_kv_pair "pkgbase" "$pkgbase"
 
-	local fullver=$(get_full_version)
+	local fullver
+	fullver=$(get_full_version)
 	write_kv_pair "pkgver" "$fullver"
 
 	write_kv_pair "pkgarch" "$pkgarch"
 
-	local sum="$(sha256sum "${BUILDFILE}")"
+	local sum
+	sum="$(sha256sum "${BUILDFILE}")"
 	sum=${sum%% *}
 	write_kv_pair "debbuild_sha256sum" "$sum"
 
@@ -613,14 +631,9 @@ create_package() {
 	(( NOARCHIVE )) && return 0
 
 	# Create the archive.
-	# If an argument is passed to this function, create the deb at that location.
-	local fullver=$(NOEPOCH=1 get_full_version)
-	if [[ "${1:+x}" == "x" ]]; then
-		local pkg_file="${1}"
-	else
-		local pkg_file="${PKGDEST}/${pkgname}_${fullver}_${pkgarch}.deb"
-	fi
-
+	local fullver
+	fullver=$(NOEPOCH=1 get_full_version)
+	local pkg_file="${PKGDEST}/${pkgname}_${fullver}_${pkgarch}.deb"
 	local ret=0
 
 	if [[ -f $pkg_file ]]; then
@@ -628,14 +641,14 @@ create_package() {
 		rm "${pkg_file}"
 	fi
 
-	cd "${pkgdir}"
+	cd_safe "${pkgdir}"
 
 	# ensure all elements of the package have the same mtime.
 	find . -exec touch -h -d @"$SOURCE_DATE_EPOCH" {} +
 
 	msg2 "$(gettext "Compressing package...")"
 
-	cd DEBIAN/
+	cd_safe DEBIAN/
 	mapfile -t control_files < <(find ./ -mindepth 1 -maxdepth 1)
 	tar -czf ./control.tar.gz "${control_files[@]}"
 	mv control.tar.gz ../
@@ -671,8 +684,8 @@ create_debug_package() {
 	unset groups depends optdepends provides conflicts replaces backup install changelog
 
 	local pkg
-	for pkg in ${pkgname[@]}; do
-		if [[ $pkg != $pkgbase ]]; then
+	for pkg in "${pkgname[@]}"; do
+		if [[ $pkg != "$pkgbase" ]]; then
 			provides+=("$pkg-debug")
 		fi
 	done
@@ -686,8 +699,9 @@ create_debug_package() {
 create_srcpackage() {
 # FIXME dead code
 	local ret=0
+	local srclinks
 	msg "$(gettext "Creating source package...")"
-	local srclinks="$(mktemp -d "$startdir"/srclinks.XXXXXXXXX)"
+	srclinks="$(mktemp -d "$startdir"/srclinks.XXXXXXXXX)"
 	mkdir "${srclinks}/${pkgbase}"
 
 	msg2 "$(gettext "Adding %s...")" "$BUILDSCRIPT"
@@ -710,7 +724,7 @@ create_srcpackage() {
 
 	# set pkgname the same way we do for running package(), this way we get
 	# the right value in extract_function_variable
-	local pkgname_backup=(${pkgname[@]})
+	local pkgname_backup=("${pkgname[@]}")
 	local i pkgname
 	for i in 'changelog' 'install'; do
 		local file files
@@ -729,9 +743,10 @@ create_srcpackage() {
 			fi
 		done
 	done
-	pkgname=(${pkgname_backup[@]})
+	pkgname=("${pkgname_backup[@]}")
 
-	local fullver=$(get_full_version)
+	local fullver
+	fullver=$(get_full_version)
 	local pkg_file="$SRCPKGDEST/${pkgbase}-${fullver}${SRCEXT}"
 
 	# tar it up
@@ -775,7 +790,7 @@ check_build_status() {
 	else
 		allpkgbuilt=1
 		somepkgbuilt=0
-		for pkg in ${pkgname[@]}; do
+		for pkg in "${pkgname[@]}"; do
 			fullver=$(get_full_version)
 			pkgarch=$(get_pkg_arch "$pkg")
 			if [[ -f "$PKGDEST/${pkg}-${fullver}-${pkgarch}${PKGEXT}" ]]; then
@@ -805,18 +820,18 @@ check_build_status() {
 
 backup_package_variables() {
 	local var
-	for var in ${debbuild_schema_package_overrides[@]}; do
+	for var in "${debbuild_schema_package_overrides[@]}"; do
 		local indirect="${var}_backup"
-		eval "${indirect}=(\"\${$var[@]}\")"
+		eval "${indirect}=(\"\${${var}[@]}\")"
 	done
 }
 
 restore_package_variables() {
 	local var
-	for var in ${debbuild_schema_package_overrides[@]}; do
+	for var in "${debbuild_schema_package_overrides[@]}"; do
 		local indirect="${var}_backup"
 		if [[ -n ${!indirect} ]]; then
-			eval "${var}=(\"\${$indirect[@]}\")"
+			eval "${var}=(\"\${${indirect}[@]}\")"
 		else
 			unset "${var}"
 		fi
@@ -890,7 +905,7 @@ run_single_packaging() {
 }
 
 run_split_packaging() {
-	for pkgname in ${pkgname[@]}; do
+	for pkgname in "${pkgname[@]}"; do
 		run_single_packaging "$pkgname"
 	done
 }
@@ -898,7 +913,8 @@ run_split_packaging() {
 check_distro_variables() {
 	for i in depends optdepends recommends suggests conflicts provides replaces builddepends; do
 
-		local variable_data="$(eval echo "\${${distro_release_name}_${i}[@]@Q}")"
+		local variable_data
+		variable_data="$(eval echo "\${${distro_release_name}_${i}[@]@Q}")"
 
 		if [[ "${variable_data}" != "" ]]; then
 			# For some reason the following command fails:
@@ -1320,7 +1336,7 @@ fi
 if { [[ -z $SIGNPKG ]] && check_buildenv "sign" "y"; } || [[ $SIGNPKG == 'y' ]]; then
 	SIGNPKG='y'
 	if ! gpg --list-secret-key ${GPGKEY:+"$GPGKEY"} &>/dev/null; then
-		if [[ ! -z $GPGKEY ]]; then
+		if [[ -n $GPGKEY ]]; then
 			error "$(gettext "The key %s does not exist in your keyring.")" "${GPGKEY}"
 		else
 			error "$(gettext "There is no key in your keyring.")"
@@ -1402,7 +1418,7 @@ fi
 # if we are creating a source package
 if (( SOURCEPKG )); then
 	warning "$(gettext "Experimental!!! press enter to continue or Ctr+C to abort")"
-	read ignore
+	read -r ignore
 
 	msg "$(gettext "Making source package: %s")" "$pkgbase $basever ($(date +%c))"
 	#enter_fakeroot
@@ -1495,7 +1511,7 @@ if (( !REPKG )); then
 
 		if (( CLEANBUILD )); then
 			msg "$(gettext "Removing existing %s directory...")" "\$srcdir/"
-			rm -rf "$srcdir"/*
+			rm -rf "${srcdir:?}"/*
 		fi
 
 		extract_sources

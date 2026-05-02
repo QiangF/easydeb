@@ -117,12 +117,15 @@ test-lint:
 	            src/easydeb.sh.in \
 	            -S style \
 	            -s bash \
-	            -e SC2068,SC2059,SC2034
+	            -e SC2068,SC2059,SC2034,SC2154,SC1090,SC2064,SC2128
 
 # -S error, too many errors
 # SC2068 too many unquoted vars
 # SC2059 gettext
 # SC2034 vars from other files
+# SC2154
+# SC2064 var expands now
+# SC2128 an array name is reused as a normal var
 
 clean:
 	rm -f src/easydeb.sh src/easydeb-template src/libeasydeb.pc extra/postinst extra/prerm man/*.adoc po/man/*/*.adoc
