@@ -11,6 +11,9 @@ Note that the `[Unreleased]` section contains all changes that haven't yet made 
 ### Added
 - shellcheck lint in Makefile
 
+### Removed
+- rm arch info functios
+
 ### Fixed
 - typo post-package
 
