@@ -37,7 +37,7 @@ lint_changelog() {
 	changelog_list=("${changelog[@]}")
 	# set pkgname the same way we do for running package(), this way we get
 	# the right value in extract_function_variable
-	local pkgname_backup=(${pkgname[@]})
+	local pkgname_backup=("${pkgname[@]}")
 	local pkgname
 	for pkgname in "${pkgname_backup[@]}"; do
 		if extract_function_variable "package_$pkgname" changelog 0 file; then
@@ -47,5 +47,5 @@ lint_changelog() {
 
 	check_files_exist 'changelog' "${changelog_list[@]}" || ret=1
 
-	return $ret
+	return "$ret"
 }

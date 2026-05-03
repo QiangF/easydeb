@@ -34,21 +34,21 @@ lint_variable() {
 	local i a pkg out bad ret=0
 
 	# global variables
-	for i in ${debbuild_schema_arrays[@]}; do
-		if declare -p $i > /dev/null 2>&1; then
-			if ! is_array $i; then
+	for i in "${debbuild_schema_arrays[@]}"; do
+		if declare -p "$i" > /dev/null 2>&1; then
+			if ! is_array "$i"; then
 				error "$(gettext "%s should be an array")" "$i"
 				ret=1
 			fi
 		fi
 	done
 
-	for a in ${arch[@]}; do
+	for a in "${arch[@]}"; do
 		[[ $a == "any" ]] && continue
 
-		for i in ${debbuild_schema_arch_arrays[@]}; do
+		for i in "${debbuild_schema_arch_arrays[@]}"; do
 			if declare -p "${i}_${a}" > /dev/null 2>&1; then
-				if ! is_array ${i}_${a}; then
+				if ! is_array "${i}_${a}"; then
 					error "$(gettext "%s should be an array")" "${i}_${a}"
 					ret=1
 				fi
@@ -56,9 +56,9 @@ lint_variable() {
 		done
 	done
 
-	for i in ${debbuild_schema_strings[@]}; do
+	for i in "${debbuild_schema_strings[@]}"; do
 		if declare -p "$i" > /dev/null 2>&1; then
-			if is_array $i; then
+			if is_array "$i"; then
 				error "$(gettext "%s should not be an array")" "$i"
 				ret=1
 			fi
@@ -66,18 +66,18 @@ lint_variable() {
 	done
 
 	# package function variables
-	for pkg in ${pkgname[@]}; do
-		for i in ${debbuild_schema_arrays[@]}; do
-			if extract_function_variable "package_$pkg" $i 0 out; then
+	for pkg in "${pkgname[@]}"; do
+		for i in "${debbuild_schema_arrays[@]}"; do
+			if extract_function_variable "package_$pkg" "$i" 0 out; then
 				error "$(gettext "%s should be an array")" "$i"
 				ret=1
 			fi
 		done
 
-		for a in ${arch[@]}; do
+		for a in "${arch[@]}"; do
 			[[ $a == "any" ]] && continue
 
-			for i in ${debbuild_schema_arch_arrays[@]}; do
+			for i in "${debbuild_schema_arch_arrays[@]}"; do
 				if extract_function_variable "package_$pkg" "${i}_${a}" 0 out; then
 					error "$(gettext "%s should be an array")" "${i}_${a}"
 					ret=1
@@ -85,8 +85,8 @@ lint_variable() {
 			done
 		done
 
-		for i in ${debbuild_schema_strings[@]}; do
-			if extract_function_variable "package_$pkg" $i 1 out; then
+		for i in "${debbuild_schema_strings[@]}"; do
+			if extract_function_variable "package_$pkg" "$i" 1 out; then
 				error "$(gettext "%s should not be an array")" "$i"
 				ret=1
 			fi

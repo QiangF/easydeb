@@ -76,7 +76,8 @@ load_extensions() {
         # of the function deliberately trying to break easydeb - we're simply trying to provide
         # sane defaults so the extension doesn't have to add themselves.
         for function in "${defined_functions[@]}"; do
-            local msg_extname="$(echo "${function}" | sed 's|^easydeb-||')"
+            local msg_extname
+            msg_extname="$(echo "${function}" | sed 's|^easydeb-||')"
 
             source <(
                 echo "

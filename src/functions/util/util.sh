@@ -74,7 +74,7 @@ remove_from_array() {
 # Finds how many occurances of a string are in an array.
 occurances_in_array() {
 	local item="${1}"
-	local values="${@:2}"
+	local values="${*:2}"
 	local -i matches=0
 
 	for value in "${values[@]}"; do
@@ -136,12 +136,13 @@ ensure_writable_dir() {
 
 # source a file and fail if it does not succeed
 source_safe() {
-	local shellopts=$(shopt -p extglob)
+	local shellopts
+	shellopts=$(shopt -p extglob)
 	shopt -u extglob
 
 	if ! source "$@"; then
 		error "$(gettext "Failed to source %s")" "$1"
-		exit $E_MISSING_FILE
+		exit "$E_MISSING_FILE"
 	fi
 
 	eval "$shellopts"

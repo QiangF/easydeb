@@ -36,12 +36,12 @@ lint_package_function_variable() {
 	local i a pkg ret=0
 
 	# package function variables
-	for pkg in ${pkgname[@]}; do
-		for a in ${arch[@]}; do
+	for pkg in "${pkgname[@]}"; do
+		for a in "${arch[@]}"; do
 			[[ $a == "any" ]] && continue
 
-			for i in ${debbuild_schema_arrays[@]} ${debbuild_schema_strings[@]}; do
-				in_array "$i" ${debbuild_schema_package_overrides[@]} && continue
+			for i in "${debbuild_schema_arrays[@]}" "${debbuild_schema_strings[@]}"; do
+				in_array "$i" "${debbuild_schema_package_overrides[@]}" && continue
 				if exists_function_variable "package_$pkg" "${i}_${a}"; then
 					error "$(gettext "%s can not be set inside a package function")" "${i}_${a}"
 					ret=1
@@ -49,8 +49,8 @@ lint_package_function_variable() {
 			done
 		done
 
-		for i in ${debbuild_schema_arrays[@]} ${debbuild_schema_strings[@]}; do
-			in_array "$i" ${debbuild_schema_package_overrides[@]} && continue
+		for i in "${debbuild_schema_arrays[@]}" "${debbuild_schema_strings[@]}"; do
+			in_array "$i" "${debbuild_schema_package_overrides[@]}" && continue
 			if exists_function_variable "package_$pkg" "$i"; then
 				error "$(gettext "%s can not be set inside a package function")" "$i"
 				ret=1

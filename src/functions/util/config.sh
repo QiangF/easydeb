@@ -40,7 +40,7 @@ source_easydeb_config() {
 	else
 		error "$(gettext "%s not found.")" "$EASYDEB_CONF"
 		plainerr "$(gettext "Aborting...")"
-		exit $E_CONFIG_ERROR
+		exit "$E_CONFIG_ERROR"
 	fi
 
 	# Source user-specific easydeb.conf overrides, but only if no override config
@@ -61,7 +61,8 @@ load_easydeb_config() {
 	local EASYDEB_CONF=${1:-${EASYDEB_CONF:-/etc/easydeb.conf}}
 
 	# preserve environment variables to override easydeb.conf
-	local restore_envvars=$(
+	local restore_envvars
+	restore_envvars=$(
 		for var in PKGDEST SRCDEST SRCPKGDEST LOGDEST BUILDDIR PKGEXT SRCEXT GPGKEY PACKAGER CARCH; do
 			# the output of 'declare -p' results in locally scoped values when used within a function
 			[[ -v $var ]] && printf '%s=%s\n' "$var" "${!var@Q}"

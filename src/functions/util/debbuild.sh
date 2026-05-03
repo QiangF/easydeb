@@ -96,7 +96,8 @@ extract_function_variable() {
 	fi
 
 	# this function requires extglob - save current status to restore later
-	local shellopts=$(shopt -p extglob)
+	local shellopts
+	shellopts=$(shopt -p extglob)
 	shopt -s extglob
 
 	while read -r; do
@@ -213,10 +214,11 @@ get_pkg_arch() {
 }
 
 print_all_package_names() {
-	local version=$(get_full_version)
+	local version
+	version=$(get_full_version)
 	local architecture pkg opts a
-	for pkg in ${pkgname[@]}; do
-		architecture=$(get_pkg_arch $pkg)
+	for pkg in "${pkgname[@]}"; do
+		architecture=$(get_pkg_arch "$pkg")
 		printf "%s/%s-%s-%s%s\n" "$PKGDEST" "$pkg" "$version" "$architecture" "$PKGEXT"
 	done
 	if check_option "debug" "y" && check_option "strip" "y"; then

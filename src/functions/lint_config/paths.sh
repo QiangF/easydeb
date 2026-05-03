@@ -34,7 +34,7 @@ lint_paths() {
 
 	local i ret=0
 
-	for i in ${pathvars[@]}; do
+	for i in "${pathvars[@]}"; do
 		if [[ ${!i} = *$'\n'* ]]; then
 			error "$(gettext "%s contains invalid characters: '%s'")" \
 					"$i" "${!i//[^$'\n']}"

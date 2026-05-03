@@ -40,20 +40,20 @@ lint_config_variables() {
 	local i keys ret=0
 
 	# global variables
-	for i in ${array[@]}; do
- 	eval "keys=(\"\${!$i[@]}\")"
+	for i in "${array[@]}"; do
+ 	eval "keys=(\"\${!${i}[@]}\")"
 		if (( ${#keys[*]} > 0 )); then
-			if ! is_array $i; then
+			if ! is_array "$i"; then
 				error "$(gettext "%s should be an array")" "$i"
 				ret=1
 			fi
 		fi
 	done
 
-	for i in ${string[@]}; do
-		eval "keys=(\"\${!$i[@]}\")"
+	for i in "${string[@]}"; do
+		eval "keys=(\"\${!${i}[@]}\")"
 		if (( ${#keys[*]} > 0 )); then
-			if is_array $i; then
+			if is_array "$i"; then
 				error "$(gettext "%s should not be an array")" "$i"
 				ret=1
 			fi

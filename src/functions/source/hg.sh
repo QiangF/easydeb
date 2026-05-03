@@ -33,18 +33,22 @@ download_hg() {
 
 	local netfile=$1
 
-	local dir=$(get_filepath "$netfile")
+	local dir
+	dir=$(get_filepath "$netfile")
 	[[ -z "$dir" ]] && dir="$SRCDEST/$(get_filename "$netfile")"
 
-	local repo=$(get_filename "$netfile")
+	local repo
+	repo=$(get_filename "$netfile")
 
-	local url=$(get_url "$netfile")
+	local url
+	url=$(get_url "$netfile")
 	url=${url#hg+}
 	url=${url%%#*}
 	url=${url%%\?*}
-	local fragment=$(get_uri_fragment "$netfile")
+	local fragment
+	fragment=$(get_uri_fragment "$netfile")
 
-	[[ -d "$dir" ]] && pushd "$dir" >/dev/null
+	[[ -d "$dir" ]] && pushd "$dir" >/dev/null || exit "$E_FAIL"
 
 	# Handle existing repo
 	if [[ -d "$dir/.hg" ]]; then
@@ -83,7 +87,7 @@ download_hg() {
 		fi
 	fi
 
-	[[ -d "$dir" ]] && popd >/dev/null
+	[[ -d "$dir" ]] && popd >/dev/null || exit "$E_FAIL"
 }
 
 extract_hg() {
@@ -94,7 +98,8 @@ extract_hg() {
 	fi
 
 	local netfile=$2
-	local dir=$(get_filepath "$netfile")
+	local dir
+	dir=$(get_filepath "$netfile")
 	[[ -z "$dir" ]] && dir="$SRCDEST/$(get_filename "$netfile")"
 
 	if [[ ! -d "$dir" ]]; then
@@ -109,8 +114,8 @@ extract_hg() {
 
 	# It's an SVN working copy, possibly re-using the existing copy
 	if [[ -d "$1/.hg" ]]; then
-		pushd "$1" >/dev/null
+		pushd "$1" >/dev/null || exit "$E_FAIL"
 		hg update --clean
-		popd >/dev/null
+		popd >/dev/null || exit "$E_FAIL"
 	fi
 }

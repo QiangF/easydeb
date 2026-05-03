@@ -32,8 +32,8 @@ lint_debbuild_functions+=('lint_deprecated')
 lint_deprecated() {
     local i
 
-    for i in ${debbuild_schema_deprecated[@]}; do
-        if declare -p $i > /dev/null 2>&1; then
+    for i in "${debbuild_schema_deprecated[@]}"; do
+        if declare -p "$i" > /dev/null 2>&1; then
             warning "$(gettext "%s is deprecated, don't use.")" "$i"
         fi
     done

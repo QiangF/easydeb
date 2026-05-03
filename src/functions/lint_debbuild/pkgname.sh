@@ -81,7 +81,7 @@ lint_one_pkgname() {
 lint_pkgname() {
 	local ret=0 i
 
-	if [[ -z ${pkgname[@]} ]]; then
+	if [[ -z ${pkgname[*]} ]]; then
 		error "$(gettext "%s is not allowed to be empty.")" "pkgname"
 		ret=1
 	else
@@ -99,7 +99,8 @@ check_prefix() {
 	local variable_prefixes=("${@:3}")
 	local ret=1
 	
-	local variable_prefix="$(echo "${variable_data}" | sed 's|[^!]*$||')"
+	local variable_prefix
+	variable_prefix="$(echo "${variable_data}" | sed 's|[^!]*$||')"
 	
 	if [[ "${variable_prefix}" == "" ]]; then
 		ret=0

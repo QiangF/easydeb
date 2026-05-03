@@ -36,16 +36,20 @@ download_git() {
 
 	local netfile=$1
 
-	local dir=$(get_filepath "$netfile")
+	local dir
+	dir=$(get_filepath "$netfile")
 	[[ -z "$dir" ]] && dir="$SRCDEST/$(get_filename "$netfile")"
 
-	local repo=$(get_filename "$netfile")
+	local repo
+	repo=$(get_filename "$netfile")
 
-	local url=$(get_url "$netfile")
+	local url
+	url=$(get_url "$netfile")
 	url=${url#git+}
 	url=${url%%#*}
 	url=${url%%\?*}
-	local fragment=$(get_uri_fragment "$netfile")
+	local fragment
+	fragment=$(get_uri_fragment "$netfile")
 
 	local ref=origin/HEAD
 	if [[ -n $fragment ]]; then
@@ -97,14 +101,17 @@ download_git() {
 extract_git() {
 	local netfile=$1 tagname
 
-	local fragment=$(get_uri_fragment "$netfile")
-	local repo=$(get_filename "$netfile")
+	local fragment
+	fragment=$(get_uri_fragment "$netfile")
+	local repo
+	repo=$(get_filename "$netfile")
 
-	local dir=$(get_filepath "$netfile")
+	local dir
+	dir=$(get_filepath "$netfile")
 	[[ -z "$dir" ]] && dir="$SRCDEST/$(get_filename "$netfile")"
 
 	msg2 "$(gettext "Creating working copy of %s %s repo...")" "${repo}" "git"
-	pushd "$srcdir" &>/dev/null
+	pushd "$srcdir" &>/dev/null || exit "$E_FAIL"
 
 	local updating=0
 	if [[ -d "${dir##*/}" ]]; then
@@ -124,5 +131,5 @@ extract_git() {
 
 	cd_safe "${dir##*/}"
   
-	popd &>/dev/null
+	popd &>/dev/null || exit "$E_FAIL"
 }
