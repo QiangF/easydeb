@@ -25,10 +25,14 @@ LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 aur_check() {
         # getting versions and year
-        local year="$(curl -sL --retry 3 --retry-delay 3 https://archlinux.org/packages/core/x86_64/pacman/ | grep "dateCreated" | sed 's/.*content="//;s/-.*//')"
-        local meson="$(curl -sL --retry 3 --retry-delay 3 https://gitlab.archlinux.org/pacman/pacman/-/raw/master/meson.build)"
-        local pacman_version="$(echo "${meson}" | grep -m 1 "version :" | cut -d \' -f 2)"
-        local alpm_version="$(echo "${meson}" | grep -m 1 libalpm_version | cut -d \' -f 2)"
+        local year
+	year="$(curl -sL --retry 3 --retry-delay 3 https://archlinux.org/packages/core/x86_64/pacman/ | grep "dateCreated" | sed 's/.*content="//;s/-.*//')"
+        local meson
+	meson="$(curl -sL --retry 3 --retry-delay 3 https://gitlab.archlinux.org/pacman/pacman/-/raw/master/meson.build)"
+        local pacman_version
+	pacman_version="$(echo "${meson}" | grep -m 1 "version :" | cut -d \' -f 2)"
+        local alpm_version
+	alpm_version="$(echo "${meson}" | grep -m 1 libalpm_version | cut -d \' -f 2)"
 
         printf "
  .--.                  Pacman v%s - libalpm v%s

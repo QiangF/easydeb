@@ -32,7 +32,7 @@ check_distro_dependencies() {
             local var_name="$1"
             if declare -p "$var_name" &>/dev/null && [[ "$(declare -p "$var_name" 2>/dev/null)" == "declare -a"* ]]; then
                 local tmp
-                eval "tmp=(\"\${$var_name[@]}\")"
+                eval "tmp=(\"\${${var_name}[@]}\")"
                 combined+=("${tmp[@]}")
             fi
         }

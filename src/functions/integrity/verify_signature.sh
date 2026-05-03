@@ -36,7 +36,8 @@ check_pgpsigs() {
 	local netfile proto pubkey success status fingerprint trusted
 	local warnings=0
 	local errors=0
-	local statusfile=$(mktemp)
+	local statusfile
+	statusfile=$(mktemp)
 	local all_sources
 
 	case $1 in
@@ -50,8 +51,8 @@ check_pgpsigs() {
 	for netfile in "${all_sources[@]}"; do
 		proto="$(get_protocol "$netfile")"
 
-		if declare -f verify_${proto}_signature > /dev/null; then
-			verify_${proto}_signature "$netfile" "$statusfile" || continue
+		if declare -f "verify_${proto}_signature" > /dev/null; then
+			"verify_${proto}_signature" "$netfile" "$statusfile" || continue
 		else
 			verify_file_signature "$netfile" "$statusfile" || continue
 		fi
@@ -63,7 +64,7 @@ check_pgpsigs() {
 		fingerprint=
 		trusted=
 		parse_gpg_statusfile "$statusfile"
-		if (( ! $success )); then
+		if (( ! success )); then
 			printf '%s' "$(gettext "FAILED")" >&2
 			case "$status" in
 				"missingkey")
@@ -82,7 +83,7 @@ check_pgpsigs() {
 			errors=1
 		else
 			if (( ${#validpgpkeys[@]} == 0 && !trusted )); then
-				printf "%s ($(gettext "the public key %s is not trusted"))" $(gettext "FAILED") "$fingerprint" >&2
+				printf "%s ($(gettext "the public key %s is not trusted"))" "$(gettext "FAILED")" "$fingerprint" >&2
 				errors=1
 			elif (( ${#validpgpkeys[@]} > 0 )) && ! in_array "$fingerprint" "${validpgpkeys[@]}"; then
 				printf "%s (%s %s)" "$(gettext "FAILED")" "$(gettext "invalid public key")" "$fingerprint" >&2
@@ -266,7 +267,7 @@ source_has_signatures() {
 		query=$(get_uri_query "$netfile")
 
 		if [[ ${netfile%%::*} = *.@(sig?(n)|asc) ]] || \
-				( declare -f verify_${proto}_signature > /dev/null && [[ $query = signed ]] ); then
+				( declare -f "verify_${proto}_signature" > /dev/null && [[ $query = signed ]] ); then
 			return 0
 		fi
 	done

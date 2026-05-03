@@ -56,7 +56,8 @@ check_checksums() {
 verify_integrity_one() {
 	local source_name=$1 integ=$2 expectedsum=$3
 
-	local file="$(get_filename "$source_name")"
+	local file
+	file="$(get_filename "$source_name")"
 	printf '    %s ... ' "$file" >&2
 
 	if [[ $expectedsum = 'SKIP' ]]; then
@@ -69,7 +70,8 @@ verify_integrity_one() {
 		return 1
 	fi
 
-	local realsum="$("${integ}sum" "$file")"
+	local realsum
+	realsum="$("${integ}sum" "$file")"
 	realsum="${realsum%% *}"
 	if [[ ${expectedsum,,} = "$realsum" ]]; then
 		printf '%s\n' "$(gettext "Passed")" >&2

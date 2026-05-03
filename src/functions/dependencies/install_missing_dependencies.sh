@@ -26,10 +26,9 @@ LIBRARY=${LIBRARY:-'/usr/share/easydeb'}
 
 install_missing_dependencies() {
     local prev_installed_packages
-    local deb
     local args
 
-    if [[ -n "${missing_build_deps[@]}" ]]; then
+    if [[ -n "${missing_build_deps[*]}" ]]; then
 
         if (( "${SYNCDEPS}" )); then
 

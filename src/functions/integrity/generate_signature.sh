@@ -44,7 +44,7 @@ create_signature() {
 		warning "$(gettext "Failed to sign package file %s.")" "${filename##*/}"
 	fi
 
-	return $ret
+	return "$ret"
 }
 
 create_package_signatures() {
@@ -59,12 +59,13 @@ create_package_signatures() {
 		return 0
 	fi
 	local pkg pkgarch pkg_file
-	local fullver=$(get_full_version)
+	local fullver
+	fullver=$(get_full_version)
 
 	msg "$(gettext "Signing package(s)...")"
 
 	for pkg in "${pkgname[@]}"; do
-		pkgarch=$(get_pkg_arch $pkg)
+		pkgarch=$(get_pkg_arch "$pkg")
 		pkg_file="$PKGDEST/${pkg}-${fullver}-${pkgarch}${PKGEXT}"
 
 		create_signature "$pkg_file" || ret=$?
@@ -80,5 +81,5 @@ create_package_signatures() {
 		fi
 	fi
 
-	return $ret
+	return "$ret"
 }
