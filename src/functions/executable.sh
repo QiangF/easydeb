@@ -32,7 +32,7 @@ readonly -a executable_functions
 check_software() {
 	local ret=0
 
-	for func in ${executable_functions[@]}; do
+	for func in "${executable_functions[@]}"; do
 		$func || ret=1
 	done
 

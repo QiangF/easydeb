@@ -39,7 +39,7 @@ readonly -a lint_config_functions
 lint_config() {
 	local ret=0
 
-	for func in ${lint_config_functions[@]}; do
+	for func in "${lint_config_functions[@]}"; do
 		$func || ret=1
 	done
 	return $ret

@@ -39,7 +39,7 @@ lint_debbuild() {
 	local output func_ret ret=0
 	msg "$(gettext "Checking %s")" "DEBBUILD"
 	echo -n "."
-	for func in ${lint_debbuild_functions[@]}; do
+	for func in "${lint_debbuild_functions[@]}"; do
 		# Store output to prevent it from being mixed with progress dots
 		output=$($func 2>&1)
 		func_ret=$?

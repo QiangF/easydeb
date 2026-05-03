@@ -31,7 +31,7 @@ done
 readonly -a buildenv_functions build_options
 
 prepare_buildenv() {
-	for func in ${buildenv_functions[@]}; do
+	for func in "${buildenv_functions[@]}"; do
 		$func
 	done
 

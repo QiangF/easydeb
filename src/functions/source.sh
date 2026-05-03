@@ -56,16 +56,16 @@ download_sources() {
 
 	"$get_source_fn" 'all_sources'
 	for netfile in "${all_sources[@]}"; do
-		pushd "$SRCDEST" &>/dev/null
-
-		local proto=$(get_protocol "$netfile")
-		if declare -f download_$proto > /dev/null; then
-			download_$proto "$netfile"
+		pushd "$SRCDEST" &>/dev/null || exit "$E_FAIL"
+		local proto
+		proto=$(get_protocol "$netfile")
+		if declare -f "download_$proto" > /dev/null; then
+			"download_$proto" "$netfile"
 		else
 			download_file "$netfile"
 		fi
 
-		popd &>/dev/null
+		popd &>/dev/null || exit "$E_FAIL"
 	done
 }
 
@@ -75,9 +75,10 @@ extract_sources() {
 
 	get_all_sources_for_arch 'all_sources'
 	for netfile in "${all_sources[@]}"; do
-		local proto=$(get_protocol "$netfile")
-		if declare -f extract_$proto > /dev/null; then
-			extract_$proto "$netfile"
+		local proto
+		proto=$(get_protocol "$netfile")
+		if declare -f "extract_$proto" > /dev/null; then
+			"extract_$proto" "$netfile"
 		else
 			extract_file "$netfile"
 		fi

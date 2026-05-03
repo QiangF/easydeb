@@ -47,7 +47,7 @@ lint_package() {
 	msg "$(gettext "Checking for packaging issues...")"
 
 	local ret=0
-	for func in ${lint_package_functions[@]}; do
+	for func in "${lint_package_functions[@]}"; do
 		$func || ret=1
 	done
 	return $ret
